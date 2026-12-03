@@ -13,6 +13,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\BulkIpCheckerController;
 use App\Http\Controllers\ConvertCaseController;
+use App\Http\Controllers\ShrawanozAuditController;
 use App\Http\Controllers\SitemapController;
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -67,6 +68,13 @@ Route::get('/services', [ServiceController::class, 'index'])->name('services.ind
 Route::get('/services/bulk-website-ip-checker', [BulkIpCheckerController::class, 'index'])->name('services.bulk-ip-checker');
 Route::post('/services/bulk-website-ip-checker/resolve', [BulkIpCheckerController::class, 'resolve'])->name('services.bulk-ip-checker.resolve');
 Route::get('/services/convertcase', [ConvertCaseController::class, 'index'])->name('services.convertcase');
+Route::get('/services/shrawanoz-audit-seo', fn() => redirect()->route('shrawanoz.audit', [], 301));
+Route::get('/shrawanoz-audit-seo', [ShrawanozAuditController::class, 'index'])->name('shrawanoz.audit');
+Route::post('/shrawanoz-audit-seo/start', [ShrawanozAuditController::class, 'start'])->name('shrawanoz.audit.start');
+Route::post('/shrawanoz-audit-seo/{run}/crawl-batch', [ShrawanozAuditController::class, 'crawlBatch'])->name('shrawanoz.audit.crawl-batch');
+Route::post('/shrawanoz-audit-seo/{run}/stop', [ShrawanozAuditController::class, 'stop'])->name('shrawanoz.audit.stop');
+Route::get('/shrawanoz-audit-seo/{run}/data', [ShrawanozAuditController::class, 'data'])->name('shrawanoz.audit.data');
+Route::get('/shrawanoz-audit-seo/{run}/export-csv', [ShrawanozAuditController::class, 'exportCsv'])->name('shrawanoz.audit.export');
 Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
 Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
 Route::get('/page/{slug}', [PageController::class, 'show'])->name('page.show');

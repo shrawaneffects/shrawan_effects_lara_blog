@@ -137,6 +137,7 @@ class MenuController extends Controller
                 'home' => ['title' => 'Home', 'url' => '/', 'icon' => 'bi bi-house-door'],
                 'articles' => ['title' => 'Articles', 'url' => '/blog', 'icon' => 'bi bi-grid'],
                 'services' => ['title' => 'Services', 'url' => '/services', 'icon' => 'bi bi-briefcase'],
+                'shrawanoz_audit' => ['title' => 'SHRAWANOZ AUDIT SEO', 'url' => '/shrawanoz-audit-seo', 'icon' => 'bi bi-radar'],
                 'openseo' => ['title' => 'OpenSEO Suite', 'url' => '/openseo', 'icon' => 'bi bi-radar'],
                 'faq' => ['title' => 'FAQ', 'url' => '/faq', 'icon' => 'bi bi-question-circle'],
                 'contact' => ['title' => 'Contact Us', 'url' => '/contact', 'icon' => 'bi bi-envelope'],

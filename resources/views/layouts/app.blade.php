@@ -1798,8 +1798,18 @@
                             : url('/services/convertcase');
                         $isConvertCaseActive = request()->routeIs('services.convertcase')
                             || request()->is('services/convertcase');
+                        $shrawanozAuditUrl = \Illuminate\Support\Facades\Route::has('shrawanoz.audit')
+                            ? route('shrawanoz.audit')
+                            : url('/shrawanoz-audit-seo');
+                        $isShrawanozAuditActive = request()->routeIs('shrawanoz.*')
+                            || request()->is('shrawanoz-audit-seo*');
                     @endphp
                     @if($headerMenuItems->count() > 0)
+                        @php
+                            $hasTopShrawanozAudit = $headerMenuItems->contains(function ($item) {
+                                return str_contains(strtolower($item->url ?? ''), 'shrawanoz-audit-seo');
+                            });
+                        @endphp
                         @foreach($headerMenuItems as $mItem)
                             @php
                                 $mItemUrlLower = strtolower(trim($mItem->url ?? ''));
@@ -1814,6 +1824,9 @@
                                 });
                                 $hasConvertCaseChild = $mItem->children->contains(function ($c) {
                                     return str_contains(strtolower($c->url ?? ''), 'convertcase');
+                                });
+                                $hasShrawanozAuditChild = $mItem->children->contains(function ($c) {
+                                    return str_contains(strtolower($c->url ?? ''), 'shrawanoz-audit-seo');
                                 });
                             @endphp
                             @if($mItem->children->count() > 0 || $isServicesMenuItem)
@@ -1843,6 +1856,14 @@
                                                     <a class="dropdown-item font-mono py-2 {{ $isConvertCaseActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $convertCaseUrl }}" @if($isConvertCaseActive) aria-current="page" @endif>
                                                         <i class="bi bi-type text-warning me-2"></i> Convert Case
                                                         <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1" style="font-size: 1rem;">TOOL</span>
+                                                    </a>
+                                                </li>
+                                            @endif
+                                            @if(!$hasShrawanozAuditChild)
+                                                <li>
+                                                    <a class="dropdown-item font-mono py-2 {{ $isShrawanozAuditActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $shrawanozAuditUrl }}" @if($isShrawanozAuditActive) aria-current="page" @endif>
+                                                        <i class="bi bi-radar text-success me-2"></i> SHRAWANOZ AUDIT SEO
+                                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1" style="font-size: 1rem;">SEO</span>
                                                     </a>
                                                 </li>
                                             @endif
@@ -1901,6 +1922,13 @@
                                 </li>
                             @endif
                         @endforeach
+                        @if(!$hasTopShrawanozAudit)
+                            <li class="nav-item">
+                                <a class="nav-link {{ $isShrawanozAuditActive ? 'active text-gradient fw-bold' : '' }}" href="{{ $shrawanozAuditUrl }}">
+                                    <i class="bi bi-radar me-1 text-success"></i> SHRAWANOZ AUDIT SEO
+                                </a>
+                            </li>
+                        @endif
                     @else
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('home') ? 'active text-gradient fw-bold' : '' }}" href="{{ route('home') }}">
@@ -1933,6 +1961,12 @@
                                     <a class="dropdown-item font-mono py-2 {{ $isConvertCaseActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $convertCaseUrl }}" @if($isConvertCaseActive) aria-current="page" @endif>
                                         <i class="bi bi-type text-warning me-2"></i> Convert Case
                                         <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1" style="font-size: 1rem;">TOOL</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item font-mono py-2 {{ $isShrawanozAuditActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $shrawanozAuditUrl }}" @if($isShrawanozAuditActive) aria-current="page" @endif>
+                                        <i class="bi bi-radar text-success me-2"></i> SHRAWANOZ AUDIT SEO
+                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1" style="font-size: 1rem;">SEO</span>
                                     </a>
                                 </li>
                                 <li><hr class="dropdown-divider border-secondary border-opacity-50"></li>
@@ -2006,6 +2040,11 @@
                                     </a>
                                 </li>
                             </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ $isShrawanozAuditActive ? 'active text-gradient fw-bold' : '' }}" href="{{ $shrawanozAuditUrl }}">
+                                <i class="bi bi-radar me-1 text-success"></i> SHRAWANOZ AUDIT SEO
+                            </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('contact.*') ? 'active text-gradient fw-bold' : '' }}" href="{{ route('contact.index') }}">

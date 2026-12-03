@@ -391,6 +391,11 @@
 
             <li class="nav-item-header">SEO & Performance</li>
             <li>
+                <a href="{{ route('shrawanoz.audit') }}" target="_blank" class="sidebar-link {{ request()->routeIs('shrawanoz.*') ? 'active' : '' }}">
+                    <i class="bi bi-radar text-success"></i> SHRAWANOZ AUDIT SEO
+                </a>
+            </li>
+            <li>
                 <a href="{{ route('admin.seo.index') }}" class="sidebar-link {{ request()->routeIs('admin.seo.index') ? 'active' : '' }}">
                     <i class="bi bi-graph-up-arrow text-primary"></i> SEO Health Suite
                 </a>

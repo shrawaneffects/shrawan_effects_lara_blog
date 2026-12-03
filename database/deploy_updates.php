@@ -262,6 +262,177 @@ HTML;
         echo "Created 'convertcase' with rich guide, TOC, and FAQs.\n";
     }
 
+    // 6. Ensure SHRAWANOZ AUDIT SEO database tables exist
+    if (!Schema::hasTable('shrawanoz_audit_runs')) {
+        Schema::create('shrawanoz_audit_runs', function (Blueprint $table) {
+            $table->id();
+            $table->string('target_url', 500);
+            $table->string('domain', 255)->index();
+            $table->string('status', 30)->default('crawling')->index();
+            $table->integer('max_pages')->default(250);
+            $table->integer('health_score')->default(100);
+            $table->integer('total_discovered')->default(0);
+            $table->integer('total_crawled')->default(0);
+            $table->integer('total_errors')->default(0);
+            $table->integer('total_warnings')->default(0);
+            $table->integer('total_notices')->default(0);
+            $table->integer('total_issues')->default(0);
+            $table->integer('avg_load_time_ms')->default(0);
+            $table->json('issue_summary')->nullable();
+            $table->timestamp('started_at')->nullable();
+            $table->timestamp('completed_at')->nullable();
+            $table->timestamps();
+        });
+        echo "Created 'shrawanoz_audit_runs' table.\n";
+    }
+
+    if (!Schema::hasTable('shrawanoz_audit_pages')) {
+        Schema::create('shrawanoz_audit_pages', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('run_id')->constrained('shrawanoz_audit_runs')->cascadeOnDelete();
+            $table->string('url', 700);
+            $table->char('url_hash', 40);
+            $table->string('found_on_url', 700)->nullable();
+            $table->boolean('is_crawled')->default(false)->index();
+            $table->smallInteger('status_code')->nullable()->index();
+            $table->string('final_url', 700)->nullable();
+            $table->tinyInteger('redirect_hops')->default(0);
+            $table->json('redirect_chain')->nullable();
+            $table->integer('load_time_ms')->nullable();
+            $table->string('title', 500)->nullable();
+            $table->tinyInteger('title_count')->default(0);
+            $table->smallInteger('title_length')->default(0);
+            $table->text('meta_description')->nullable();
+            $table->smallInteger('description_length')->default(0);
+            $table->string('h1_text', 500)->nullable();
+            $table->tinyInteger('h1_count')->default(0);
+            $table->string('canonical_url', 700)->nullable();
+            $table->string('meta_robots', 255)->nullable();
+            $table->string('x_robots_tag', 255)->nullable();
+            $table->boolean('has_meta_refresh')->default(false);
+            $table->integer('word_count')->default(0);
+            $table->char('content_hash', 40)->nullable()->index();
+            $table->integer('internal_links_count')->default(0);
+            $table->integer('external_links_count')->default(0);
+            $table->integer('issues_count')->default(0);
+            $table->string('error_message', 500)->nullable();
+            $table->timestamp('crawled_at')->nullable();
+            $table->timestamps();
+
+            $table->unique(['run_id', 'url_hash']);
+        });
+        echo "Created 'shrawanoz_audit_pages' table.\n";
+    }
+
+    if (!Schema::hasTable('shrawanoz_audit_issues')) {
+        Schema::create('shrawanoz_audit_issues', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('run_id')->constrained('shrawanoz_audit_runs')->cascadeOnDelete();
+            $table->foreignId('page_id')->constrained('shrawanoz_audit_pages')->cascadeOnDelete();
+            $table->string('issue_key', 64)->index();
+            $table->string('issue_label', 100);
+            $table->string('severity', 20)->index();
+            $table->string('category', 50)->index();
+            $table->string('page_url', 700);
+            $table->string('found_on_url', 700)->nullable();
+            $table->smallInteger('status_code')->nullable();
+            $table->text('details')->nullable();
+            $table->text('recommendation')->nullable();
+            $table->timestamps();
+        });
+        echo "Created 'shrawanoz_audit_issues' table.\n";
+    }
+
+    // 7. Seed Tool guide entry for SHRAWANOZ AUDIT SEO
+    $shrawanozAuditContent = <<<HTML
+<h2>Full-Website Crawling & 25-Point Technical SEO Inspection</h2>
+<p><strong>SHRAWANOZ AUDIT SEO</strong> crawls your XML sitemaps and internal link graph recursively to audit every reachable page across your website. Unlike single-URL graders, it builds a site-wide snapshot to uncover structural bottlenecks, cross-page duplicates, broken redirect chains, and crawlability defects.</p>
+
+<h2>All 25 SEO Issues Detected Automatically</h2>
+<h3>HTTP Errors & Redirect Health</h3>
+<p>Identifies <strong>4xx Error</strong> and <strong>5xx Error</strong> responses, <strong>Temporary Redirect</strong> (302/303/307) headers, multi-hop <strong>Redirect Chain</strong> sequences, and <strong>Redirect to 4xx</strong> dead ends.</p>
+
+<h3>Title & Meta Description Diagnostics</h3>
+<p>Audits every HTML document for <strong>Missing Title</strong>, <strong>Multiple Titles</strong>, <strong>Title Too Short</strong> (&lt;30 chars), <strong>Title Too Long</strong> (&gt;60 chars), <strong>Duplicate Titles</strong>, <strong>Missing Description</strong>, <strong>Description Too Short</strong> (&lt;70 chars), and <strong>Description Too Long</strong> (&gt;160 chars).</p>
+
+<h3>Indexability, Headings & Canonical Directives</h3>
+<p>Inspects DOM &amp; HTTP response headers for <strong>Meta Noindex</strong>, <strong>Meta Nofollow</strong>, <strong>Meta Refresh</strong>, <strong>X-Robots Noindex</strong>, <strong>X-Robots Nofollow</strong>, <strong>Missing Canonical Tag</strong>, and <strong>Missing or Invalid H1</strong>.</p>
+
+<h3>Content Quality, URL Structure & Speed</h3>
+<p>Detects <strong>Thin Content</strong> (&lt;300 words), cross-page <strong>Duplicate Content</strong>, <strong>URL Too Long</strong> (&gt;115 chars), <strong>Overly Dynamic URL</strong> parameters, and <strong>Slow Load Time</strong> (&gt;1,500 ms).</p>
+HTML;
+
+    $shrawanozAuditFaqs = [
+        [
+            'question' => 'How does SHRAWANOZ AUDIT SEO crawl every page on my site?',
+            'answer' => 'It discovers URLs from your sitemap.xml and homepage, then recursively parses internal anchor links across every crawled HTML page in concurrent batches without timing out.'
+        ],
+        [
+            'question' => 'How are Duplicate Titles and Duplicate Content checked?',
+            'answer' => 'Once all pages are crawled, SHRAWANOZ AUDIT SEO compares normalized title strings and main-body content hashes across every HTTP 200 URL to identify exact duplicates across different URLs.'
+        ],
+        [
+            'question' => 'Can I export the audit report for clients or developers?',
+            'answer' => 'Yes. You can export both the full Discovered Issues list (including severity, status code, referrer URL, and fix recommendations) and the complete Crawled Pages spreadsheet as CSV.'
+        ]
+    ];
+
+    $shrawanozTool = DB::table('tools')->where('slug', 'shrawanoz-audit-seo')->first();
+    $shrawanozToolData = [
+        'title' => 'SHRAWANOZ AUDIT SEO',
+        'slug' => 'shrawanoz-audit-seo',
+        'url' => '/shrawanoz-audit-seo',
+        'route_name' => 'shrawanoz.audit',
+        'type' => 'frontend',
+        'category' => 'SEO & Audit',
+        'icon' => 'bi-radar',
+        'badge' => 'PRO',
+        'summary' => 'Full-website technical SEO crawler and 25-point audit analyzer with visual analytics, redirect chain tracing, cross-page duplicate detection, and CSV exports.',
+        'content' => $shrawanozAuditContent,
+        'enable_toc' => true,
+        'faqs' => json_encode($shrawanozAuditFaqs),
+        'related_tools' => json_encode(['bulk-website-ip-checker', 'convertcase']),
+        'related_posts' => json_encode($samplePostIds),
+        'meta_title' => 'SHRAWANOZ AUDIT SEO - Full-Website Technical SEO Crawler & Issue Analyzer',
+        'meta_description' => 'Crawl every page of your website with SHRAWANOZ AUDIT SEO to detect 25 technical SEO issues including Missing Title, Duplicate Content, Redirect Chains, and 4xx/5xx Errors.',
+        'canonical_url' => 'https://shrawaneffects.com/shrawanoz-audit-seo',
+        'is_active' => true,
+        'is_featured' => true,
+        'order' => 3,
+        'updated_at' => now(),
+    ];
+
+    if ($shrawanozTool) {
+        DB::table('tools')->where('id', $shrawanozTool->id)->update($shrawanozToolData);
+    } else {
+        $shrawanozToolData['created_at'] = now();
+        DB::table('tools')->insert($shrawanozToolData);
+    }
+
+    // 8. Add SHRAWANOZ AUDIT SEO to Header Menu if DB menu items exist
+    if (Schema::hasTable('menu_items')) {
+        $hasMenuLink = DB::table('menu_items')
+            ->where('location', 'header')
+            ->where('url', 'LIKE', '%shrawanoz-audit-seo%')
+            ->exists();
+        if (!$hasMenuLink) {
+            $maxOrder = (int) DB::table('menu_items')->where('location', 'header')->whereNull('parent_id')->max('order');
+            DB::table('menu_items')->insert([
+                'location' => 'header',
+                'parent_id' => null,
+                'title' => 'SHRAWANOZ AUDIT SEO',
+                'url' => '/shrawanoz-audit-seo',
+                'icon' => 'bi bi-radar',
+                'target' => '_self',
+                'order' => $maxOrder + 1,
+                'is_active' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+            echo "Added 'SHRAWANOZ AUDIT SEO' link to header menu_items.\n";
+        }
+    }
+
     echo "=== Database Deploy Updates Completed Successfully ===\n";
 } catch (\Throwable $e) {
     echo "Note / Error in deploy_updates: " . $e->getMessage() . "\n";
