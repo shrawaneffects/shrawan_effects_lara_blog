@@ -433,6 +433,26 @@ HTML;
         }
     }
 
+    // 9. Fix Rupee symbol mojibake in services table (Γé╣ -> ₹)
+    if (Schema::hasTable('services')) {
+        $fixedServices = DB::table('services')
+            ->where('pricing_starts_at', 'LIKE', '%Γé╣%')
+            ->update([
+                'pricing_starts_at' => DB::raw("REPLACE(pricing_starts_at, 'Γé╣', '₹')")
+            ]);
+        DB::table('services')
+            ->where('short_description', 'LIKE', '%Γé╣%')
+            ->update([
+                'short_description' => DB::raw("REPLACE(short_description, 'Γé╣', '₹')")
+            ]);
+        DB::table('services')
+            ->where('content', 'LIKE', '%Γé╣%')
+            ->update([
+                'content' => DB::raw("REPLACE(content, 'Γé╣', '₹')")
+            ]);
+        echo "Fixed Rupee currency encoding on {$fixedServices} service rows.\n";
+    }
+
     echo "=== Database Deploy Updates Completed Successfully ===\n";
 } catch (\Throwable $e) {
     echo "Note / Error in deploy_updates: " . $e->getMessage() . "\n";

@@ -1727,9 +1727,15 @@
         }
         .form-select {
             font-size: 0.9rem !important;
-            padding: 0.48rem 2.25rem 0.48rem 0.85rem;
-            -webkit-appearance: none;
-            appearance: none;
+            padding: 0.48rem 2.25rem 0.48rem 0.85rem !important;
+            line-height: 1.4;
+            white-space: nowrap;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+        }
+        .form-select::picker-icon {
+            display: none !important;
         }
         .form-control-sm,
         .input-group-sm > .form-control,
@@ -1740,9 +1746,12 @@
         .form-select-sm,
         .input-group-sm > .form-select {
             font-size: 0.8125rem !important;
-            padding: 0.32rem 2rem 0.32rem 0.7rem;
-            -webkit-appearance: none;
-            appearance: none;
+            padding: 0.32rem 2rem 0.32rem 0.7rem !important;
+            line-height: 1.35;
+            white-space: nowrap;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
         }
         .form-label {
             font-size: 0.875rem !important;

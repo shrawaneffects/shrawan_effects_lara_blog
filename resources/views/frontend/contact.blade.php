@@ -125,7 +125,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">Service Interested In</label>
-                                <select name="service" class="form-select rounded-pill px-3 py-2">
+                                <select name="service" class="form-select rounded-pill">
                                     <option value="">Select a Service...</option>
                                     <option value="Fullstack Website Development">Fullstack Website Development</option>
                                     <option value="Custom Software & SaaS Development">Custom Software & SaaS Development</option>

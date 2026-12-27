@@ -58,11 +58,35 @@ class ShrawanozAuditController extends Controller
         } catch (\Throwable $e) {
         }
 
+        $initialAnalytics = null;
+        if ($activeRun) {
+            $crawled = $activeRun->pages()->where('is_crawled', true);
+            $statusDist = [
+                'ok_2xx' => (clone $crawled)->whereBetween('status_code', [200, 299])->count(),
+                'redirect_3xx' => (clone $crawled)->whereBetween('status_code', [300, 399])->count(),
+                'client_4xx' => (clone $crawled)->whereBetween('status_code', [400, 499])->count(),
+                'server_5xx' => (clone $crawled)->where(function ($q) {
+                    $q->where('status_code', '>=', 500)->orWhere('status_code', 0);
+                })->count(),
+            ];
+            $summary = $activeRun->issue_summary ?? [];
+            $categoryTotals = [];
+            foreach (ShrawanozAuditService::ISSUE_CATALOG as $key => $meta) {
+                $cat = $meta['category'];
+                $categoryTotals[$cat] = ($categoryTotals[$cat] ?? 0) + (int) ($summary[$key] ?? 0);
+            }
+            $initialAnalytics = [
+                'status_distribution' => $statusDist,
+                'category_breakdown' => $categoryTotals,
+            ];
+        }
+
         return view('frontend.shrawanoz-audit.index', [
             'activeRun' => $activeRun,
             'recentRuns' => $recentRuns,
             'issueCatalog' => ShrawanozAuditService::ISSUE_CATALOG,
             'defaultTargetUrl' => url('/'),
+            'initialAnalytics' => $initialAnalytics,
             'tool' => $tool,
             'relatedTools' => $relatedTools,
             'relatedPosts' => $relatedPosts,

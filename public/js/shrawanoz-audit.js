@@ -570,6 +570,24 @@
         }
     });
 
+    // Render initial charts immediately without waiting for network round-trip
+    if (cfg.initialAnalytics) {
+        updateCharts(cfg.initialAnalytics);
+    } else {
+        updateCharts({
+            category_breakdown: {
+                'Redirects & HTTP': 0,
+                'Titles': 0,
+                'Meta & Descriptions': 0,
+                'Headings & Canonical': 0,
+                'Content Quality': 0,
+                'Indexability & Robots': 0,
+                'URL & Performance': 0,
+            },
+            status_distribution: { ok_2xx: 0, redirect_3xx: 0, client_4xx: 0, server_5xx: 0 }
+        });
+    }
+
     // Initial load of active run
     if (currentRunId) {
         fetchDashboardData();

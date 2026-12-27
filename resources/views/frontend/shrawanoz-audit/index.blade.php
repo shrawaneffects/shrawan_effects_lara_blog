@@ -504,6 +504,7 @@
     window.SHRAWANOZ_AUDIT_CONFIG = {
         activeRunId: {{ $activeRun ? (int) $activeRun->id : 'null' }},
         activeRunStatus: @json($activeRun ? $activeRun->status : null),
+        initialAnalytics: @json($initialAnalytics ?? null),
         startUrl: @json(route('shrawanoz.audit.start')),
         baseUrl: @json(url('/shrawanoz-audit-seo')),
         csrfToken: @json(csrf_token()),
