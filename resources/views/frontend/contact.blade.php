@@ -5,7 +5,7 @@
 @section('canonical_url', route('contact.index'))
 
 @section('content')
-    <div class="py-5 hero-banner mb-5">
+    <div class="py-4 hero-banner mb-4">
         <div class="container position-relative" style="z-index: 1;">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-2">
@@ -17,14 +17,14 @@
                 <span class="telemetry-tag"><i class="bi bi-geo-alt"></i> FARIDABAD, HARYANA // STUDIO HQ</span>
             </div>
             <h1 class="fw-bold mb-2 display-5 font-cyber">Contact <span class="text-gradient">Shrawan Effects</span></h1>
-            <p class="text-body-secondary mb-0 fs-5 leading-relaxed" style="max-width: 780px;">
+            <p class="text-body-secondary mb-0 fs-5 leading-relaxed" style="max-width: 720px;">
                 Fullstack Website & Software Development Service Provider in Faridabad. Let's discuss your project blueprints, digital transformation, or custom cloud applications.
             </p>
         </div>
     </div>
 
     <div class="container mb-5">
-        <div class="row g-5">
+        <div class="row g-4">
             <!-- Contact Info & Business Profile -->
             <div class="col-lg-5">
                 <div class="d-flex flex-column gap-4">
@@ -87,7 +87,7 @@
 
             <!-- Contact Form -->
             <div class="col-lg-7">
-                <div class="card border-0 shadow-sm p-4 p-md-5 rounded-4 bg-body hover-lift">
+                <div class="card border-0 shadow-sm p-3 p-md-4 rounded-4 bg-body hover-lift">
                     <h3 class="fw-bold mb-2 font-cyber">
                         <i class="bi bi-chat-dots-fill text-gradient me-2"></i>
                         <span>Transmit a <span class="text-gradient">Message</span></span>

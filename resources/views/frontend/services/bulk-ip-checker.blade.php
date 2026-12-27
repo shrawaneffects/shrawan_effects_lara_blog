@@ -103,11 +103,11 @@
 
     .bulk-nav-tab {
         font-family: var(--font-main);
-        font-size: 1rem;
+        font-size: 0.85rem;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
-        padding: 0.65rem 1.2rem;
-        border-radius: 10px;
+        letter-spacing: 0.4px;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
         border: 1px solid rgba(0, 255, 102, 0.2);
         background: rgba(9, 18, 6, 0.5);
         color: #94a3b8;
@@ -143,9 +143,9 @@
         background: rgba(9, 18, 6, 0.5);
         color: #cbd5e1;
         border-radius: 999px;
-        padding: 0.35rem 0.85rem;
+        padding: 0.28rem 0.72rem;
         font-family: var(--font-main);
-        font-size: 1rem;
+        font-size: 0.8125rem;
         transition: all 0.2s ease;
     }
     .bulk-filter-chip:hover {
@@ -171,18 +171,18 @@
 
     .bulk-table {
         font-family: var(--font-main);
-        font-size: 1rem;
+        font-size: 0.875rem;
     }
     .bulk-table th {
         font-family: var(--font-main);
-        font-size: 1rem;
+        font-size: 0.78rem;
         text-transform: uppercase;
         letter-spacing: 0.4px;
         white-space: nowrap;
         background: rgba(18, 30, 5, 0.85) !important;
         color: #94a3b8;
         border-color: rgba(0, 255, 102, 0.16);
-        padding: 0.65rem 0.5rem;
+        padding: 0.55rem 0.5rem;
         user-select: none;
     }
     .bulk-table th[data-sort] {
@@ -212,14 +212,14 @@
         opacity: 0.82;
     }
     .bulk-subtext {
-        font-size: 1rem;
+        font-size: 0.78rem;
         max-width: 240px;
     }
 
     /* IP Type Badges */
     .bulk-type-badge {
-        font-size: 1rem;
-        padding: 0.3rem 0.55rem;
+        font-size: 0.75rem;
+        padding: 0.22rem 0.5rem;
         border-radius: 6px;
         white-space: nowrap;
     }
@@ -241,8 +241,8 @@
         background: rgba(245, 158, 11, 0.16);
         color: #fbbf24;
         border: 1px solid rgba(245, 158, 11, 0.45);
-        font-size: 1rem;
-        padding: 0.22rem 0.55rem;
+        font-size: 0.75rem;
+        padding: 0.18rem 0.45rem;
         border-radius: 6px;
     }
     .bulk-shared-pill:hover {
@@ -259,8 +259,8 @@
         background: rgba(0, 240, 255, 0.14);
         color: #00f0ff;
         border: 1px solid rgba(0, 240, 255, 0.4);
-        font-size: 1rem;
-        padding: 0.2rem 0.5rem;
+        font-size: 0.75rem;
+        padding: 0.18rem 0.45rem;
         border-radius: 6px;
     }
     [data-bs-theme="light"] .bulk-cc-yes-pill {

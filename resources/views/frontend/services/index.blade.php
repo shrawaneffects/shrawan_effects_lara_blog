@@ -6,7 +6,7 @@
 
 @section('content')
     <!-- Hero Banner -->
-    <div class="py-5 hero-banner mb-5">
+    <div class="py-4 hero-banner mb-4">
         <div class="container position-relative" style="z-index: 1;">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-2 font-mono">
@@ -84,10 +84,10 @@
                 <div class="col-lg-5 position-relative" style="z-index: 3;">
                     <form action="{{ $bulkIpToolUrl }}" method="GET" class="p-3 p-md-4 rounded-4 bg-body-tertiary border border-success border-opacity-25">
                         <div class="d-flex justify-content-between align-items-center mb-2">
-                            <label for="quickBulkDomains" class="font-mono fw-bold text-body mb-0" style="font-size: 1rem;">
+                            <label for="quickBulkDomains" class="font-mono fw-bold text-body mb-0 small">
                                 <i class="bi bi-terminal text-success me-1"></i> Quick Launch Check
                             </label>
-                            <span class="badge bg-success bg-opacity-10 text-success font-mono" style="font-size: 1rem;">NO LOGIN REQUIRED</span>
+                            <span class="badge bg-success bg-opacity-10 text-success font-mono">NO LOGIN REQUIRED</span>
                         </div>
                         <textarea
                             id="quickBulkDomains"

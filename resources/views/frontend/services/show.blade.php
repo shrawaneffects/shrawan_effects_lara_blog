@@ -6,7 +6,7 @@
 
 @section('content')
     <!-- Service Header Banner -->
-    <div class="py-5 hero-banner mb-5">
+    <div class="py-4 hero-banner mb-4">
         <div class="container position-relative" style="z-index: 1;">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-3 font-mono">
@@ -40,7 +40,7 @@
 
     <!-- Main Content & Sidebar -->
     <div class="container mb-5">
-        <div class="row g-5">
+        <div class="row g-4">
             <!-- Left Main Column -->
             <div class="col-lg-8">
                 <!-- Cover Image if present -->

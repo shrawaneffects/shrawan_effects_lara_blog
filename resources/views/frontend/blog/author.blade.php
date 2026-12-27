@@ -4,7 +4,7 @@
 @section('canonical_url', route('blog.author', $author->id))
 
 @section('content')
-    <div class="py-5 hero-banner mb-5">
+    <div class="py-4 hero-banner mb-4">
         <div class="container position-relative" style="z-index: 1;">
             <div class="row align-items-center g-4">
                 <div class="col-auto">
@@ -20,7 +20,7 @@
     </div>
 
     <div class="container">
-        <div class="row g-5">
+        <div class="row g-4">
             <div class="col-lg-8">
                 <h4 class="fw-bold mb-4">
                     <i class="bi bi-journal-bookmark-fill text-gradient me-2"></i>

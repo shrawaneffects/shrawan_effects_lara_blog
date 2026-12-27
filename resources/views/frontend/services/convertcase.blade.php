@@ -115,7 +115,7 @@
     .cc-counters {
         color: #a1a1aa;
         font-family: var(--font-main, 'Google Sans', 'Google Sans Text', sans-serif);
-        font-size: 1rem;
+        font-size: 0.8125rem;
         font-weight: 500;
         letter-spacing: 0.2px;
         user-select: none;
@@ -140,10 +140,10 @@
         border: 1px solid #242d26;
         color: #f1f5f9;
         font-family: var(--font-main, 'Google Sans', 'Google Sans Text', sans-serif);
-        font-size: 1rem;
+        font-size: 0.85rem;
         font-weight: 500;
-        letter-spacing: -0.025em;
-        padding: 0.42rem 0.44rem 0.42rem 0.28rem;
+        letter-spacing: -0.015em;
+        padding: 0.38rem 0.55rem 0.38rem 0.35rem;
         border-radius: 6px;
         display: inline-flex;
         align-items: center;
@@ -168,13 +168,13 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 1rem;
+        font-size: 0.72rem;
         font-weight: 700;
         font-family: var(--font-main, 'Google Sans', 'Google Sans Text', sans-serif);
-        letter-spacing: -0.3px;
-        padding: 0.1rem 0.24rem;
+        letter-spacing: -0.2px;
+        padding: 0.1rem 0.26rem;
         border-radius: 4px;
-        margin-right: 0.26rem;
+        margin-right: 0.3rem;
         min-width: 0;
         line-height: 1.25;
     }
@@ -194,9 +194,9 @@
         border: 1px solid #f97316;
         color: #ffffff !important;
         font-family: var(--font-main, 'Google Sans', 'Google Sans Text', sans-serif);
-        font-size: 1rem;
+        font-size: 0.85rem;
         font-weight: 600;
-        padding: 0.42rem 0.65rem;
+        padding: 0.38rem 0.65rem;
         border-radius: 6px;
         display: inline-flex;
         align-items: center;

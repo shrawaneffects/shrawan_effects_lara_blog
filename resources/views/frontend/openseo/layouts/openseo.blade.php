@@ -40,11 +40,11 @@
 
     .openseo-nav-tab {
         font-family: var(--font-main);
-        font-size: 1rem;
+        font-size: 0.8125rem;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
-        padding: 0.65rem 1.15rem;
-        border-radius: 10px;
+        letter-spacing: 0.5px;
+        padding: 0.5rem 0.95rem;
+        border-radius: 8px;
         color: #94a3b8;
         border: 1px solid transparent;
         transition: all 0.25s ease;
@@ -77,18 +77,18 @@
     }
 
     .openseo-table {
-        font-size: 1rem;
+        font-size: 0.875rem;
         font-family: var(--font-main);
     }
     .openseo-table th {
         font-family: var(--font-main);
-        font-size: 1rem;
+        font-size: 0.78rem;
         text-transform: uppercase;
-        letter-spacing: 0.8px;
+        letter-spacing: 0.6px;
         color: #64748b;
         background: rgba(18, 30, 5, 0.6) !important;
         border-color: rgba(0, 255, 102, 0.15);
-        padding: 0.85rem 1rem;
+        padding: 0.7rem 0.85rem;
     }
     [data-bs-theme="light"] .openseo-table th {
         background: #f8fafc !important;
@@ -148,10 +148,10 @@
                             <h2 class="h4 font-cyber fw-bold mb-0 text-gradient">
                                 OpenSEO Engine
                             </h2>
-                            <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono text-uppercase" style="font-size: 1rem;">
+                            <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono text-uppercase">
                                 v0.1.26 • Full Suite
                             </span>
-                            <span class="badge bg-dark text-info border border-info border-opacity-50 font-mono" style="font-size: 1rem;">
+                            <span class="badge bg-dark text-info border border-info border-opacity-50 font-mono">
                                 <span class="cyber-beacon me-1"></span>CONNECTED
                             </span>
                         </div>

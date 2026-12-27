@@ -53,6 +53,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="text-scale" content="scale">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', $siteName)</title>
     @if($siteFavicon)
@@ -141,7 +142,6 @@
             --bs-body-font-family: var(--font-main);
             --bs-font-monospace: 'Google Sans', 'Google Sans Text', sans-serif;
             --bs-body-font-size: 1rem;
-            font-size: 18px;
 
             /* Futuristic HUD Color System (Neon Lime Green, Tactical Olive, Pitch Black, Holographic White) */
             --neon-green: #00ff66;
@@ -187,15 +187,15 @@
         }
 
         html, body {
-            font-family: var(--font-main) !important;
-            font-size: 18px !important;
-            line-height: 1.65;
+            font-family: var(--font-main);
+            line-height: 1.55;
+            text-align: start;
         }
 
         body {
-            font-family: var(--font-main) !important;
-            font-size: 18px !important;
-            min-height: 100vh;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
@@ -214,13 +214,9 @@
             font-family: var(--font-main);
         }
 
-        p, .nav-link, .dropdown-item, .card-text, .form-control, .form-select, .form-label, .input-group-text,
-        input, textarea, select, table, th, td, .breadcrumb, .breadcrumb-item, footer, .footer {
-            font-size: 1rem;
-        }
-
         .lead {
-            font-size: 1.25rem;
+            font-size: 1.0625rem;
+            line-height: 1.6;
         }
 
         /* Dark Mode: Futuristic Cyberpunk HUD */
@@ -1602,138 +1598,202 @@
     @stack('styles')
     <style id="frontend-typography-enforcer">
         :root {
-            --font-main: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-            --font-cyber: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-            --font-mono: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-            --bs-font-sans-serif: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-            --bs-body-font-family: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-            --bs-font-monospace: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+            --font-main: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-cyber: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --bs-font-sans-serif: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --bs-body-font-family: var(--font-main);
+            --bs-font-monospace: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --bs-body-font-size: 1rem;
-            font-size: 18px;
         }
         *,
         *::before,
-        *::after,
-        html,
-        body {
-            font-family: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        *::after {
+            font-family: var(--font-main);
         }
         .bi,
         [class^="bi-"],
         [class*=" bi-"] {
             font-family: "bootstrap-icons" !important;
         }
-        html, body {
-            font-size: 18px !important;
+        body {
+            font-size: 1rem;
+            line-height: 1.55;
+            text-align: start;
         }
-        h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6,
-        .navbar, .navbar-brand, .navbar-nav, .nav-link,
-        .dropdown-menu, .dropdown-item, .dropdown-header,
-        form, label, input, textarea, select, button,
-        .form-control, .form-select, .form-label, .form-check-label, .input-group-text,
-        table, thead, tbody, tfoot, tr, th, td, .table,
-        .card, .card-header, .card-body, .card-footer, .card-title, .card-subtitle, .card-text,
-        footer, .footer, .btn, .badge, .breadcrumb, .alert,
-        .font-cyber, .font-mono, .font-monospace, code, pre, kbd, samp, .cc-badge {
-            font-family: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+
+        /* Google-Recommended Fluid Typography & Hierarchy */
+        h1, .h1 {
+            font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+            line-height: 1.25;
+            text-wrap: balance;
         }
-        code, pre, kbd, samp {
-            font-size: max(1rem, 1em);
+        .display-4 {
+            font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
+            line-height: 1.22;
+            text-wrap: balance;
         }
-        small:not(.fs-1):not(.fs-2):not(.fs-3):not(.fs-4):not(.fs-5):not(.fs-6),
-        .small:not(.fs-1):not(.fs-2):not(.fs-3):not(.fs-4):not(.fs-5):not(.fs-6),
-        .text-small,
-        .badge:not(.fs-1):not(.fs-2):not(.fs-3):not(.fs-4):not(.fs-5):not(.fs-6),
+        .display-5 {
+            font-size: clamp(1.4rem, 1.18rem + 0.85vw, 1.85rem);
+            line-height: 1.25;
+            text-wrap: balance;
+        }
+        h2, .h2 {
+            font-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+            line-height: 1.28;
+            text-wrap: balance;
+        }
+        h3, .h3 {
+            font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
+            line-height: 1.32;
+            text-wrap: balance;
+        }
+        h4, .h4 {
+            font-size: 1.125rem;
+            line-height: 1.35;
+        }
+        h5, .h5 {
+            font-size: 1rem;
+            line-height: 1.35;
+        }
+        h6, .h6 {
+            font-size: 0.9375rem;
+            line-height: 1.35;
+        }
+        .fs-5 {
+            font-size: 1rem !important;
+            line-height: 1.6;
+        }
+
+        /* Crisp Navigation, Captions, Badges, Forms & Buttons */
+        small, .small, .text-small,
+        .form-text, figcaption, .figure-caption, .blockquote-footer {
+            font-size: 0.8125rem !important;
+            line-height: 1.45;
+        }
+        .badge {
+            font-size: 0.72rem !important;
+            font-weight: 600;
+            padding: 0.3em 0.62em;
+            line-height: 1.2;
+            white-space: normal;
+            max-width: 100%;
+        }
+        .telemetry-tag,
+        .brand-badge {
+            font-size: 0.75rem !important;
+            padding: 0.22rem 0.6rem;
+            line-height: 1.25;
+        }
+        .tag-pill,
+        .badge-category {
+            font-size: 0.78rem !important;
+            padding: 0.26rem 0.62rem;
+            line-height: 1.25;
+        }
+        .nav-link {
+            font-size: 0.9rem !important;
+            padding: 0.4rem 0.6rem;
+        }
+        .dropdown-item,
+        .dropdown-header {
+            font-size: 0.875rem !important;
+        }
+        .breadcrumb,
+        .breadcrumb-item {
+            font-size: 0.8125rem !important;
+        }
+        .btn {
+            --bs-btn-font-size: 0.875rem;
+            font-size: 0.875rem;
+            padding: 0.46rem 1rem;
+            border-radius: 8px;
+        }
         .btn-sm,
-        .btn-group-sm > .btn,
+        .btn-group-sm > .btn {
+            --bs-btn-font-size: 0.8125rem;
+            font-size: 0.8125rem !important;
+            padding: 0.3rem 0.72rem;
+        }
+        .btn-lg,
+        .btn-group-lg > .btn {
+            --bs-btn-font-size: 0.95rem;
+            font-size: 0.95rem !important;
+            padding: 0.58rem 1.3rem;
+        }
+        .form-control,
+        .form-select {
+            font-size: 0.9rem !important;
+            padding: 0.48rem 0.85rem;
+        }
         .form-control-sm,
         .form-select-sm,
         .input-group-sm > .form-control,
         .input-group-sm > .form-select,
         .input-group-sm > .input-group-text,
-        .input-group-sm > .btn,
-        .form-text,
-        figcaption,
-        .figure-caption,
-        .blockquote-footer,
-        .breadcrumb,
-        .breadcrumb-item,
-        .nav-link,
-        .dropdown-item,
-        .dropdown-header,
-        .card-text,
-        .form-control,
-        .form-select,
-        .form-label,
-        .input-group-text,
-        .table-sm,
-        .page-link,
-        .pagination-sm .page-link,
-        .telemetry-tag,
-        .brand-badge,
-        .tag-pill,
-        .badge-category,
-        .openseo-nav-tab,
-        .openseo-table,
-        .openseo-table th,
-        .badge-intent,
-        .rank-change-badge,
-        .bulk-textarea,
-        .bulk-nav-tab,
-        .bulk-filter-chip,
-        .bulk-table,
-        .bulk-table th,
-        .bulk-subtext,
-        .bulk-type-badge,
-        .bulk-shared-pill,
-        .bulk-cc-yes-pill,
-        .cc-badge,
-        .cc-toast,
-        .cc-counters {
-            font-size: 1rem !important;
+        .input-group-sm > .btn {
+            font-size: 0.8125rem !important;
         }
-        .btn {
-            --bs-btn-font-size: 1rem;
-            font-size: var(--bs-btn-font-size);
+        .form-label {
+            font-size: 0.875rem !important;
+            margin-bottom: 0.35rem;
         }
-        .btn-lg,
-        .btn-group-lg > .btn {
-            --bs-btn-font-size: 1.25rem;
-            font-size: 1.25rem;
+        .card-text {
+            font-size: 0.925rem !important;
+            line-height: 1.55;
+            text-wrap: pretty;
+        }
+        .post-content {
+            font-size: 1rem;
+            line-height: 1.7;
+            overflow-wrap: break-word;
+        }
+        .post-content p,
+        .post-content li {
+            text-wrap: pretty;
         }
         table, thead, tbody, tr, th, td, .table, footer, .footer {
-            font-size: 1rem;
+            font-size: 0.875rem;
         }
-        .badge {
-            white-space: normal;
-            max-width: 100%;
-            line-height: 1.3;
-        }
-        [style*="font-size: 0."]:not(.bi):not([class*="bi-"]),
-        [style*="font-size:0."]:not(.bi):not([class*="bi-"]),
-        [style*="font-size: ."]:not(.bi):not([class*="bi-"]),
-        [style*="font-size:."]:not(.bi):not([class*="bi-"]) {
-            font-size: 1rem !important;
+        .page-link,
+        .pagination-sm .page-link {
+            font-size: 0.85rem !important;
         }
 
-        /* 100% Full-Width Layout Across Entire Website */
+        /* Compact Header, Hero & Images */
+        .navbar-glass {
+            padding-top: 0.55rem !important;
+            padding-bottom: 0.55rem !important;
+        }
+        .hero-banner {
+            padding: 1.75rem 0 !important;
+        }
+        .featured-thumb {
+            max-height: 320px;
+        }
+        .author-avatar {
+            width: 34px;
+            height: 34px;
+        }
+        .author-avatar-lg {
+            width: 64px;
+            height: 64px;
+        }
+        .card-post {
+            border-radius: 14px;
+        }
+
+        /* Google-Recommended Centered Responsive Container Scale */
         .container,
         .container-sm,
         .container-md,
         .container-lg,
         .container-xl,
         .container-xxl {
-            max-width: 100% !important;
-            width: 100% !important;
-            padding-left: clamp(1rem, 2.5vw, 2.5rem) !important;
-            padding-right: clamp(1rem, 2.5vw, 2.5rem) !important;
-        }
-
-        .hero-banner,
-        .hero-banner .container,
-        .spotlight-card,
-        .card-post {
-            width: 100% !important;
+            max-width: min(100%, 1240px) !important;
+            width: 100%;
+            margin-inline: auto;
+            padding-inline: clamp(1rem, 2.5vw, 1.75rem) !important;
         }
 
         @media (max-width: 767.98px) {
@@ -1746,11 +1806,7 @@
             .container-lg,
             .container-xl,
             .container-xxl {
-                padding-left: 0.75rem !important;
-                padding-right: 0.75rem !important;
-            }
-            .card-post {
-                border-radius: 14px !important;
+                padding-inline: 0.85rem !important;
             }
         }
     </style>
@@ -1768,11 +1824,11 @@
     <div class="top-gradient-bar"></div>
 
     <!-- Top Navigation -->
-    <nav class="navbar navbar-expand-lg sticky-top navbar-glass py-3" role="navigation" aria-label="Main Navigation">
+    <nav class="navbar navbar-expand-lg sticky-top navbar-glass py-2" role="navigation" aria-label="Main Navigation">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
                 @if($siteLogo)
-                    <img src="{{ $siteLogo }}" alt="{{ $siteName }}" width="160" height="40" class="me-2" style="max-height: 40px; width: 160px; object-fit: contain; aspect-ratio: 160 / 40;" fetchpriority="high">
+                    <img src="{{ $siteLogo }}" alt="{{ $siteName }}" width="144" height="36" class="me-2" style="max-height: 36px; width: auto; max-width: 150px; object-fit: contain;" fetchpriority="high">
                 @else
                     <i class="bi bi-cpu fs-3 me-2 text-gradient"></i>
                     <span class="text-gradient font-cyber">{{ $siteName }}</span>
@@ -1847,7 +1903,7 @@
                                                 <li>
                                                     <a class="dropdown-item font-mono py-2 {{ $isBulkIpCheckerActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $bulkIpCheckerUrl }}" @if($isBulkIpCheckerActive) aria-current="page" @endif>
                                                         <i class="bi bi-hdd-network text-info me-2"></i> Bulk Website IP Checker
-                                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1" style="font-size: 1rem;">TOOL</span>
+                                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1">TOOL</span>
                                                     </a>
                                                 </li>
                                             @endif
@@ -1855,7 +1911,7 @@
                                                 <li>
                                                     <a class="dropdown-item font-mono py-2 {{ $isConvertCaseActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $convertCaseUrl }}" @if($isConvertCaseActive) aria-current="page" @endif>
                                                         <i class="bi bi-type text-warning me-2"></i> Convert Case
-                                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1" style="font-size: 1rem;">TOOL</span>
+                                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1">TOOL</span>
                                                     </a>
                                                 </li>
                                             @endif
@@ -1863,7 +1919,7 @@
                                                 <li>
                                                     <a class="dropdown-item font-mono py-2 {{ $isShrawanozAuditActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $shrawanozAuditUrl }}" @if($isShrawanozAuditActive) aria-current="page" @endif>
                                                         <i class="bi bi-radar text-success me-2"></i> SHRAWANOZ AUDIT SEO
-                                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1" style="font-size: 1rem;">SEO</span>
+                                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1">SEO</span>
                                                     </a>
                                                 </li>
                                             @endif
@@ -1954,19 +2010,19 @@
                                 <li>
                                     <a class="dropdown-item font-mono py-2 {{ $isBulkIpCheckerActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $bulkIpCheckerUrl }}" @if($isBulkIpCheckerActive) aria-current="page" @endif>
                                         <i class="bi bi-hdd-network text-info me-2"></i> Bulk Website IP Checker
-                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1" style="font-size: 1rem;">TOOL</span>
+                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1">TOOL</span>
                                     </a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item font-mono py-2 {{ $isConvertCaseActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $convertCaseUrl }}" @if($isConvertCaseActive) aria-current="page" @endif>
                                         <i class="bi bi-type text-warning me-2"></i> Convert Case
-                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1" style="font-size: 1rem;">TOOL</span>
+                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1">TOOL</span>
                                     </a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item font-mono py-2 {{ $isShrawanozAuditActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $shrawanozAuditUrl }}" @if($isShrawanozAuditActive) aria-current="page" @endif>
                                         <i class="bi bi-radar text-success me-2"></i> SHRAWANOZ AUDIT SEO
-                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1" style="font-size: 1rem;">SEO</span>
+                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1">SEO</span>
                                     </a>
                                 </li>
                                 <li><hr class="dropdown-divider border-secondary border-opacity-50"></li>
@@ -1980,7 +2036,7 @@
                         <!-- OpenSEO Suite Dropdown -->
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle {{ request()->routeIs('openseo.*') ? 'active text-gradient fw-bold' : '' }}" href="{{ route('openseo.domain') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-radar me-1 text-success"></i> OpenSEO <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1" style="font-size: 1rem;">SUITE</span>
+                                <i class="bi bi-radar me-1 text-success"></i> OpenSEO <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1">SUITE</span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-dark shadow border border-success border-opacity-25 rounded-3 py-2">
                                 <li>

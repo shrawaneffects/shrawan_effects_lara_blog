@@ -8,6 +8,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="text-scale" content="scale">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Admin Dashboard') - Admin Panel</title>
     @if($siteFavicon)
@@ -34,19 +35,21 @@
             --bs-font-sans-serif: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --bs-body-font-family: var(--font-main);
             --bs-font-monospace: 'JetBrains Mono', monospace;
-            --bs-body-font-size: 1rem;
-            --sidebar-width: 280px;
+            --bs-body-font-size: 0.875rem;
+            --sidebar-width: 248px;
             --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
             --gradient-sunset: linear-gradient(135deg, #f43f5e 0%, #fb7185 45%, #fb923c 100%);
             --gradient-emerald: linear-gradient(135deg, #10b981 0%, #14b8a6 50%, #06b6d4 100%);
-            font-size: 12px;
         }
         html, body {
-            font-family: var(--font-main) !important;
-            font-size: 12px !important;
+            font-family: var(--font-main);
             background-color: var(--bs-tertiary-bg);
-            min-height: 100vh;
+            min-height: 100dvh;
             overflow-x: hidden;
+        }
+        body {
+            font-size: 0.875rem;
+            line-height: 1.5;
         }
         h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6,
         .navbar, .navbar-brand, .nav-link, .dropdown-menu, .dropdown-item, .dropdown-header,
@@ -255,11 +258,11 @@
             --bs-font-sans-serif: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --bs-body-font-family: var(--font-main);
             --bs-font-monospace: 'JetBrains Mono', monospace;
-            font-size: 12px;
         }
-        html, body {
-            font-family: var(--font-main) !important;
-            font-size: 12px !important;
+        body {
+            font-family: var(--font-main);
+            font-size: 0.875rem;
+            line-height: 1.5;
         }
         .bi,
         [class^="bi-"],
@@ -277,6 +280,30 @@
         .stat-card, .admin-topbar, .btn, .badge, .breadcrumb, .alert {
             font-family: var(--font-main);
         }
+        .nav-item-header {
+            font-size: 0.72rem;
+            padding: 0.75rem 1.15rem 0.25rem;
+        }
+        .sidebar-link {
+            font-size: 0.875rem;
+            padding: 0.52rem 1.15rem;
+        }
+        .stat-card {
+            padding: 1.125rem;
+            border-radius: 12px;
+        }
+        .stat-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            font-size: 1.25rem;
+        }
+        .admin-topbar {
+            padding: 0.7rem 1.35rem;
+        }
+        small, .small {
+            font-size: 0.8125rem;
+        }
         .font-cyber {
             font-family: var(--font-cyber);
         }
@@ -284,9 +311,22 @@
             font-family: var(--font-mono) !important;
         }
         .badge {
+            font-size: 0.72rem;
             white-space: normal;
             max-width: 100%;
-            line-height: 1.3;
+            line-height: 1.25;
+        }
+        .btn {
+            font-size: 0.875rem;
+        }
+        .btn-sm {
+            font-size: 0.8125rem;
+        }
+        .form-control, .form-select {
+            font-size: 0.875rem;
+        }
+        .form-control-sm, .form-select-sm {
+            font-size: 0.8125rem;
         }
     </style>
 </head>
@@ -314,10 +354,10 @@
                 <span class="position-absolute bottom-0 end-0 bg-success border border-white rounded-circle" style="width: 10px; height: 10px;" title="Online"></span>
             </div>
             <div class="overflow-hidden flex-grow-1">
-                <div class="fw-bold text-truncate text-body" style="font-size: 1rem;" title="{{ auth()->user()->name }}">
+                <div class="fw-bold text-truncate text-body" title="{{ auth()->user()->name }}">
                     {{ auth()->user()->name }}
                 </div>
-                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1" style="font-size: 1rem;">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1">
                     <i class="bi bi-shield-check me-1"></i> {{ ucfirst(auth()->user()->role) }}
                 </span>
             </div>
@@ -336,7 +376,7 @@
                         <i class="bi bi-gear-wide-connected text-primary"></i>
                         <span class="d-flex align-items-center justify-content-between flex-wrap gap-1 w-100">
                             <span>Website Settings</span>
-                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1" style="font-size: 1rem;">Homepage & Logo</span>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1">Homepage & Logo</span>
                         </span>
                     </a>
                 </li>
@@ -500,13 +540,13 @@
                 <div class="dropdown">
                     <button class="btn btn-light border btn-sm dropdown-toggle d-flex align-items-center gap-2 rounded-pill px-3 py-1 shadow-sm" type="button" data-bs-toggle="dropdown">
                         <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="rounded-circle border" width="28" height="28" style="object-fit: cover;">
-                        <span class="fw-semibold text-body text-truncate" style="font-size: 1rem; max-width: 140px;">{{ auth()->user()->name }}</span>
-                        <span class="badge bg-primary-subtle text-primary rounded-pill d-none d-lg-inline-block" style="font-size: 1rem;">{{ ucfirst(auth()->user()->role) }}</span>
+                        <span class="fw-semibold text-body text-truncate" style="max-width: 140px;">{{ auth()->user()->name }}</span>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill d-none d-lg-inline-block">{{ ucfirst(auth()->user()->role) }}</span>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end shadow-sm rounded-3">
                         <li class="px-3 py-2 border-bottom mb-1 bg-body-tertiary">
                             <div class="fw-bold small">{{ auth()->user()->name }}</div>
-                            <small class="text-muted text-truncate d-block" style="font-size: 1rem;">{{ auth()->user()->email }}</small>
+                            <small class="text-muted text-truncate d-block">{{ auth()->user()->email }}</small>
                         </li>
                         <li>
                             <a class="dropdown-item py-1.5" href="{{ route('profile.edit') }}">

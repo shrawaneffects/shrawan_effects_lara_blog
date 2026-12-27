@@ -13,7 +13,7 @@
 @endsection
 
 @section('content')
-    <div class="py-5 hero-banner mb-5">
+    <div class="py-4 hero-banner mb-4">
         <div class="container position-relative" style="z-index: 1;">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-2">
@@ -35,7 +35,7 @@
     </div>
 
     <div class="container">
-        <div class="row g-5">
+        <div class="row g-4">
             <div class="col-lg-8">
                 <div class="row g-4">
                     @forelse($posts as $post)

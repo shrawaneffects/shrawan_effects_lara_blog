@@ -77,7 +77,7 @@
                                         {{ $post->author->name }}
                                     </a>
                                 </h6>
-                                <span class="text-body-secondary d-block" style="font-family: var(--font-main); font-size: 1rem;">
+                                <span class="text-body-secondary d-block small">
                                     {{ $post->published_at ? $post->published_at->format('M d, Y') : 'Draft' }} &bull;
                                     <i class="bi bi-clock me-1 text-success"></i>{{ $post->reading_time }}m read &bull;
                                     <i class="bi bi-eye me-1 text-success"></i>{{ number_format($post->views_count) }} views
@@ -87,7 +87,7 @@
 
                         <!-- Social Share Buttons with Gradient Hover -->
                         <div class="d-flex align-items-center gap-2">
-                            <span class="text-muted d-none d-sm-inline fw-semibold" style="font-size: 1rem;">Share:</span>
+                            <span class="text-muted d-none d-sm-inline fw-semibold small">Share:</span>
                             <a href="https://twitter.com/intent/tweet?text={{ urlencode($post->title) }}&url={{ urlencode(request()->fullUrl()) }}" target="_blank" class="btn btn-outline-secondary btn-sm rounded-circle p-2 hover-lift" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;" title="Share on X">
                                 <i class="bi bi-twitter-x"></i>
                             </a>
@@ -119,7 +119,7 @@
                                     <i class="bi bi-list-nested text-gradient me-2 fs-4"></i>
                                     <span>Table of <span class="text-gradient">Contents</span></span>
                                 </h5>
-                                <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1" type="button" style="font-size: 1rem;">
+                                <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1" type="button">
                                     <i class="bi bi-chevron-down me-1"></i> <span>Toggle</span>
                                 </button>
                             </div>
@@ -127,8 +127,8 @@
                                 <ul class="list-unstyled mb-0 d-flex flex-column gap-2 border-top pt-3">
                                     @foreach($post->table_of_contents as $item)
                                         <li class="{{ $item['level'] === 3 ? 'ps-4' : '' }}">
-                                            <a href="#{{ $item['id'] }}" class="toc-link text-decoration-none text-body d-inline-flex align-items-center" style="font-size: 1rem;">
-                                                <i class="bi bi-chevron-right me-2 text-primary" style="font-size: 1rem;"></i>
+                                            <a href="#{{ $item['id'] }}" class="toc-link text-decoration-none text-body d-inline-flex align-items-center small">
+                                                <i class="bi bi-chevron-right me-2 text-primary"></i>
                                                 <span>{{ $item['title'] }}</span>
                                             </a>
                                         </li>
@@ -173,8 +173,8 @@
                                     @if(!empty($faq['question']) && !empty($faq['answer']))
                                         <div class="accordion-item border rounded-4 bg-body shadow-sm overflow-hidden hover-lift">
                                             <h2 class="accordion-header" id="faqHeading{{ $index }}">
-                                                <button class="accordion-button {{ $index !== 0 ? 'collapsed' : '' }} fw-bold text-body bg-transparent p-4" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse{{ $index }}" aria-expanded="{{ $index === 0 ? 'true' : 'false' }}" aria-controls="faqCollapse{{ $index }}">
-                                                    <span class="badge bg-primary-subtle text-primary rounded-circle me-3 px-2 py-1" style="font-size: 1rem;">Q{{ $index + 1 }}</span>
+                                                <button class="accordion-button {{ $index !== 0 ? 'collapsed' : '' }} fw-bold text-body bg-transparent p-3 p-md-4" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse{{ $index }}" aria-expanded="{{ $index === 0 ? 'true' : 'false' }}" aria-controls="faqCollapse{{ $index }}">
+                                                    <span class="badge bg-primary-subtle text-primary rounded-circle me-3 px-2 py-1">Q{{ $index + 1 }}</span>
                                                     {{ $faq['question'] }}
                                                 </button>
                                             </h2>
@@ -201,7 +201,7 @@
                                         {{ $post->author->name }}
                                     </a>
                                 </h4>
-                                <p class="text-body-secondary mb-0" style="font-size: 1rem;">{{ $post->author->bio ?? 'Tech writer and software architect.' }}</p>
+                                <p class="text-body-secondary mb-0 small">{{ $post->author->bio ?? 'Tech writer and software architect.' }}</p>
                             </div>
                         </div>
                     </div>
@@ -211,7 +211,7 @@
                         <div class="col-sm-6">
                             @if(isset($previousPost) && $previousPost)
                                 <div class="card h-100 border-0 shadow-sm p-3 rounded-4 bg-body hover-lift" style="border: 1px solid rgba(0,255,102,0.18) !important;">
-                                    <span class="text-success d-block" style="font-family: var(--font-main); font-size: 1rem;"><i class="bi bi-arrow-left me-1"></i> PREVIOUS ARTICLE</span>
+                                    <span class="text-success d-block small"><i class="bi bi-arrow-left me-1"></i> PREVIOUS ARTICLE</span>
                                     <h6 class="fw-bold mt-1 mb-0">
                                         <a href="{{ route('blog.show', $previousPost->slug) }}" class="text-decoration-none text-body">
                                             {{ Str::limit($previousPost->title, 45) }}
@@ -223,7 +223,7 @@
                         <div class="col-sm-6 text-sm-end">
                             @if(isset($nextPost) && $nextPost)
                                 <div class="card h-100 border-0 shadow-sm p-3 rounded-4 bg-body hover-lift" style="border: 1px solid rgba(0,255,102,0.18) !important;">
-                                    <span class="text-success d-block" style="font-family: var(--font-main); font-size: 1rem;">NEXT ARTICLE <i class="bi bi-arrow-right ms-1"></i></span>
+                                    <span class="text-success d-block small">NEXT ARTICLE <i class="bi bi-arrow-right ms-1"></i></span>
                                     <h6 class="fw-bold mt-1 mb-0">
                                         <a href="{{ route('blog.show', $nextPost->slug) }}" class="text-decoration-none text-body">
                                             {{ Str::limit($nextPost->title, 45) }}
@@ -247,7 +247,7 @@
                                     <i class="bi bi-diagram-3-fill text-primary me-2"></i>
                                     <span>Knowledge Graph & <span class="text-gradient">Connected Guides</span></span>
                                 </h5>
-                                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1" style="font-size: 1rem;">
+                                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1">
                                     {{ $incomingPosts->count() }} Inbound &bull; {{ $outgoingPosts->count() }} Outbound
                                 </span>
                             </div>
@@ -257,13 +257,13 @@
                                 @if($incomingPosts->count() > 0)
                                     <div class="{{ $outgoingPosts->count() > 0 ? 'col-md-6' : 'col-12' }}">
                                         <div class="p-3 rounded-3 bg-body-tertiary h-100">
-                                            <h6 class="fw-bold text-muted text-uppercase mb-2" style="font-size: 1rem;">
+                                            <h6 class="fw-bold text-muted text-uppercase mb-2 small">
                                                 <i class="bi bi-arrow-down-left-square-fill text-success me-1"></i> Articles Linking Here (Inbound)
                                             </h6>
                                             <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
                                                 @foreach($incomingPosts as $inPost)
                                                     <li>
-                                                        <a href="{{ route('blog.show', $inPost->slug) }}" class="text-decoration-none text-body fw-semibold d-flex align-items-center justify-content-between hover-lift" style="font-size: 1rem;">
+                                                        <a href="{{ route('blog.show', $inPost->slug) }}" class="text-decoration-none text-body fw-semibold d-flex align-items-center justify-content-between hover-lift small">
                                                             <span class="text-truncate" style="max-width: 85%;">{{ $inPost->title }}</span>
                                                             <i class="bi bi-arrow-right-short text-primary"></i>
                                                         </a>
@@ -278,13 +278,13 @@
                                 @if($outgoingPosts->count() > 0)
                                     <div class="{{ $incomingPosts->count() > 0 ? 'col-md-6' : 'col-12' }}">
                                         <div class="p-3 rounded-3 bg-body-tertiary h-100">
-                                            <h6 class="fw-bold text-muted text-uppercase mb-2" style="font-size: 1rem;">
+                                            <h6 class="fw-bold text-muted text-uppercase mb-2 small">
                                                 <i class="bi bi-arrow-up-right-square-fill text-info me-1"></i> Referenced Guides (Outbound)
                                             </h6>
                                             <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
                                                 @foreach($outgoingPosts as $outPost)
                                                     <li>
-                                                        <a href="{{ route('blog.show', $outPost->slug) }}" class="text-decoration-none text-body fw-semibold d-flex align-items-center justify-content-between hover-lift" style="font-size: 1rem;">
+                                                        <a href="{{ route('blog.show', $outPost->slug) }}" class="text-decoration-none text-body fw-semibold d-flex align-items-center justify-content-between hover-lift small">
                                                             <span class="text-truncate" style="max-width: 85%;">{{ $outPost->title }}</span>
                                                             <i class="bi bi-arrow-right-short text-primary"></i>
                                                         </a>
@@ -318,7 +318,7 @@
                                                         {{ Str::limit($rPost->title, 45) }}
                                                     </a>
                                                 </h6>
-                                                <div class="mt-auto text-muted" style="font-size: 1rem;">
+                                                <div class="mt-auto text-muted small">
                                                     <i class="bi bi-clock me-1 text-primary"></i>{{ $rPost->reading_time }} min read
                                                 </div>
                                             </div>

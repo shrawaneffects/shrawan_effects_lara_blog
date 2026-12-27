@@ -4,7 +4,7 @@
 @section('canonical_url', route('faq'))
 
 @section('content')
-    <div class="py-5 hero-banner mb-5">
+    <div class="py-4 hero-banner mb-4">
         <div class="container position-relative" style="z-index: 1;">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-2">

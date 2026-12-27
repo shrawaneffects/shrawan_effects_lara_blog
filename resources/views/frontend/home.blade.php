@@ -84,7 +84,7 @@
                                     <img src="{{ $leadPost->author->avatar_url }}" alt="{{ $leadPost->author->name }}" class="author-avatar me-3" width="40" height="40" loading="lazy" decoding="async">
                                     <div class="d-flex flex-column">
                                         <h6 class="mb-0 fw-semibold">{{ $leadPost->author->name }}</h6>
-                                        <span class="text-body-secondary font-mono" style="font-size: 1rem;">
+                                        <span class="text-body-secondary font-mono small">
                                             {{ $leadPost->published_at ? $leadPost->published_at->format('M d, Y') : 'Recently' }} &bull; // {{ $leadPost->reading_time }} MIN READ
                                         </span>
                                     </div>
@@ -113,10 +113,10 @@
                                             {{ $fPost->title }}
                                         </a>
                                     </h5>
-                                    <p class="card-text text-body-secondary mt-1 mb-3" style="font-size: 1rem;">
+                                    <p class="card-text text-body-secondary mt-1 mb-3 small">
                                         {{ Str::limit($fPost->excerpt, 110) }}
                                     </p>
-                                    <div class="d-flex align-items-center justify-content-between mt-auto pt-2 border-top border-secondary border-opacity-25 text-body-secondary font-mono" style="font-size: 1rem;">
+                                    <div class="d-flex align-items-center justify-content-between mt-auto pt-2 border-top border-secondary border-opacity-25 text-body-secondary font-mono small">
                                         <div class="d-flex align-items-center gap-2">
                                             @if($fPost->author)
                                                 <img src="{{ $fPost->author->avatar_url }}" alt="{{ $fPost->author->name }}" class="rounded-circle author-avatar" width="22" height="22" loading="lazy" decoding="async" style="width: 22px; height: 22px;">
@@ -140,7 +140,7 @@
 
     <!-- Trending Articles Strip -->
     @if($trendingPosts->count() > 0)
-        <section class="py-5 border-bottom position-relative" style="background: rgba(9,18,6,0.35);">
+        <section class="py-4 border-bottom position-relative" style="background: rgba(9,18,6,0.35);">
             <div class="container">
                 <div class="d-flex align-items-center justify-content-between mb-4">
                     <h3 class="fw-bold mb-0 d-flex align-items-center font-cyber">
@@ -160,14 +160,14 @@
                                 <div class="d-flex flex-column">
                                     <div class="d-flex align-items-center gap-2 mb-1">
                                         <img src="{{ $tPost->author->avatar_url }}" alt="{{ $tPost->author->name }}" class="rounded-circle author-avatar" width="22" height="22" loading="lazy" decoding="async" style="width: 22px; height: 22px;">
-                                        <span class="fw-semibold" style="font-size: 1rem;">{{ $tPost->author->name }}</span>
+                                        <span class="fw-semibold small">{{ $tPost->author->name }}</span>
                                     </div>
                                     <h6 class="fw-bold mb-2">
                                         <a href="{{ route('blog.show', $tPost->slug) }}" class="text-decoration-none text-body">
                                             {{ Str::limit($tPost->title, 65) }}
                                         </a>
                                     </h6>
-                                    <div class="mt-auto font-mono text-body-secondary" style="font-size: 1rem;">
+                                    <div class="mt-auto font-mono text-body-secondary small">
                                         <span>{{ $tPost->published_at ? $tPost->published_at->format('M d, Y') : 'Recent' }}</span>
                                         <span class="mx-1">&bull;</span>
                                         <span class="text-success"><i class="bi bi-eye me-1"></i>{{ number_format($tPost->views_count) }}</span>
@@ -183,7 +183,7 @@
 
     <!-- Category Highlights Section -->
     @if($categories->count() > 0)
-        <section class="py-5 border-bottom position-relative">
+        <section class="py-4 border-bottom position-relative">
             <div class="container">
                 <div class="d-flex align-items-center justify-content-between mb-4">
                     <h3 class="fw-bold mb-0 font-cyber">
@@ -218,9 +218,9 @@
     </div>
 
     <!-- Latest Articles with Sidebar -->
-    <section class="py-5">
+    <section class="py-4">
         <div class="container">
-            <div class="row g-5">
+            <div class="row g-4">
                 <!-- Articles Grid -->
                 <div class="col-lg-8">
                     <div class="d-flex align-items-center justify-content-between mb-4">
@@ -249,15 +249,15 @@
                                                 {{ $post->title }}
                                             </a>
                                         </h5>
-                                        <p class="card-text text-body-secondary mb-3" style="font-size: 1rem;">
+                                        <p class="card-text text-body-secondary mb-3 small">
                                             {{ Str::limit($post->excerpt, 110) }}
                                         </p>
                                         <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
                                             <div class="d-flex align-items-center">
                                                 <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="author-avatar me-2" width="32" height="32" loading="lazy" decoding="async" style="width: 32px; height: 32px;">
-                                                <span class="fw-semibold" style="font-size: 1rem;">{{ $post->author->name }}</span>
+                                                <span class="fw-semibold small">{{ $post->author->name }}</span>
                                             </div>
-                                            <div class="font-mono text-body-secondary" style="font-size: 1rem;">
+                                            <div class="font-mono text-body-secondary small">
                                                 <i class="bi bi-clock me-1 text-success"></i>{{ $post->reading_time }}m
                                             </div>
                                         </div>
@@ -266,10 +266,10 @@
                             </div>
                         @empty
                             <div class="col-12">
-                                <div class="p-5 text-center rounded-4 empty-state-box">
+                                <div class="p-4 text-center rounded-4 empty-state-box">
                                     <i class="bi bi-cpu fs-1 text-success opacity-50"></i>
                                     <h5 class="mt-3 font-cyber">NO DATA PACKETS DETECTED</h5>
-                                    <p class="text-body-secondary font-mono" style="font-size: 1rem;">No posts published yet.</p>
+                                    <p class="text-body-secondary font-mono small">No posts published yet.</p>
                                 </div>
                             </div>
                         @endforelse
@@ -290,7 +290,7 @@
                             <h5 class="fw-bold mb-3 font-cyber"><i class="bi bi-search me-2 text-success"></i> Search Articles</h5>
                             <form action="{{ route('blog.index') }}" method="GET" role="search">
                                 <div class="input-group">
-                                    <input type="text" name="search" class="form-control rounded-start-pill ps-3" placeholder="Search articles..." aria-label="Search articles by keywords" style="border-color: rgba(0,255,102,0.25); font-family: var(--font-main); font-size: 1rem;">
+                                    <input type="text" name="search" class="form-control rounded-start-pill ps-3" placeholder="Search articles..." aria-label="Search articles by keywords" style="border-color: rgba(0,255,102,0.25); font-family: var(--font-main);">
                                     <button class="btn btn-gradient rounded-end-pill px-3" type="submit" aria-label="Search articles"><i class="bi bi-search" aria-hidden="true"></i></button>
                                 </div>
                             </form>
@@ -314,11 +314,11 @@
                         @include('components.ad-slot', ['slotName' => 'sidebar', 'label' => 'Sidebar Display Ad (300x250)', 'minHeight' => '250px', 'class' => 'my-0'])
 
                         <!-- Newsletter CTA Card -->
-                        <div class="card card-newsletter-gradient p-4 p-md-5 text-white hover-lift">
+                        <div class="card card-newsletter-gradient p-4 text-white hover-lift">
                             <div class="position-relative" style="z-index: 1;">
-                                <i class="bi bi-broadcast-pin fs-1 mb-2 d-inline-block text-success"></i>
+                                <i class="bi bi-broadcast-pin fs-2 mb-2 d-inline-block text-success"></i>
                                 <h4 class="fw-bold font-cyber">Subscribe Newsletter</h4>
-                                <p class="text-white-50" style="font-size: 1rem;">Receive curated web development tutorials, tech insights, and software updates.</p>
+                                <p class="text-white-50 small">Receive curated web development tutorials, tech insights, and software updates.</p>
                                 <form action="{{ route('newsletter.store') }}" method="POST">
                                     @csrf
                                     <div class="mb-3">

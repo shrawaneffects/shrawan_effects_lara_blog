@@ -26,11 +26,11 @@
     <div class="container-xl px-3 px-md-4">
         <!-- Tool Article Title -->
         <div class="mb-4">
-            <h1 class="display-5 fw-bold text-body mb-3" style="letter-spacing: -0.02em; line-height: 1.2;">
+            <h1 class="display-5 fw-bold text-body mb-2" style="letter-spacing: -0.02em; line-height: 1.25;">
                 {{ $toolTitle }}
             </h1>
             @if(!empty($tool->summary))
-                <p class="lead text-body-secondary mb-0" style="font-size: 1.15rem; line-height: 1.6;">
+                <p class="lead text-body-secondary mb-0">
                     {{ $tool->summary }}
                 </p>
             @endif

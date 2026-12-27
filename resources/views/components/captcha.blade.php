@@ -6,15 +6,15 @@
         <label class="form-label fw-semibold mb-0">
             <i class="bi bi-shield-lock text-success me-1"></i> Security Verification
         </label>
-        <button type="button" class="btn btn-sm btn-link p-0 text-decoration-none captcha-refresh-btn text-success" style="font-size: 1rem;" title="Get new question">
+        <button type="button" class="btn btn-sm btn-link p-0 text-decoration-none captcha-refresh-btn text-success" title="Get new question">
             <i class="bi bi-arrow-clockwise me-1"></i> Refresh
         </button>
     </div>
     <div class="input-group">
-        <span class="input-group-text font-mono fw-bold captcha-question-badge" style="min-width: 105px; justify-content: center; letter-spacing: 1px; font-size: 1rem;">
+        <span class="input-group-text font-mono fw-bold captcha-question-badge" style="min-width: 96px; justify-content: center; letter-spacing: 0.5px;">
             {{ $captcha['question'] ?? '8 + 5' }} = ?
         </span>
-        <input type="number" name="captcha_answer" class="form-control font-mono fw-bold captcha-answer-input" placeholder="Answer" required autocomplete="off" style="font-size: 1rem;">
+        <input type="number" name="captcha_answer" class="form-control font-mono fw-bold captcha-answer-input" placeholder="Answer" required autocomplete="off">
     </div>
     <input type="hidden" name="captcha_token" class="captcha-token-input" value="{{ $captcha['token'] ?? '' }}">
     <input type="hidden" name="captcha_timestamp" class="captcha-timestamp-input" value="{{ $captcha['timestamp'] ?? time() }}">

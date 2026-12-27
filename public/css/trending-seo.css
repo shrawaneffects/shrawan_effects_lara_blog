@@ -9,8 +9,7 @@
     --bs-font-sans-serif: 'Google Sans', 'Google Sans Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --bs-body-font-family: var(--font-main);
     --bs-font-monospace: 'JetBrains Mono', monospace;
-    --bs-body-font-size: 1rem;
-    font-size: 18px;
+    --bs-body-font-size: 0.9375rem;
     --grade-a-plus: #10b981;
     --grade-a: #06b6d4;
     --grade-b: #3b82f6;
@@ -19,10 +18,9 @@
     --grade-f: #ef4444;
 }
 
-html,
 body {
     font-family: var(--font-main);
-    font-size: 18px;
+    line-height: 1.55;
 }
 
 h1, h2, h3, h4, h5, h6,
@@ -52,40 +50,32 @@ samp {
     font-family: var(--font-mono);
 }
 
-code,
-pre,
-kbd,
-samp {
-    font-size: max(1rem, 1em);
-}
-
-p, li, label,
-.nav-link, .dropdown-item, .dropdown-header,
-.card-text, .form-control, .form-select, .form-label, .form-check-label, .input-group-text,
-.breadcrumb, .breadcrumb-item,
-.sidebar-link, .nav-item-header,
-footer, .footer,
-table, thead, tbody, tr, th, td, .table {
-    font-size: 1rem;
-}
-
 small, .small, .text-small,
-.form-text, figcaption, .figure-caption, .blockquote-footer,
+.form-text, figcaption, .figure-caption, .blockquote-footer {
+    font-size: 0.8125rem;
+}
+
 .badge,
-.badge-follow, .badge-nofollow, .badge-sponsored, .badge-ugc,
-.btn, .btn-sm, .btn-group-sm > .btn,
+.badge-follow, .badge-nofollow, .badge-sponsored, .badge-ugc {
+    font-size: 0.72rem;
+}
+
+.btn {
+    font-size: 0.875rem;
+}
+
+.btn-sm, .btn-group-sm > .btn,
 .form-control-sm, .form-select-sm,
 .input-group-sm > .form-control,
 .input-group-sm > .form-select,
 .input-group-sm > .input-group-text,
-.input-group-sm > .btn,
-.table-sm, .page-link, .pagination-sm .page-link {
-    font-size: 1rem;
+.input-group-sm > .btn {
+    font-size: 0.8125rem;
 }
 
 .btn-lg,
 .btn-group-lg > .btn {
-    font-size: 1.25rem;
+    font-size: 0.95rem;
 }
 
 /* Glassmorphism Card Panels */

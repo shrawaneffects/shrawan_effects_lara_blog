@@ -13,7 +13,7 @@
 @endsection
 
 @section('content')
-    <div class="py-5 hero-banner mb-5">
+    <div class="py-4 hero-banner mb-4">
         <div class="container position-relative" style="z-index: 1;">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-2">
@@ -35,7 +35,7 @@
     </div>
 
     <div class="container">
-        <div class="row g-5">
+        <div class="row g-4">
             <div class="col-lg-8">
                 <div class="row g-4">
                     @forelse($posts as $post)
@@ -50,15 +50,15 @@
                                             {{ $post->title }}
                                         </a>
                                     </h5>
-                                    <p class="card-text text-body-secondary mb-3" style="font-size: 1rem;">
+                                    <p class="card-text text-body-secondary mb-3 small">
                                         {{ Str::limit($post->excerpt, 110) }}
                                     </p>
                                     <div class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between">
                                         <div class="d-flex align-items-center">
-                                            <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="author-avatar me-2" style="width: 32px; height: 32px;">
-                                            <span class="fw-semibold" style="font-size: 1rem;">{{ $post->author->name }}</span>
+                                            <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="author-avatar me-2" style="width: 30px; height: 30px;">
+                                            <span class="fw-semibold small">{{ $post->author->name }}</span>
                                         </div>
-                                        <div class="text-body-secondary" style="font-size: 1rem;">
+                                        <div class="text-body-secondary small">
                                             <i class="bi bi-clock me-1 text-primary"></i>{{ $post->reading_time }} min
                                         </div>
                                     </div>
