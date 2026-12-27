@@ -152,8 +152,8 @@ HTML;
     $bulkIpData = [
         'title' => 'Bulk Website IP Checker & Subnet Analyzer',
         'slug' => 'bulk-website-ip-checker',
-        'url' => '/services/bulk-website-ip-checker',
-        'route_name' => 'services.bulk-ip-checker',
+        'url' => '/tools/bulk-website-ip-checker',
+        'route_name' => 'tools.bulk-ip-checker',
         'type' => 'frontend',
         'category' => 'Network & Infrastructure',
         'icon' => 'bi-hdd-network',
@@ -162,11 +162,11 @@ HTML;
         'content' => $bulkIpContent,
         'enable_toc' => true,
         'faqs' => json_encode($bulkIpFaqs),
-        'related_tools' => json_encode(['convertcase', 'seo-grader']),
+        'related_tools' => json_encode(['sitemap-generator', 'convertcase', 'shrawanoz-audit-seo']),
         'related_posts' => json_encode($samplePostIds),
         'meta_title' => 'Bulk Website IP Checker & Class-C Subnet Analyzer (10,000+ Domains) - Shrawan Effects',
         'meta_description' => 'Free Bulk Website IP Checker supporting 10,000+ domains. Resolve IPv4 & IPv6, detect CDN/Proxy/Cloud/Hosting IP types, find Same-IP & Class-C (/24) shared hosting footprints, and export CSV/JSON.',
-        'canonical_url' => 'https://shrawaneffects.com/services/bulk-website-ip-checker',
+        'canonical_url' => 'https://shrawaneffects.com/tools/bulk-website-ip-checker',
         'is_active' => true,
         'is_featured' => true,
         'order' => 1,
@@ -232,21 +232,21 @@ HTML;
     $convertCaseData = [
         'title' => 'Convert Case (Online Text Case Converter)',
         'slug' => 'convertcase',
-        'url' => '/services/convertcase',
-        'route_name' => 'services.convertcase',
+        'url' => '/tools/convertcase',
+        'route_name' => 'tools.convertcase',
         'type' => 'frontend',
         'category' => 'Text & Content Utilities',
         'icon' => 'bi-type',
-        'badge' => 'NEW',
+        'badge' => 'TOOL',
         'summary' => 'Instantly transforms text into Sentence case, lower case, UPPER CASE, Capitalized Case, alternating case, Title Case, and InVeRsE CaSe with live character and word counters.',
         'content' => $convertCaseContent,
         'enable_toc' => true,
         'faqs' => json_encode($convertCaseFaqs),
-        'related_tools' => json_encode(['bulk-website-ip-checker', 'seo-grader']),
+        'related_tools' => json_encode(['sitemap-generator', 'bulk-website-ip-checker', 'shrawanoz-audit-seo']),
         'related_posts' => json_encode($samplePostIds),
         'meta_title' => 'Convert Case - Online Text Case Converter | Shrawan Effects',
         'meta_description' => 'Free online Convert Case tool. Instantly convert text between Sentence case, lower case, UPPER CASE, Capitalized Case, alternating case, Title Case, and InVeRsE CaSe with live character and word counters.',
-        'canonical_url' => 'https://shrawaneffects.com/services/convertcase',
+        'canonical_url' => 'https://shrawaneffects.com/tools/convertcase',
         'is_active' => true,
         'is_featured' => true,
         'order' => 2,
@@ -451,6 +451,148 @@ HTML;
                 'content' => DB::raw("REPLACE(content, 'Γé╣', '₹')")
             ]);
         echo "Fixed Rupee currency encoding on {$fixedServices} service rows.\n";
+    }
+
+    // 10. Create XML Sitemap Generator database tables (up to 10,000 links)
+    if (!Schema::hasTable('sitemap_generator_runs')) {
+        Schema::create('sitemap_generator_runs', function (Blueprint $table) {
+            $table->id();
+            $table->string('target_url', 500);
+            $table->string('domain', 255)->index();
+            $table->string('mode', 30)->default('crawl');
+            $table->string('status', 30)->default('crawling')->index();
+            $table->integer('max_links')->default(2500);
+            $table->integer('split_limit')->default(1000);
+            $table->json('include_types')->nullable();
+            $table->json('options')->nullable();
+            $table->integer('total_discovered')->default(0);
+            $table->integer('total_crawled')->default(0);
+            $table->integer('total_indexable')->default(0);
+            $table->integer('total_excluded')->default(0);
+            $table->json('type_counts')->nullable();
+            $table->json('excluded_summary')->nullable();
+            $table->timestamp('started_at')->nullable();
+            $table->timestamp('completed_at')->nullable();
+            $table->timestamps();
+        });
+        echo "Created 'sitemap_generator_runs' table.\n";
+    }
+
+    if (!Schema::hasTable('sitemap_generator_items')) {
+        Schema::create('sitemap_generator_items', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('run_id')->constrained('sitemap_generator_runs')->cascadeOnDelete();
+            $table->string('url', 700);
+            $table->char('url_hash', 40);
+            $table->string('entity_type', 30)->default('page')->index();
+            $table->string('found_on_url', 700)->nullable();
+            $table->boolean('is_crawled')->default(false)->index();
+            $table->boolean('is_indexable')->default(false)->index();
+            $table->string('exclude_reason', 255)->nullable();
+            $table->smallInteger('status_code')->nullable()->index();
+            $table->string('title', 500)->nullable();
+            $table->string('canonical_url', 700)->nullable();
+            $table->string('lastmod', 40)->nullable();
+            $table->string('content_type', 120)->nullable();
+            $table->string('priority', 10)->nullable();
+            $table->string('changefreq', 20)->nullable();
+            $table->json('images')->nullable();
+            $table->json('videos')->nullable();
+            $table->timestamps();
+
+            $table->unique(['run_id', 'url_hash']);
+        });
+        echo "Created 'sitemap_generator_items' table.\n";
+    }
+
+    // 11. Seed XML Sitemap Generator tool entry with Google/Yoast/AIOSEO/RankMath guide & FAQs
+    $sitemapGuideContent = <<<HTML
+<h2>Why XML Sitemaps Matter for Search Engine Crawling</h2>
+<p>An XML sitemap acts as a clean blueprint of your indexable Posts, Pages, Categories, Tags, Images, Videos, and Documents. Adopting best practices from <strong>Google Search Central</strong> alongside leading WordPress SEO suites like <strong>Yoast SEO</strong>, <strong>Rank Math</strong>, and <strong>All in One SEO (AIOSEO)</strong> ensures search bots spend crawl budget strictly on canonical, high-value <code>200 OK</code> URLs.</p>
+
+<h2>Key Standards Implemented in This Generator</h2>
+<h3>Modular Sitemap Index Architecture (Yoast / Rank Math / AIOSEO)</h3>
+<p>Instead of dumping thousands of mixed links into a single flat file, modular mode produces a master <code>sitemap_index.xml</code> linked to separated sub-sitemaps: <code>post-sitemap.xml</code>, <code>page-sitemap.xml</code>, <code>category-sitemap.xml</code>, <code>tag-sitemap.xml</code>, <code>image-sitemap.xml</code>, <code>video-sitemap.xml</code>, and <code>document-sitemap.xml</code>.</p>
+
+<h3>Smart Splitting &amp; Pagination (1,000–10,000 Links)</h3>
+<p>Google caps individual sitemaps at 50,000 URLs and 50 MB uncompressed, while Yoast SEO and Rank Math default to 1,000 URLs per file (and AIOSEO defaults to 2,000) to keep parsing lightweight. When any content type exceeds your selected split limit, numbered chunks (such as <code>post-sitemap2.xml</code>) are generated automatically.</p>
+
+<h3>Clean Google Mode &amp; Honest W3C &lt;lastmod&gt;</h3>
+<p>Google Search Central explicitly ignores <code>&lt;priority&gt;</code> and <code>&lt;changefreq&gt;</code> and evaluates only accurate W3C Datetime <code>&lt;lastmod&gt;</code> timestamps. Enable <strong>Google Clean Mode</strong> for lean XML or toggle legacy tags on for Bing and Yandex compatibility.</p>
+
+<h3>Strict Indexability Filtering &amp; Media Extensions</h3>
+<p>Redirects (3xx), broken links (4xx/5xx), <code>noindex</code> pages, non-self canonicals, and query parameter traps are filtered out automatically, while discovered media attaches official <code>xmlns:image</code> and <code>xmlns:video</code> extensions.</p>
+HTML;
+
+    $sitemapFaqs = [
+        [
+            'question' => 'How many links can I generate in a single sitemap run?',
+            'answer' => 'You can crawl a website or paste/import up to 10,000 links in a single run, with automatic splitting into 1,000, 2,000, 5,000, or 10,000-URL sub-sitemaps inside a master sitemap_index.xml.'
+        ],
+        [
+            'question' => 'Which content and media types are supported?',
+            'answer' => 'The generator supports Posts/Articles, Static Pages, Categories, Tags, Images (image:image extensions + image-sitemap.xml), Videos (video:video extensions + video-sitemap.xml), Documents (.pdf, .docx, .xlsx, .pptx, etc.), and Archive/Other URLs.'
+        ],
+        [
+            'question' => 'Why does Google Clean Mode omit <priority> and <changefreq>?',
+            'answer' => 'Google Search Central documentation confirms Google ignores priority and changefreq tags because site owners often inflate them uniformly. You can uncheck Google Clean Mode anytime if you also want legacy tags for Bing or Yandex.'
+        ],
+        [
+            'question' => 'Should I submit sitemap_index.xml or individual sub-sitemaps to Google Search Console?',
+            'answer' => 'Following Yoast SEO, Rank Math, and AIOSEO best practices, upload all files from the ZIP package to your domain root and submit only your master sitemap_index.xml in Google Search Console and declare it inside robots.txt.'
+        ]
+    ];
+
+    $smTool = DB::table('tools')->where('slug', 'sitemap-generator')->first();
+    $smToolData = [
+        'title' => 'XML Sitemap Generator (Up to 10,000 Links)',
+        'slug' => 'sitemap-generator',
+        'url' => '/tools/sitemap-generator',
+        'route_name' => 'tools.sitemap-generator',
+        'type' => 'frontend',
+        'category' => 'SEO & Sitemaps',
+        'icon' => 'bi-diagram-3',
+        'badge' => 'NEW',
+        'summary' => 'Crawl websites or paste up to 10,000 URLs to build Google Search Central, Yoast SEO, Rank Math, and AIOSEO compliant XML sitemaps for Posts, Pages, Categories, Tags, Images, Videos, and Documents.',
+        'content' => $sitemapGuideContent,
+        'enable_toc' => true,
+        'faqs' => json_encode($sitemapFaqs),
+        'related_tools' => json_encode(['shrawanoz-audit-seo', 'bulk-website-ip-checker', 'convertcase']),
+        'related_posts' => json_encode($samplePostIds),
+        'meta_title' => 'XML Sitemap Generator (10,000 Links) - Google, Yoast & Rank Math Standard | Shrawan Effects',
+        'meta_description' => 'Generate Google Search Central, Yoast SEO, AIOSEO, and Rank Math compliant XML sitemaps for Posts, Pages, Categories, Tags, Images, Videos, and Documents up to 10,000 links.',
+        'canonical_url' => 'https://shrawaneffects.com/tools/sitemap-generator',
+        'is_active' => true,
+        'is_featured' => true,
+        'order' => 3,
+        'updated_at' => now(),
+    ];
+
+    if ($smTool) {
+        DB::table('tools')->where('id', $smTool->id)->update($smToolData);
+        echo "Updated 'sitemap-generator' tool entry.\n";
+    } else {
+        $smToolData['created_at'] = now();
+        DB::table('tools')->insert($smToolData);
+        echo "Created 'sitemap-generator' tool entry.\n";
+    }
+
+    // 12. Convert header/footer menu item "Services" -> "Tools"
+    if (Schema::hasTable('menu_items')) {
+        $updatedMenu = DB::table('menu_items')
+            ->where(function ($q) {
+                $q->where('url', 'LIKE', '%/services%')
+                  ->orWhere('title', 'Services')
+                  ->orWhere('title', 'Our Services');
+            })
+            ->whereNull('parent_id')
+            ->update([
+                'title' => 'Tools',
+                'url' => '/tools',
+                'icon' => 'bi bi-tools',
+                'updated_at' => now(),
+            ]);
+        echo "Updated {$updatedMenu} top-level Services menu item(s) to Tools.\n";
     }
 
     echo "=== Database Deploy Updates Completed Successfully ===\n";

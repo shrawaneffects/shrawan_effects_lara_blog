@@ -11,8 +11,10 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\ToolFrontendController;
 use App\Http\Controllers\BulkIpCheckerController;
 use App\Http\Controllers\ConvertCaseController;
+use App\Http\Controllers\SitemapGeneratorController;
 use App\Http\Controllers\ShrawanozAuditController;
 use App\Http\Controllers\SitemapController;
 
@@ -64,10 +66,25 @@ Route::post('/blog/{post}/comments', [CommentController::class, 'store'])->name(
 Route::post('/newsletter', [NewsletterController::class, 'store'])->name('newsletter.store');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::get('/tools', [ToolFrontendController::class, 'index'])->name('tools.index');
+Route::get('/tools/bulk-website-ip-checker', [BulkIpCheckerController::class, 'index'])->name('tools.bulk-ip-checker');
+Route::post('/tools/bulk-website-ip-checker/resolve', [BulkIpCheckerController::class, 'resolve'])->name('tools.bulk-ip-checker.resolve');
+Route::get('/tools/convertcase', [ConvertCaseController::class, 'index'])->name('tools.convertcase');
+Route::get('/tools/sitemap-generator', [SitemapGeneratorController::class, 'index'])->name('tools.sitemap-generator');
+Route::post('/tools/sitemap-generator/start', [SitemapGeneratorController::class, 'start'])->name('tools.sitemap-generator.start');
+Route::post('/tools/sitemap-generator/generate-from-list', [SitemapGeneratorController::class, 'generateFromList'])->name('tools.sitemap-generator.list');
+Route::post('/tools/sitemap-generator/{run}/crawl-batch', [SitemapGeneratorController::class, 'crawlBatch'])->name('tools.sitemap-generator.crawl-batch');
+Route::post('/tools/sitemap-generator/{run}/stop', [SitemapGeneratorController::class, 'stop'])->name('tools.sitemap-generator.stop');
+Route::get('/tools/sitemap-generator/{run}/data', [SitemapGeneratorController::class, 'data'])->name('tools.sitemap-generator.data');
+Route::get('/tools/sitemap-generator/{run}/xml', [SitemapGeneratorController::class, 'downloadXml'])->name('tools.sitemap-generator.xml');
+Route::get('/tools/sitemap-generator/{run}/download-zip', [SitemapGeneratorController::class, 'downloadZip'])->name('tools.sitemap-generator.zip');
+Route::get('/tools/sitemap-generator/{run}/export-csv', [SitemapGeneratorController::class, 'exportCsv'])->name('tools.sitemap-generator.csv');
+
 Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
-Route::get('/services/bulk-website-ip-checker', [BulkIpCheckerController::class, 'index'])->name('services.bulk-ip-checker');
+Route::get('/services/bulk-website-ip-checker', fn() => redirect()->route('tools.bulk-ip-checker', [], 301))->name('services.bulk-ip-checker');
 Route::post('/services/bulk-website-ip-checker/resolve', [BulkIpCheckerController::class, 'resolve'])->name('services.bulk-ip-checker.resolve');
-Route::get('/services/convertcase', [ConvertCaseController::class, 'index'])->name('services.convertcase');
+Route::get('/services/convertcase', fn() => redirect()->route('tools.convertcase', [], 301))->name('services.convertcase');
+Route::get('/services/sitemap-generator', fn() => redirect()->route('tools.sitemap-generator', [], 301));
 Route::get('/services/shrawanoz-audit-seo', fn() => redirect()->route('shrawanoz.audit', [], 301));
 Route::get('/shrawanoz-audit-seo', [ShrawanozAuditController::class, 'index'])->name('shrawanoz.audit');
 Route::post('/shrawanoz-audit-seo/start', [ShrawanozAuditController::class, 'start'])->name('shrawanoz.audit.start');

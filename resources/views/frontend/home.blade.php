@@ -57,7 +57,7 @@
                     <div class="col-lg-7">
                         <div class="card card-post spotlight-card h-100 position-relative shadow-lg">
                             <div class="post-thumb-container position-relative overflow-hidden">
-                                <img src="{{ $leadPost->image_url }}" class="featured-thumb" alt="{{ $leadPost->title }}" width="650" style="aspect-ratio: 16/9; object-fit: cover; width: 100%; height: auto; display: block;" fetchpriority="high" loading="eager" decoding="async">
+                                <img src="{{ $leadPost->image_url }}" class="featured-thumb" alt="{{ $leadPost->title }}" style="width: 100%; height: auto; display: block;" fetchpriority="high" loading="eager" decoding="async">
                                 <div class="position-absolute top-0 end-0 m-3">
                                     <span class="badge priority-intel-badge">
                                         <i class="bi bi-star-fill text-warning me-1"></i> Featured
@@ -98,7 +98,7 @@
                         @foreach($featuredPosts->skip(1) as $fPost)
                             <div class="card card-post spotlight-card h-100 shadow-sm">
                                 <div class="post-thumb-container position-relative overflow-hidden">
-                                    <img src="{{ $fPost->image_url }}" class="img-fluid w-100 post-thumb" alt="{{ $fPost->title }}" style="aspect-ratio: 16 / 9; object-fit: cover; width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+                                    <img src="{{ $fPost->image_url }}" class="img-fluid w-100 post-thumb" alt="{{ $fPost->title }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
                                 </div>
                                 <div class="card-body p-3 p-md-4 d-flex flex-column">
                                     <div class="mb-2">
@@ -236,7 +236,7 @@
                             <div class="col-md-6">
                                 <div class="card card-post spotlight-card h-100 shadow-sm">
                                     <div class="post-thumb-container position-relative">
-                                        <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" width="420" height="220" loading="lazy" decoding="async">
+                                        <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
                                         @if($post->category)
                                             <a href="{{ route('blog.category', $post->category->slug) }}" class="badge badge-category text-white text-decoration-none position-absolute top-0 start-0 m-3" style="background-color: {{ $post->category->color }};">
                                                 {{ $post->category->name }}

@@ -255,7 +255,7 @@ class Tool extends Model
         }
 
         if (!empty($this->slug)) {
-            return url('/services/' . $this->slug);
+            return url('/tools/' . $this->slug);
         }
 
         return url('/');

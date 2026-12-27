@@ -45,7 +45,9 @@ class BulkIpCheckerController extends Controller
             'maxBatchSize' => BulkIpCheckerService::MAX_BATCH_SIZE,
             'recommendedBatchSize' => BulkIpCheckerService::RECOMMENDED_BATCH_SIZE,
             'recommendedConcurrency' => BulkIpCheckerService::RECOMMENDED_CONCURRENCY,
-            'resolveUrl' => route('services.bulk-ip-checker.resolve'),
+            'resolveUrl' => \Illuminate\Support\Facades\Route::has('tools.bulk-ip-checker.resolve')
+                ? route('tools.bulk-ip-checker.resolve')
+                : route('services.bulk-ip-checker.resolve'),
             'ipTypeLabels' => BulkIpCheckerService::TYPE_LABELS,
             'sampleDomains' => [
                 'https://shrawaneffects.com',

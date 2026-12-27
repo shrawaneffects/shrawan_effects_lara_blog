@@ -108,7 +108,7 @@
 
                     <!-- Featured Image -->
                     <div class="mb-5 text-center post-thumb-container">
-                        <img src="{{ $post->image_url }}" alt="{{ $post->title }}" itemprop="image" width="1200" height="675" fetchpriority="high" loading="eager" class="img-fluid rounded-4 shadow-lg w-100 object-fit-cover hover-lift" style="max-height: 480px; aspect-ratio: 16 / 9;">
+                        <img src="{{ $post->image_url }}" alt="{{ $post->title }}" itemprop="image" fetchpriority="high" loading="eager" class="img-fluid rounded-4 shadow-lg w-100 hover-lift" style="width: 100%; height: auto; display: block;">
                     </div>
 
                     <!-- Table of Contents (TOC) Component -->

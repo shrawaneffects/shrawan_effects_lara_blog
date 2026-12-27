@@ -37,7 +37,7 @@ class ConvertCaseController extends Controller
             'relatedPosts' => $relatedPosts,
             'pageTitle' => $tool->meta_title ?? ($tool->title ?? 'Convert Case - Online Text Case Converter | Shrawan Effects'),
             'metaDescription' => $tool->meta_description ?? ($tool->summary ?? 'Free online Convert Case tool. Instantly convert text between Sentence case, lower case, UPPER CASE, Capitalized Case, alternating case, Title Case, and InVeRsE CaSe with live character and word counters.'),
-            'canonicalUrl' => $tool->canonical_url ?? route('services.convertcase'),
+            'canonicalUrl' => $tool->canonical_url ?? (\Illuminate\Support\Facades\Route::has('tools.convertcase') ? route('tools.convertcase') : route('services.convertcase')),
         ]);
     }
 }

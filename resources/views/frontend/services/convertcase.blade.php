@@ -2,7 +2,7 @@
 
 @section('title', 'Convert Case - Online Text Case Converter | Shrawan Effects')
 @section('meta_description', 'Free online Convert Case tool. Convert text into Sentence case, lower case, UPPER CASE, Capitalized Case, alternating case, Title Case, and InVeRsE CaSe with live character, word, and line count.')
-@section('canonical_url', \Illuminate\Support\Facades\Route::has('services.convertcase') ? route('services.convertcase') : url('/services/convertcase'))
+@section('canonical_url', \Illuminate\Support\Facades\Route::has('tools.convertcase') ? route('tools.convertcase') : url('/tools/convertcase'))
 
 @push('styles')
 <style>
@@ -188,35 +188,6 @@
     .badge-tc { background-color: #0d9488; color: #ffffff; } /* Title Case - teal */
     .badge-ic { background-color: #c026d3; color: #ffffff; } /* InVeRsE CaSe - magenta */
 
-    /* Buy me a coffee Button */
-    .cc-coffee-btn {
-        background-color: #ea580c;
-        border: 1px solid #f97316;
-        color: #ffffff !important;
-        font-family: var(--font-main, 'Google Sans', 'Google Sans Text', sans-serif);
-        font-size: 0.85rem;
-        font-weight: 600;
-        padding: 0.38rem 0.65rem;
-        border-radius: 6px;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        white-space: nowrap;
-        text-decoration: none;
-        transition: all 0.2s ease;
-        margin-left: auto;
-    }
-    .cc-coffee-btn:hover {
-        background-color: #c2410c;
-        border-color: #ea580c;
-        color: #ffffff !important;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 14px rgba(234, 88, 12, 0.45);
-    }
-    .cc-coffee-btn i {
-        font-size: 1rem;
-    }
-
     /* Feedback Toast */
     .cc-toast {
         position: fixed;
@@ -352,7 +323,7 @@
             </div>
         </div>
 
-        <!-- Buttons Row (Sentence case, lower case, UPPER CASE, Capitalized Case, alternating case, Title Case, InVeRsE CaSe, Buy me a coffee) -->
+        <!-- Buttons Row (Sentence case, lower case, UPPER CASE, Capitalized Case, alternating case, Title Case, InVeRsE CaSe) -->
         <div class="cc-buttons-row">
             <!-- 1. Sentence case -->
             <button type="button" class="cc-case-btn" id="btnSentenceCase" title="Capitalize the first letter of each sentence">
@@ -395,12 +366,6 @@
                 <span class="cc-badge badge-ic">iC</span>
                 <span>InVeRsE CaSe</span>
             </button>
-
-            <!-- 8. Buy me a coffee -->
-            <a href="https://buymeacoffee.com/shrawaneffects" target="_blank" rel="noopener noreferrer" class="cc-coffee-btn" title="Support the developer">
-                <span>Buy me a</span>
-                <i class="bi bi-cup-hot-fill"></i>
-            </a>
         </div>
     </div>
 </section>

@@ -626,25 +626,22 @@
         .card-post .post-thumb {
             width: 100%;
             height: auto;
-            aspect-ratio: 16 / 9;
-            object-fit: cover;
-            object-position: center;
+            max-height: none;
+            object-fit: contain;
             display: block;
             transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
         }
 
         .card-post:hover .post-thumb {
-            transform: scale(1.07);
-            filter: brightness(1.08) contrast(1.05);
+            transform: scale(1.03);
+            filter: brightness(1.06) contrast(1.03);
         }
 
         .featured-thumb {
             width: 100%;
             height: auto;
-            max-height: 420px;
-            aspect-ratio: 16 / 9;
-            object-fit: cover;
-            object-position: center;
+            max-height: none;
+            object-fit: contain;
             border-radius: 16px;
             display: block;
             transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
@@ -1787,8 +1784,11 @@
         .hero-banner {
             padding: 1.75rem 0 !important;
         }
-        .featured-thumb {
-            max-height: 320px;
+        .featured-thumb,
+        .card-post .post-thumb {
+            height: auto !important;
+            max-height: none !important;
+            object-fit: contain;
         }
         .author-avatar {
             width: 34px;
@@ -1863,16 +1863,24 @@
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
                     @php
                         $headerMenuItems = \App\Models\MenuItem::getMenuTree('header');
-                        $bulkIpCheckerUrl = \Illuminate\Support\Facades\Route::has('services.bulk-ip-checker')
-                            ? route('services.bulk-ip-checker')
-                            : url('/services/bulk-website-ip-checker');
-                        $isBulkIpCheckerActive = request()->routeIs('services.bulk-ip-checker')
-                            || request()->is('services/bulk-website-ip-checker');
-                        $convertCaseUrl = \Illuminate\Support\Facades\Route::has('services.convertcase')
-                            ? route('services.convertcase')
-                            : url('/services/convertcase');
-                        $isConvertCaseActive = request()->routeIs('services.convertcase')
-                            || request()->is('services/convertcase');
+                        $toolsIndexUrl = \Illuminate\Support\Facades\Route::has('tools.index')
+                            ? route('tools.index')
+                            : url('/tools');
+                        $bulkIpCheckerUrl = \Illuminate\Support\Facades\Route::has('tools.bulk-ip-checker')
+                            ? route('tools.bulk-ip-checker')
+                            : url('/tools/bulk-website-ip-checker');
+                        $isBulkIpCheckerActive = request()->routeIs('tools.bulk-ip-checker', 'services.bulk-ip-checker')
+                            || request()->is('tools/bulk-website-ip-checker', 'services/bulk-website-ip-checker');
+                        $convertCaseUrl = \Illuminate\Support\Facades\Route::has('tools.convertcase')
+                            ? route('tools.convertcase')
+                            : url('/tools/convertcase');
+                        $isConvertCaseActive = request()->routeIs('tools.convertcase', 'services.convertcase')
+                            || request()->is('tools/convertcase', 'services/convertcase');
+                        $sitemapGeneratorUrl = \Illuminate\Support\Facades\Route::has('tools.sitemap-generator')
+                            ? route('tools.sitemap-generator')
+                            : url('/tools/sitemap-generator');
+                        $isSitemapGeneratorActive = request()->routeIs('tools.sitemap-generator')
+                            || request()->is('tools/sitemap-generator');
                         $shrawanozAuditUrl = \Illuminate\Support\Facades\Route::has('shrawanoz.audit')
                             ? route('shrawanoz.audit')
                             : url('/shrawanoz-audit-seo');
@@ -1888,11 +1896,17 @@
                         @foreach($headerMenuItems as $mItem)
                             @php
                                 $mItemUrlLower = strtolower(trim($mItem->url ?? ''));
+                                $mItemTitleLower = strtolower(trim($mItem->title ?? ''));
                                 $isServicesMenuItem = str_contains($mItemUrlLower, '/services')
-                                    || strtolower(trim($mItem->title ?? '')) === 'services';
+                                    || str_contains($mItemUrlLower, '/tools')
+                                    || $mItemTitleLower === 'services'
+                                    || $mItemTitleLower === 'tools';
+                                $displayTitle = $isServicesMenuItem ? 'Tools' : $mItem->title;
+                                $displayUrl = $isServicesMenuItem ? $toolsIndexUrl : $mItem->url;
+                                $displayIcon = $isServicesMenuItem ? 'bi bi-tools' : $mItem->icon;
                                 $hasAllServicesChild = $mItem->children->contains(function ($c) {
                                     $u = rtrim(strtolower(trim($c->url ?? '')), '/');
-                                    return $u === '/services' || str_ends_with($u, '/services');
+                                    return $u === '/tools' || str_ends_with($u, '/tools');
                                 });
                                 $hasBulkIpChild = $mItem->children->contains(function ($c) {
                                     return str_contains(strtolower($c->url ?? ''), 'bulk-website-ip-checker');
@@ -1900,21 +1914,32 @@
                                 $hasConvertCaseChild = $mItem->children->contains(function ($c) {
                                     return str_contains(strtolower($c->url ?? ''), 'convertcase');
                                 });
+                                $hasSitemapGenChild = $mItem->children->contains(function ($c) {
+                                    return str_contains(strtolower($c->url ?? ''), 'sitemap-generator');
+                                });
                                 $hasShrawanozAuditChild = $mItem->children->contains(function ($c) {
                                     return str_contains(strtolower($c->url ?? ''), 'shrawanoz-audit-seo');
                                 });
                             @endphp
                             @if($mItem->children->count() > 0 || $isServicesMenuItem)
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle {{ (request()->is(ltrim($mItem->url, '/')) || ($isServicesMenuItem && (request()->routeIs('services.*') || $isBulkIpCheckerActive || $isConvertCaseActive))) ? 'active text-gradient fw-bold' : '' }}" href="{{ $mItem->url }}" role="button" data-bs-toggle="dropdown" aria-expanded="false" target="{{ $mItem->target }}">
-                                        @if($mItem->icon) <i class="{{ $mItem->icon }} me-1"></i> @endif {{ $mItem->title }}
+                                    <a class="nav-link dropdown-toggle {{ (request()->is(ltrim($displayUrl, '/')) || ($isServicesMenuItem && (request()->routeIs('tools.*', 'services.*') || $isBulkIpCheckerActive || $isConvertCaseActive || $isSitemapGeneratorActive))) ? 'active text-gradient fw-bold' : '' }}" href="{{ $displayUrl }}" role="button" data-bs-toggle="dropdown" aria-expanded="false" target="{{ $mItem->target }}">
+                                        @if($displayIcon) <i class="{{ $displayIcon }} me-1"></i> @endif {{ $displayTitle }}
                                     </a>
                                     <ul class="dropdown-menu dropdown-menu-dark shadow border border-success border-opacity-25 rounded-3 py-2">
                                         @if($isServicesMenuItem)
                                             @if(!$hasAllServicesChild)
                                                 <li>
-                                                    <a class="dropdown-item font-mono py-2 {{ request()->routeIs('services.index') ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ route('services.index') }}" @if(request()->routeIs('services.index')) aria-current="page" @endif>
-                                                        <i class="bi bi-grid-3x3-gap-fill text-success me-2"></i> All Services
+                                                    <a class="dropdown-item font-mono py-2 {{ request()->routeIs('tools.index') ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $toolsIndexUrl }}" @if(request()->routeIs('tools.index')) aria-current="page" @endif>
+                                                        <i class="bi bi-grid-3x3-gap-fill text-success me-2"></i> All Tools
+                                                    </a>
+                                                </li>
+                                            @endif
+                                            @if(!$hasSitemapGenChild)
+                                                <li>
+                                                    <a class="dropdown-item font-mono py-2 {{ $isSitemapGeneratorActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $sitemapGeneratorUrl }}" @if($isSitemapGeneratorActive) aria-current="page" @endif>
+                                                        <i class="bi bi-diagram-3 text-success me-2"></i> XML Sitemap Generator
+                                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1">NEW</span>
                                                     </a>
                                                 </li>
                                             @endif
@@ -1942,11 +1967,17 @@
                                                     </a>
                                                 </li>
                                             @endif
-                                            @if($mItem->children->count() > 0)
+                                            @php
+                                                $extraChildren = $mItem->children->filter(function ($c) {
+                                                    $cu = strtolower(trim($c->url ?? ''));
+                                                    return !str_contains($cu, '/services');
+                                                });
+                                            @endphp
+                                            @if($extraChildren->count() > 0)
                                                 <li><hr class="dropdown-divider border-secondary border-opacity-50"></li>
                                             @endif
                                         @endif
-                                        @foreach($mItem->children as $child)
+                                        @foreach(($isServicesMenuItem ? ($extraChildren ?? collect()) : $mItem->children) as $child)
                                             @if($child->children->count() > 0)
                                                 <li class="dropdown-submenu dropend">
                                                     <a class="dropdown-item dropdown-toggle d-flex align-items-center justify-content-between {{ request()->is(ltrim($child->url, '/')) ? 'active text-success fw-bold' : '' }}" href="{{ $child->url }}" data-bs-toggle="dropdown" aria-expanded="false" target="{{ $child->target }}">
@@ -2015,15 +2046,21 @@
                                 <i class="bi bi-grid me-1"></i> Articles
                             </a>
                         </li>
-                        <!-- Services Dropdown -->
+                        <!-- Tools Dropdown -->
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle {{ (request()->routeIs('services.*') || $isBulkIpCheckerActive || $isConvertCaseActive) ? 'active text-gradient fw-bold' : '' }}" href="{{ route('services.index') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-briefcase me-1"></i> Services
+                            <a class="nav-link dropdown-toggle {{ (request()->routeIs('tools.*') || $isBulkIpCheckerActive || $isConvertCaseActive || $isSitemapGeneratorActive) ? 'active text-gradient fw-bold' : '' }}" href="{{ $toolsIndexUrl }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-tools me-1"></i> Tools
                             </a>
                             <ul class="dropdown-menu dropdown-menu-dark shadow border border-success border-opacity-25 rounded-3 py-2">
                                 <li>
-                                    <a class="dropdown-item font-mono py-2 {{ request()->routeIs('services.index') ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ route('services.index') }}" @if(request()->routeIs('services.index')) aria-current="page" @endif>
-                                        <i class="bi bi-grid-3x3-gap-fill text-success me-2"></i> All Services
+                                    <a class="dropdown-item font-mono py-2 {{ request()->routeIs('tools.index') ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $toolsIndexUrl }}" @if(request()->routeIs('tools.index')) aria-current="page" @endif>
+                                        <i class="bi bi-grid-3x3-gap-fill text-success me-2"></i> All Tools
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item font-mono py-2 {{ $isSitemapGeneratorActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $sitemapGeneratorUrl }}" @if($isSitemapGeneratorActive) aria-current="page" @endif>
+                                        <i class="bi bi-diagram-3 text-success me-2"></i> XML Sitemap Generator
+                                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1">NEW</span>
                                     </a>
                                 </li>
                                 <li>
@@ -2042,12 +2079,6 @@
                                     <a class="dropdown-item font-mono py-2 {{ $isShrawanozAuditActive ? 'bg-success bg-opacity-10 text-success fw-bold' : '' }}" href="{{ $shrawanozAuditUrl }}" @if($isShrawanozAuditActive) aria-current="page" @endif>
                                         <i class="bi bi-radar text-success me-2"></i> SHRAWANOZ AUDIT SEO
                                         <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono ms-1">SEO</span>
-                                    </a>
-                                </li>
-                                <li><hr class="dropdown-divider border-secondary border-opacity-50"></li>
-                                <li>
-                                    <a class="dropdown-item font-mono py-2" href="{{ route('services.index') }}#web-development">
-                                        <i class="bi bi-code-slash text-primary me-2"></i> Web Development
                                     </a>
                                 </li>
                             </ul>
@@ -2318,7 +2349,7 @@
                                     @endforeach
                                 @else
                                     <li class="mb-2"><a class="link-secondary text-decoration-none" href="{{ route('home') }}"><i class="bi bi-chevron-right me-1 text-success small"></i>Home</a></li>
-                                    <li class="mb-2"><a class="link-secondary text-decoration-none" href="{{ route('services.index') }}"><i class="bi bi-chevron-right me-1 text-success small"></i>Our Services</a></li>
+                                    <li class="mb-2"><a class="link-secondary text-decoration-none" href="{{ \Illuminate\Support\Facades\Route::has('tools.index') ? route('tools.index') : url('/tools') }}"><i class="bi bi-chevron-right me-1 text-success small"></i>Web Tools</a></li>
                                     <li class="mb-2"><a class="link-secondary text-decoration-none" href="{{ route('blog.index') }}"><i class="bi bi-chevron-right me-1 text-success small"></i>All Articles</a></li>
                                     <li class="mb-2"><a class="link-secondary text-decoration-none" href="{{ route('faq') }}"><i class="bi bi-chevron-right me-1 text-success small"></i>FAQ</a></li>
                                     <li class="mb-2"><a class="link-secondary text-decoration-none" href="{{ route('contact.index') }}"><i class="bi bi-chevron-right me-1 text-success small"></i>Contact Us</a></li>

@@ -4,9 +4,9 @@
     $bulkMaxBatchSize = $maxBatchSize ?? 50;
     $bulkDefaultBatchSize = min($recommendedBatchSize ?? 30, $bulkMaxBatchSize);
     $bulkDefaultConcurrency = $recommendedConcurrency ?? 3;
-    $bulkResolveUrl = rtrim($resolveUrl ?? (\Illuminate\Support\Facades\Route::has('services.bulk-ip-checker.resolve')
-        ? route('services.bulk-ip-checker.resolve', [], false)
-        : '/services/bulk-website-ip-checker/resolve'), '/');
+    $bulkResolveUrl = rtrim($resolveUrl ?? (\Illuminate\Support\Facades\Route::has('tools.bulk-ip-checker.resolve')
+        ? route('tools.bulk-ip-checker.resolve', [], false)
+        : '/tools/bulk-website-ip-checker/resolve'), '/');
     $bulkSampleDomains = $sampleDomains ?? [
         'shrawaneffects.com',
         'www.shrawaneffects.com',
@@ -32,7 +32,7 @@
 
 @section('title', 'Bulk Website IP Checker & Class-C Subnet Analyzer (10,000+ Domains) - Shrawan Effects')
 @section('meta_description', 'Free Bulk Website IP Checker supporting 10,000+ domains. Resolve IPv4 & IPv6, detect CDN/Proxy/Cloud/Hosting IP types, find Same-IP & Class-C (/24) shared hosting footprints, and export CSV/JSON.')
-@section('canonical_url', \Illuminate\Support\Facades\Route::has('services.bulk-ip-checker') ? route('services.bulk-ip-checker') : url('/services/bulk-website-ip-checker'))
+@section('canonical_url', \Illuminate\Support\Facades\Route::has('tools.bulk-ip-checker') ? route('tools.bulk-ip-checker') : url('/tools/bulk-website-ip-checker'))
 
 @push('styles')
 <style>

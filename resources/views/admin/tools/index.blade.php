@@ -13,10 +13,13 @@
         <a href="{{ route('admin.tools.create') }}" class="btn btn-primary rounded-pill px-3">
             <i class="bi bi-plus-lg me-1"></i> Add New Tool
         </a>
-        <a href="{{ route('services.convertcase') }}" target="_blank" class="btn btn-outline-primary rounded-pill px-3">
+        <a href="{{ route('tools.sitemap-generator') }}" target="_blank" class="btn btn-outline-success rounded-pill px-3">
+            <i class="bi bi-diagram-3 me-1"></i> Sitemap Generator
+        </a>
+        <a href="{{ route('tools.convertcase') }}" target="_blank" class="btn btn-outline-primary rounded-pill px-3">
             <i class="bi bi-type me-1"></i> Convert Case
         </a>
-        <a href="{{ route('services.bulk-ip-checker') }}" target="_blank" class="btn btn-outline-info rounded-pill px-3">
+        <a href="{{ route('tools.bulk-ip-checker') }}" target="_blank" class="btn btn-outline-info rounded-pill px-3">
             <i class="bi bi-hdd-network me-1"></i> Bulk IP Checker
         </a>
     </div>
@@ -157,7 +160,7 @@
                         $toolType = $isModel ? ($tool->type ?? 'frontend') : ($tool['type'] ?? 'frontend');
                         $toolActive = $isModel ? $tool->is_active : !empty($tool['is_active']);
                         $toolSummary = $isModel ? ($tool->summary ?? '') : ($tool['description'] ?? '');
-                        $toolUrl = $isModel ? $tool->live_url : ($tool['url'] ?? '/services/' . $toolSlug);
+                        $toolUrl = $isModel ? $tool->live_url : ($tool['url'] ?? '/tools/' . $toolSlug);
                         $hasToc = $isModel ? $tool->enable_toc : true;
                         $faqCount = $isModel && is_array($tool->faqs) ? count($tool->faqs) : 0;
                         $hasContent = $isModel && !empty($tool->content);
@@ -235,7 +238,7 @@
                                 <a href="{{ route('admin.tools.edit', $toolId) }}" class="btn btn-sm btn-primary rounded-pill px-3" title="Edit Tool Content & FAQs">
                                     <i class="bi bi-pencil-square me-1"></i> Edit
                                 </a>
-                                @if($isModel && !in_array($tool->slug, ['convertcase', 'bulk-website-ip-checker']))
+                                @if($isModel && !in_array($tool->slug, ['convertcase', 'bulk-website-ip-checker', 'sitemap-generator', 'shrawanoz-audit-seo']))
                                     <form action="{{ route('admin.tools.destroy', $tool->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this tool?');">
                                         @csrf
                                         @method('DELETE')
