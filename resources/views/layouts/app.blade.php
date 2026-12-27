@@ -1721,18 +1721,28 @@
             font-size: 0.95rem !important;
             padding: 0.58rem 1.3rem;
         }
-        .form-control,
-        .form-select {
+        .form-control {
             font-size: 0.9rem !important;
             padding: 0.48rem 0.85rem;
         }
+        .form-select {
+            font-size: 0.9rem !important;
+            padding: 0.48rem 2.25rem 0.48rem 0.85rem;
+            -webkit-appearance: none;
+            appearance: none;
+        }
         .form-control-sm,
-        .form-select-sm,
         .input-group-sm > .form-control,
-        .input-group-sm > .form-select,
         .input-group-sm > .input-group-text,
         .input-group-sm > .btn {
             font-size: 0.8125rem !important;
+        }
+        .form-select-sm,
+        .input-group-sm > .form-select {
+            font-size: 0.8125rem !important;
+            padding: 0.32rem 2rem 0.32rem 0.7rem;
+            -webkit-appearance: none;
+            appearance: none;
         }
         .form-label {
             font-size: 0.875rem !important;
