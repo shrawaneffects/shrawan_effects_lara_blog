@@ -1,9 +1,12 @@
 @extends('layouts.app')
 
-@section('title', ($page->meta_title ?: $page->title) . ' - ' . config('app.name', 'Laravel 12 Blog'))
+@section('title', ($page->meta_title ?: $page->title) . ' - ' . config('app.name', 'Shrawan Effects'))
 @section('meta_description', $page->meta_description ?: Str::limit(strip_tags($page->content), 160))
 @section('meta_keywords', $page->meta_keywords ?? '')
 @section('canonical_url', route('page.show', $page->slug))
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generatePageSchema(str_contains($page->slug, 'about') ? 'AboutPage' : 'WebPage', $page->meta_title ?: $page->title, $page->meta_description ?: Str::limit(strip_tags($page->content), 160), route('page.show', $page->slug), [['name' => 'Home', 'url' => route('home')], ['name' => $page->title, 'url' => route('page.show', $page->slug)]]) !!}
+@endpush
 
 @section('content')
     <!-- Hero Banner -->

@@ -76,10 +76,24 @@
     <meta name="description" content="@yield('meta_description', $defaultMetaDesc)">
     <meta name="keywords" content="@yield('meta_keywords', $defaultMetaKeywords)">
     @php
-        $rawRobotsMeta = trim((string) (View::getSection('robots_meta') ?: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'));
-        if (stripos($rawRobotsMeta, 'noindex') === false && stripos($rawRobotsMeta, 'max-image-preview') === false) {
+        $rawRobotsMeta = trim((string) (View::getSection('robots_meta') ?: ''));
+        $isFilteredBlogQuery = request()->routeIs('blog.index') && (
+            request()->filled('search') || request()->filled('sort') ||
+            request()->filled('category') || request()->filled('tag') || request()->filled('author')
+        );
+        $isNoindexSystemRoute = request()->routeIs('login', 'register', 'password.*', 'login.*', 'register.*', 'profile.*', 'openseo.*');
+        if ($rawRobotsMeta === '') {
+            if ($isNoindexSystemRoute) {
+                $rawRobotsMeta = 'noindex, nofollow';
+            } elseif ($isFilteredBlogQuery) {
+                $rawRobotsMeta = 'noindex, follow';
+            } else {
+                $rawRobotsMeta = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+            }
+        } elseif (stripos($rawRobotsMeta, 'noindex') === false && stripos($rawRobotsMeta, 'max-image-preview') === false) {
             $rawRobotsMeta = rtrim($rawRobotsMeta, ', ') . ', max-image-preview:large, max-snippet:-1, max-video-preview:-1';
         }
+
         $rawCanonical = trim((string) (View::getSection('canonical_url') ?: url()->current()));
         if ($rawCanonical === '') {
             $rawCanonical = url()->current();
@@ -91,11 +105,18 @@
         } elseif (strlen($cleanCanonical) > 8) {
             $cleanCanonical = rtrim($cleanCanonical, '/');
         }
+        $pageNum = (int) request()->query('page', 1);
+        if ($pageNum > 1 && !$isFilteredBlogQuery && !View::hasSection('canonical_url')) {
+            $cleanCanonical .= '?page=' . $pageNum;
+        } elseif ($pageNum > 1 && !$isFilteredBlogQuery && request()->routeIs('blog.index', 'blog.category', 'blog.tag', 'blog.author')) {
+            $cleanCanonical .= '?page=' . $pageNum;
+        }
         $appTitle = View::getSection('title', $siteName);
         $appDesc = View::getSection('meta_description', $defaultMetaDesc);
     @endphp
     <meta name="robots" content="{{ $rawRobotsMeta }}" />
     <link rel="canonical" href="{{ $cleanCanonical }}" />
+    @yield('pagination_links')
     @yield('lcp_preload')
 
     <!-- OpenGraph Social Metadata -->
@@ -143,8 +164,9 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://www.googletagmanager.com">
 
-    <!-- Fonts: Google Sans & Google Sans Text -->
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <!-- Fonts: Google Sans & Google Sans Text (Non-blocking load with swap) -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet"></noscript>
 
     <!-- Bootstrap 5.3 CSS (CDN Guaranteed Zero 404) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -1112,14 +1134,44 @@
         }
 
         .post-content pre {
-            background: #080d05;
-            color: #00ff66;
+            position: relative;
+            background: #1B2335;
+            color: #86EE60;
             font-family: var(--font-mono);
             padding: 1.4rem;
+            padding-top: 2.3rem;
             border-radius: 12px;
             overflow-x: auto;
-            border: 1px solid rgba(0, 255, 102, 0.25);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(0, 255, 102, 0.05);
+            border: 1px solid rgba(134, 238, 96, 0.25);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        .code-copy-btn {
+            position: absolute;
+            top: 0.55rem;
+            right: 0.65rem;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid rgba(134, 238, 96, 0.45);
+            background: rgba(43, 55, 82, 0.85);
+            color: #F4F7ED;
+            cursor: pointer;
+            line-height: 1.3;
+        }
+        .code-copy-btn:hover {
+            background: #2E6E65;
+            border-color: #86EE60;
+        }
+        #readingProgressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #2E6E65, #86EE60);
+            z-index: 1055;
+            pointer-events: none;
+            transition: width 0.08s linear;
         }
 
         .post-content blockquote {
@@ -2097,11 +2149,13 @@
     <!-- Skip to main content for Accessibility -->
     <a href="#main-content" class="visually-hidden-focusable btn btn-success position-absolute top-0 start-0 m-2 px-3 py-2" style="z-index: 9999;">Skip to main content</a>
 
-    <!-- Top Animated Rainbow Line -->
+    <!-- Top Animated Rainbow Line & Header Landmark -->
+    <div id="readingProgressBar" aria-hidden="true"></div>
+    <header class="site-header sticky-top">
     <div class="top-gradient-bar"></div>
 
     <!-- Top Navigation -->
-    <nav class="navbar navbar-expand-lg sticky-top navbar-glass py-2" role="navigation" aria-label="Main Navigation">
+    <nav class="navbar navbar-expand-lg navbar-glass py-2" role="navigation" aria-label="Main Navigation">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
                 @if($siteLogo)
@@ -2491,6 +2545,7 @@
             </div>
         </div>
     </nav>
+    </header>
 
     <!-- Header Leaderboard Ad Banner -->
     <div class="container my-2">
@@ -2529,7 +2584,7 @@
     </div>
 
     <!-- Main Content Slot -->
-    <main id="main-content" role="main">
+    <main id="main-content" role="main" tabindex="-1">
         @yield('content')
     </main>
 
@@ -2627,11 +2682,12 @@
                 </div>
             </div>
 
-            <!-- Google Maps Embed (90% width) -->
+            <!-- Google Maps Embed (90% width, deferred on scroll to preserve CWV) -->
             <div class="row justify-content-center my-4">
                 <div class="col-12 d-flex justify-content-center">
-                    <div class="rounded-4 overflow-hidden shadow-lg border border-success border-opacity-25" style="width: 90%; max-width: 90%; height: 450px;">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3511.456520206179!2d77.2891763!3d28.3450445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdbc8703fd121%3A0xd46ef6dd5d57375e!2sShrawan%20Effects%20-%20New%20Age%20of%20Web%20Development%20Service%20in%20Faridabad%20City!5e0!3m2!1sen!2sin!4v1795723586532!5m2!1sen!2sin" width="100%" height="450" style="border:0; width: 100%; height: 100%; display: block;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    <div class="rounded-4 overflow-hidden shadow-lg border border-success border-opacity-25 bg-body-tertiary position-relative" style="width: 90%; max-width: 90%; height: 450px;">
+                        <iframe id="footerLocationMap" title="Shrawan Effects Office Location in Faridabad, Haryana" data-lazy-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3511.456520206179!2d77.2891763!3d28.3450445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdbc8703fd121%3A0xd46ef6dd5d57375e!2sShrawan%20Effects%20-%20New%20Age%20of%20Web%20Development%20Service%20in%20Faridabad%20City!5e0!3m2!1sen!2sin!4v1795723586532!5m2!1sen!2sin" width="100%" height="450" style="border:0; width: 100%; height: 100%; display: block;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <noscript><iframe title="Shrawan Effects Location Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3511.456520206179!2d77.2891763!3d28.3450445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdbc8703fd121%3A0xd46ef6dd5d57375e!2sShrawan%20Effects%20-%20New%20Age%20of%20Web%20Development%20Service%20in%20Faridabad%20City!5e0!3m2!1sen!2sin!4v1795723586532!5m2!1sen!2sin" width="100%" height="450" style="border:0; width: 100%; height: 100%; display: block;" loading="lazy"></iframe></noscript>
                     </div>
                 </div>
             </div>
@@ -2744,6 +2800,113 @@
                     wrapper.setAttribute('aria-label', 'Comparison data table');
                     tbl.parentNode.insertBefore(wrapper, tbl);
                     wrapper.appendChild(tbl);
+                }
+            });
+
+            // Lazy-load footer map iframe when approaching viewport
+            const mapFrame = document.getElementById('footerLocationMap');
+            if (mapFrame && mapFrame.dataset.lazySrc) {
+                const loadMap = () => {
+                    if (!mapFrame.src) mapFrame.src = mapFrame.dataset.lazySrc;
+                };
+                if ('IntersectionObserver' in window) {
+                    const io = new IntersectionObserver((entries) => {
+                        if (entries.some(e => e.isIntersecting)) {
+                            loadMap();
+                            io.disconnect();
+                        }
+                    }, { rootMargin: '300px 0px' });
+                    io.observe(mapFrame);
+                } else {
+                    loadMap();
+                }
+            }
+
+            // Copy Code buttons inside article/guide code blocks
+            document.querySelectorAll('.post-content pre').forEach(function(pre) {
+                if (pre.querySelector('.code-copy-btn')) return;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'code-copy-btn';
+                btn.setAttribute('aria-label', 'Copy code snippet');
+                btn.innerHTML = '<i class="bi bi-clipboard me-1" aria-hidden="true"></i>Copy';
+                btn.addEventListener('click', function() {
+                    const codeEl = pre.querySelector('code');
+                    const txt = (codeEl ? codeEl.innerText : pre.innerText.replace(/^Copy\s*/, '')).trim();
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(txt).then(function() {
+                            btn.innerHTML = '<i class="bi bi-check2 me-1" aria-hidden="true"></i>Copied';
+                            setTimeout(function() {
+                                btn.innerHTML = '<i class="bi bi-clipboard me-1" aria-hidden="true"></i>Copy';
+                            }, 1800);
+                        });
+                    }
+                });
+                pre.appendChild(btn);
+            });
+
+            // Reading Progress Indicator + Article Scroll Depth & GTM dataLayer Events
+            const progressBar = document.getElementById('readingProgressBar');
+            const articleContent = document.querySelector('article .post-content');
+            const trackedMilestones = {};
+            let ticking = false;
+            function updateReadingProgress() {
+                ticking = false;
+                if (!articleContent || !progressBar) return;
+                const rect = articleContent.getBoundingClientRect();
+                const total = Math.max(1, articleContent.offsetHeight - window.innerHeight * 0.6);
+                const passed = Math.min(total, Math.max(0, -rect.top + window.innerHeight * 0.25));
+                const pct = Math.round((passed / total) * 100);
+                progressBar.style.width = pct + '%';
+
+                [25, 50, 75, 90].forEach(function(m) {
+                    if (pct >= m && !trackedMilestones[m]) {
+                        trackedMilestones[m] = true;
+                        window.dataLayer = window.dataLayer || [];
+                        window.dataLayer.push({
+                            event: 'article_scroll_depth',
+                            scroll_percent: m,
+                            page_path: window.location.pathname
+                        });
+                    }
+                });
+            }
+            if (articleContent && progressBar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        ticking = true;
+                        requestAnimationFrame(updateReadingProgress);
+                    }
+                }, { passive: true });
+            }
+
+            // Track meaningful UX/CRO interactions via dataLayer (GTM-5W9N6Z6K compatible)
+            document.addEventListener('submit', function(e) {
+                const form = e.target;
+                if (!form || !form.tagName) return;
+                window.dataLayer = window.dataLayer || [];
+                const action = (form.getAttribute('action') || '').toLowerCase();
+                if (form.getAttribute('role') === 'search') {
+                    const q = form.querySelector('input[name="search"]');
+                    window.dataLayer.push({ event: 'site_search', search_term: q ? q.value.trim() : '' });
+                } else if (action.includes('newsletter')) {
+                    window.dataLayer.push({ event: 'newsletter_signup_attempt', page_path: window.location.pathname });
+                } else if (action.includes('contact')) {
+                    window.dataLayer.push({ event: 'contact_form_submit', page_path: window.location.pathname });
+                }
+            });
+
+            document.addEventListener('click', function(e) {
+                const link = e.target.closest('a[href]');
+                if (!link) return;
+                const href = link.getAttribute('href') || '';
+                if (href.startsWith('http') && !href.includes(window.location.hostname)) {
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({
+                        event: 'outbound_click',
+                        link_url: href,
+                        link_text: (link.textContent || '').trim().slice(0, 80)
+                    });
                 }
             });
 

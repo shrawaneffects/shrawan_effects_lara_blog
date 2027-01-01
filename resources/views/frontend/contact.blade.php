@@ -3,6 +3,9 @@
 @section('title', 'Contact Us - Shrawan Effects | Fullstack Website & Software Development in Faridabad')
 @section('meta_description', 'Get in touch with Shrawan Effects, the premier Fullstack Website & Software Development Service Provider based in Faridabad, Haryana. Custom web applications, APIs, UI/UX, and cloud engineering.')
 @section('canonical_url', route('contact.index'))
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generatePageSchema('ContactPage', 'Contact Shrawan Effects', 'Contact Shrawan Effects in Faridabad for fullstack software engineering, Laravel development, and technical SEO consulting.', route('contact.index'), [['name' => 'Home', 'url' => route('home')], ['name' => 'Contact', 'url' => route('contact.index')]]) !!}
+@endpush
 
 @section('content')
     <div class="py-4 hero-banner mb-4">

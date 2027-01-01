@@ -1,14 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'Author: ' . $author->name)
+@section('title', 'Author: ' . $author->name . ' | Shrawan Effects')
+@section('meta_description', $author->bio ? Str::limit(strip_tags($author->bio), 155) : 'Read technical articles and guides written by ' . $author->name . ' at Shrawan Effects.')
 @section('canonical_url', route('blog.author', $author->id))
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generateCollectionSchema('Articles by ' . $author->name, $author->bio ?? 'Published tutorials and articles by ' . $author->name, route('blog.author', $author->id), $posts, [['name' => 'Home', 'url' => route('home')], ['name' => 'Articles', 'url' => route('blog.index')], ['name' => $author->name, 'url' => route('blog.author', $author->id)]]) !!}
+@endpush
 
 @section('content')
     <div class="py-4 hero-banner mb-4">
         <div class="container position-relative" style="z-index: 1;">
             <div class="row align-items-center g-4">
                 <div class="col-auto">
-                    <img src="{{ $author->avatar_url }}" alt="{{ $author->name }}" class="author-avatar-lg shadow-lg">
+                    <img src="{{ $author->avatar_url }}" alt="{{ $author->name }}" width="64" height="64" decoding="async" class="author-avatar-lg shadow-lg">
                 </div>
                 <div class="col">
                     <span class="badge bg-primary mb-1 text-uppercase rounded-pill px-3">{{ $author->role }}</span>
@@ -29,10 +33,11 @@
 
                 <div class="bento-grid">
                     @forelse($posts as $post)
+                        @php $aDim = $post->image_dimensions; @endphp
                         <div class="bento-span-6 d-flex">
                             <article class="card card-post bento-card spotlight-card w-100 d-flex flex-column">
                                 <div class="post-thumb-container">
-                                    <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" style="width: 100%; height: auto; display: block;" loading="lazy">
+                                    <img src="{{ $post->thumbnail_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" width="{{ $aDim['width'] }}" height="{{ $aDim['height'] }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
                                 </div>
                                 <div class="card-body d-flex flex-column p-4">
                                     <h5 class="card-title fw-bold mb-2">

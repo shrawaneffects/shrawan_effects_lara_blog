@@ -51,16 +51,29 @@
     @if($featuredPosts->count() > 0)
         <section class="hero-banner">
             <div class="container position-relative" style="z-index: 1;">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-15">
+                    <div>
+                        <h1 class="h3 fw-bold mb-1 text-gradient">Fullstack Engineering, AI Automation &amp; Tech Insights</h1>
+                        <p class="text-body-secondary small mb-0">Practical tutorials, system architecture deep dives, and free browser-based developer &amp; SEO tools.</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="{{ route('blog.index') }}" class="btn btn-sm btn-tactical rounded-pill px-3">Browse Articles</a>
+                        <a href="{{ route('tools.index') }}" class="btn btn-sm btn-gradient rounded-pill px-3">Free SEO Tools</a>
+                    </div>
+                </div>
                 <div class="bento-grid">
                     <!-- Main Lead Hero Post (7 Columns Bento Cell) -->
-                    @php $leadPost = $featuredPosts->first(); @endphp
+                    @php
+                        $leadPost = $featuredPosts->first();
+                        $leadDim = $leadPost->image_dimensions;
+                    @endphp
                     <div class="bento-span-7 d-flex">
                         <article class="card card-post bento-card spotlight-card w-100 position-relative d-flex flex-column">
                             <div class="post-thumb-container position-relative">
-                                <img src="{{ $leadPost->image_url }}" class="featured-thumb" alt="{{ $leadPost->title }}" style="width: 100%; height: auto; display: block;" fetchpriority="high" loading="eager" decoding="async">
+                                <img src="{{ $leadPost->image_url }}" class="featured-thumb" alt="{{ $leadPost->title }}" width="{{ $leadDim['width'] }}" height="{{ $leadDim['height'] }}" style="width: 100%; height: auto; display: block;" fetchpriority="high" loading="eager" decoding="async">
                                 <div class="position-absolute top-0 end-0 m-3">
                                     <span class="badge priority-intel-badge">
-                                        <i class="bi bi-star-fill text-warning me-1"></i> Featured
+                                        <i class="bi bi-star-fill text-warning me-1" aria-hidden="true"></i> Featured
                                     </span>
                                 </div>
                             </div>
@@ -73,7 +86,7 @@
                                             </a>
                                         @endif
                                     </div>
-                                    <h2 class="card-title fw-bold">
+                                    <h2 class="h4 card-title fw-bold">
                                         <a href="{{ route('blog.show', $leadPost->slug) }}" class="text-decoration-none text-body stretched-link">
                                             {{ $leadPost->title }}
                                         </a>
@@ -96,9 +109,10 @@
                     <!-- Secondary Bento Stack (5 Columns Bento Column) -->
                     <div class="bento-span-5 d-flex flex-column gap-3">
                         @foreach($featuredPosts->skip(1) as $fPost)
+                            @php $fDim = $fPost->image_dimensions; @endphp
                             <article class="card card-post bento-card spotlight-card flex-grow-1 d-flex flex-column">
                                 <div class="post-thumb-container position-relative">
-                                    <img src="{{ $fPost->image_url }}" class="img-fluid w-100 post-thumb" alt="{{ $fPost->title }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+                                    <img src="{{ $fPost->thumbnail_url }}" class="img-fluid w-100 post-thumb" alt="{{ $fPost->title }}" width="{{ $fDim['width'] }}" height="{{ $fDim['height'] }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
                                 </div>
                                 <div class="card-body p-3 p-md-4 d-flex flex-column">
                                     <div class="mb-2">
@@ -260,12 +274,13 @@
 
                     <div class="bento-grid">
                         @forelse($recentPosts as $post)
+                            @php $pDim = $post->image_dimensions; @endphp
                             @if($loop->first)
                                 <!-- First Latest Post: Full-Width Bento Horizontal Feature Card -->
                                 <div class="bento-span-12">
                                     <article class="card card-post bento-card spotlight-card bento-spotlight-horizontal">
                                         <div class="post-thumb-container position-relative d-flex align-items-center">
-                                            <img src="{{ $post->image_url }}" class="post-thumb w-100" alt="{{ $post->title }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+                                            <img src="{{ $post->thumbnail_url }}" class="post-thumb w-100" alt="{{ $post->title }}" width="{{ $pDim['width'] }}" height="{{ $pDim['height'] }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
                                             @if($post->category)
                                                 <a href="{{ route('blog.category', $post->category->slug) }}" class="badge badge-category text-white text-decoration-none position-absolute top-0 start-0 m-3" style="background-color: {{ $post->category->color }};">
                                                     {{ $post->category->name }}
@@ -300,7 +315,7 @@
                                 <div class="bento-span-6 d-flex">
                                     <article class="card card-post bento-card spotlight-card w-100 d-flex flex-column">
                                         <div class="post-thumb-container position-relative">
-                                            <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+                                            <img src="{{ $post->thumbnail_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" width="{{ $pDim['width'] }}" height="{{ $pDim['height'] }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
                                             @if($post->category)
                                                 <a href="{{ route('blog.category', $post->category->slug) }}" class="badge badge-category text-white text-decoration-none position-absolute top-0 start-0 m-3" style="background-color: {{ $post->category->color }};">
                                                     {{ $post->category->name }}

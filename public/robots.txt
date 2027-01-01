@@ -34,10 +34,14 @@ Allow: /.well-known/llms.txt
 # General Web Crawlers
 User-agent: *
 Disallow: /admin/
+Disallow: /openseo/
+Disallow: /profile
 Disallow: /login
 Disallow: /register
 Disallow: /reset-password
 Disallow: /forgot-password
+Disallow: /*?search=
+Disallow: /*?sort=
 Allow: /
 Allow: /storage/
 Allow: /uploads/

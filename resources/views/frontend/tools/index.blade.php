@@ -3,6 +3,9 @@
 @section('title', 'Web Tools & SEO Utilities - ' . ($siteName ?? 'Shrawan Effects'))
 @section('meta_description', 'Free developer, infrastructure, text conversion, technical SEO crawler, and XML sitemap generator tools supporting up to 10,000 URLs built by Shrawan Effects.')
 @section('canonical_url', route('tools.index'))
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generatePageSchema('CollectionPage', 'Free Technical SEO & Developer Tools - Shrawan Effects', 'Online developer, infrastructure, text conversion, technical SEO crawler, and XML sitemap generator utilities.', route('tools.index'), [['name' => 'Home', 'url' => route('home')], ['name' => 'Tools', 'url' => route('tools.index')]]) !!}
+@endpush
 
 @section('content')
     <div class="py-4 hero-banner mb-4">

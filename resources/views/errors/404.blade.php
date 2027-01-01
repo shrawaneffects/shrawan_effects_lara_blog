@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', '404 - Page Not Found | ' . \App\Models\Setting::get('site_name', config('app.name', 'Shrawan Effects')))
+@section('robots_meta', 'noindex, nofollow')
 
 @section('content')
     <div class="container py-5 my-md-5">

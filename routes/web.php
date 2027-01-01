@@ -55,6 +55,10 @@ use App\Http\Controllers\OpenSeo\SettingController as OpenSeoSettingController;
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/articles', function (\Illuminate\Http\Request $request) {
+    $qs = $request->getQueryString();
+    return redirect('/blog' . ($qs ? '?' . $qs : ''), 301);
+});
 Route::get('/blog/{slug}', [PostController::class, 'show'])
     ->where('slug', '[a-zA-Z0-9\-_]+')
     ->name('blog.show');

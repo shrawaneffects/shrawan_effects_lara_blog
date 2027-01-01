@@ -3,6 +3,9 @@
 @section('title', 'SHRAWANOZ AUDIT SEO - Full-Website Technical SEO Crawler & Issue Analyzer')
 @section('meta_description', 'Crawl every page of your website with SHRAWANOZ AUDIT SEO to detect 25 technical SEO issues including Missing Title/Description, Duplicate Content, Redirect Chains, 4xx/5xx Errors, X-Robots, Meta Noindex, Thin Content, and Slow Load Times.')
 @section('canonical_url', route('shrawanoz.audit'))
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generatePageSchema('WebApplication', 'SHRAWANOZ AUDIT SEO', 'Crawl websites to detect technical SEO issues across status codes, redirects, metadata, canonicals, and response speed.', route('shrawanoz.audit'), [['name' => 'Home', 'url' => route('home')], ['name' => 'Tools', 'url' => route('tools.index')], ['name' => 'SHRAWANOZ AUDIT SEO', 'url' => route('shrawanoz.audit')]]) !!}
+@endpush
 
 @push('styles')
 <style>

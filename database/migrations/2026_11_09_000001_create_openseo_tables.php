@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('openseo_projects')) {
+            return;
+        }
+
         // 1. OpenSEO Projects
         Schema::create('openseo_projects', function (Blueprint $table) {
             $table->id();

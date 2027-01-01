@@ -112,9 +112,10 @@
 
             <div class="d-flex flex-column gap-3">
                 @foreach($recentPosts->take(3) as $rPost)
+                    @php $sbDim = $rPost->image_dimensions; @endphp
                     <div class="d-flex gap-3 align-items-start {{ !$loop->last ? 'pb-3 border-bottom border-secondary border-opacity-10' : '' }}">
                         <a href="{{ route('blog.show', $rPost->slug) }}" class="flex-shrink-0 position-relative rounded-3 overflow-hidden shadow-sm border" style="width: 76px; border-color: var(--bento-border) !important;">
-                            <img src="{{ $rPost->image_url }}" alt="{{ $rPost->title }}" class="w-100 hover-scale" style="height: auto; display: block; object-fit: contain;" loading="lazy">
+                            <img src="{{ $rPost->thumbnail_url }}" alt="{{ $rPost->title }}" width="{{ $sbDim['width'] }}" height="{{ $sbDim['height'] }}" class="w-100 hover-scale" style="height: auto; display: block; object-fit: contain;" loading="lazy" decoding="async">
                         </a>
                         <div class="flex-grow-1 overflow-hidden">
                             @if($rPost->category)

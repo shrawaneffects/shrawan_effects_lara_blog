@@ -1,7 +1,17 @@
 @extends('layouts.app')
 
-@section('title', 'Frequently Asked Questions (FAQ) - ' . config('app.name', 'Laravel 12 Blog'))
+@section('title', 'Frequently Asked Questions (FAQ) - Shrawan Effects')
+@section('meta_description', 'Answers to frequently asked questions about reading articles, contributing technical guides, Schema.org markup, and using tools on Shrawan Effects.')
 @section('canonical_url', route('faq'))
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generateFaqSchema([
+    ['question' => 'How often is new content published?', 'answer' => 'We publish in-depth technical breakdowns, architectural tutorials, and developer guides multiple times every week across various categories including Laravel, Web Development, and UI/UX Design.'],
+    ['question' => 'Can I bookmark or save articles to read later?', 'answer' => 'Yes! Registered readers can bookmark articles, comment, and receive customized newsletter digests tailored to their favorite topics and tags.'],
+    ['question' => 'How do I apply to become a contributing author?', 'answer' => 'You can apply via our Contact page by submitting a sample draft or linking to your existing technical portfolio.'],
+    ['question' => 'Does the platform support Schema.org rich snippets and Table of Contents?', 'answer' => 'Yes! Every article automatically generates Google-compliant Schema.org JSON-LD structured data and dynamic Table of Contents navigation with smooth scrolling and scroll-spy active state highlighting.'],
+]) !!}
+{!! \App\Services\Seo\SeoSchemaService::generateBreadcrumbSchema([['name' => 'Home', 'url' => route('home')], ['name' => 'FAQ', 'url' => route('faq')]]) !!}
+@endpush
 
 @section('content')
     <div class="py-4 hero-banner mb-4">

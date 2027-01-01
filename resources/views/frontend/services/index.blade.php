@@ -3,6 +3,9 @@
 @section('title', 'Services - Shrawan Effects | Fullstack Website & Software Development in Faridabad')
 @section('meta_description', 'Discover professional fullstack website development, custom SaaS software, e-commerce stores, REST APIs, and SEO services offered by Shrawan Effects based in Faridabad, Haryana.')
 @section('canonical_url', route('services.index'))
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generatePageSchema('CollectionPage', 'Services - Shrawan Effects', 'Fullstack web development, custom software, e-commerce, API integration, and technical SEO services.', route('services.index'), [['name' => 'Home', 'url' => route('home')], ['name' => 'Services', 'url' => route('services.index')]]) !!}
+@endpush
 
 @section('content')
     <!-- Hero Banner -->

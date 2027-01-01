@@ -192,6 +192,47 @@ class Post extends Model
         return 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80';
     }
 
+    /**
+     * Smaller optimized thumbnail URL for grid cards & sidebars
+     */
+    public function getThumbnailUrlAttribute(): string
+    {
+        $url = $this->image_url;
+        if (str_contains($url, 'images.unsplash.com')) {
+            $url = preg_replace('/([?&])w=\d+/', '$1w=640', $url);
+            if (!str_contains($url, 'fm=')) {
+                $url .= (str_contains($url, '?') ? '&' : '?') . 'fm=webp';
+            }
+            return $url;
+        }
+        return $url;
+    }
+
+    /**
+     * Cached intrinsic image dimensions (eliminates CLS on thumbnails & featured images)
+     */
+    public function getImageDimensionsAttribute(): array
+    {
+        $default = ['width' => 1200, 'height' => 675];
+        $cacheKey = 'post_img_dim_' . $this->id . '_' . md5((string) $this->featured_image);
+
+        return \Illuminate\Support\Facades\Cache::remember($cacheKey, 86400, function () use ($default) {
+            $url = $this->image_url;
+            if (preg_match('#/storage/(.+)$#', $url, $m)) {
+                $rel = ltrim($m[1], '/');
+                foreach ([public_path('storage/' . $rel), storage_path('app/public/' . $rel)] as $localPath) {
+                    if (file_exists($localPath) && is_file($localPath)) {
+                        $info = @getimagesize($localPath);
+                        if (!empty($info[0]) && !empty($info[1])) {
+                            return ['width' => (int) $info[0], 'height' => (int) $info[1]];
+                        }
+                    }
+                }
+            }
+            return $default;
+        });
+    }
+
     public static function calculateReadingTime(?string $content): int
     {
         $words = str_word_count(strip_tags($content ?? ''));

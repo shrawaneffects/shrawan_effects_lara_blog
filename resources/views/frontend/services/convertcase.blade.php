@@ -3,6 +3,9 @@
 @section('title', 'Convert Case - Online Text Case Converter | Shrawan Effects')
 @section('meta_description', 'Free online Convert Case tool. Convert text into Sentence case, lower case, UPPER CASE, Capitalized Case, alternating case, Title Case, and InVeRsE CaSe with live character, word, and line count.')
 @section('canonical_url', \Illuminate\Support\Facades\Route::has('tools.convertcase') ? route('tools.convertcase') : url('/tools/convertcase'))
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generatePageSchema('WebApplication', 'Convert Case - Online Text Case Converter', 'Convert text between Sentence case, lower case, UPPER CASE, Capitalized Case, alternating case, Title Case, and inverse case.', route('tools.convertcase'), [['name' => 'Home', 'url' => route('home')], ['name' => 'Tools', 'url' => route('tools.index')], ['name' => 'Convert Case', 'url' => route('tools.convertcase')]]) !!}
+@endpush
 
 @push('styles')
 <style>

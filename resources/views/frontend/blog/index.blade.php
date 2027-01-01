@@ -1,7 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'All Articles - ' . config('app.name', 'Laravel 12 Blog'))
+@section('title', 'All Articles - ' . \App\Models\Setting::get('site_name', 'Shrawan Effects'))
+@section('meta_description', 'Browse technical articles, fullstack Laravel & web development guides, AI automation tutorials, and hardware analysis at Shrawan Effects.')
 @section('canonical_url', route('blog.index'))
+@section('pagination_links')
+@if($posts->previousPageUrl())<link rel="prev" href="{{ preg_replace('/^http:/i', 'https:', $posts->previousPageUrl()) }}" />@endif
+@if($posts->nextPageUrl())<link rel="next" href="{{ preg_replace('/^http:/i', 'https:', $posts->nextPageUrl()) }}" />@endif
+@endsection
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generateCollectionSchema('Explore Articles - Shrawan Effects', 'Browse technical articles, web development guides, and technology analysis.', route('blog.index'), $posts, [['name' => 'Home', 'url' => route('home')], ['name' => 'Articles', 'url' => route('blog.index')]]) !!}
+@endpush
 
 @php
     $indexLeadPost = (isset($posts) && $posts->count() > 0) ? $posts->first() : null;
@@ -78,10 +86,11 @@
 
                 <div class="bento-grid">
                     @forelse($posts as $post)
+                        @php $idxDim = $post->image_dimensions; @endphp
                         <div class="{{ $loop->first ? 'bento-span-12' : 'bento-span-6 d-flex' }}">
                             <article class="card card-post bento-card spotlight-card w-100 {{ $loop->first ? 'bento-spotlight-horizontal' : 'd-flex flex-column' }}">
                                 <div class="post-thumb-container position-relative">
-                                    <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" style="width: 100%; height: auto; display: block;" loading="lazy">
+                                    <img src="{{ $post->thumbnail_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" width="{{ $idxDim['width'] }}" height="{{ $idxDim['height'] }}" style="width: 100%; height: auto; display: block;" @if($loop->first) fetchpriority="high" loading="eager" @else loading="lazy" @endif decoding="async">
                                     @if($post->category)
                                         <a href="{{ route('blog.category', $post->category->slug) }}" class="badge badge-category text-white text-decoration-none position-absolute top-0 start-0 m-3" style="background-color: {{ $post->category->color }};">
                                             {{ $post->category->name }}
@@ -99,7 +108,7 @@
                                     </p>
                                     <div class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between">
                                         <div class="d-flex align-items-center">
-                                            <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="author-avatar me-2" style="width: 30px; height: 30px;">
+                                            <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" width="30" height="30" loading="lazy" decoding="async" class="author-avatar me-2" style="width: 30px; height: 30px;">
                                             <span class="fw-semibold small">{{ $post->author->name }}</span>
                                         </div>
                                         <div class="text-body-secondary small">

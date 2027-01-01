@@ -33,6 +33,9 @@
 @section('title', 'Bulk Website IP Checker & Class-C Subnet Analyzer (10,000+ Domains) - Shrawan Effects')
 @section('meta_description', 'Free Bulk Website IP Checker supporting 10,000+ domains. Resolve IPv4 & IPv6, detect CDN/Proxy/Cloud/Hosting IP types, find Same-IP & Class-C (/24) shared hosting footprints, and export CSV/JSON.')
 @section('canonical_url', \Illuminate\Support\Facades\Route::has('tools.bulk-ip-checker') ? route('tools.bulk-ip-checker') : url('/tools/bulk-website-ip-checker'))
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generatePageSchema('WebApplication', 'Bulk Website IP Checker & Class-C Subnet Analyzer', 'Resolve IPv4 & IPv6 records, detect hosting/CDN providers, and analyze Class-C /24 footprints.', route('tools.bulk-ip-checker'), [['name' => 'Home', 'url' => route('home')], ['name' => 'Tools', 'url' => route('tools.index')], ['name' => 'Bulk Website IP Checker', 'url' => route('tools.bulk-ip-checker')]]) !!}
+@endpush
 
 @push('styles')
 <style>

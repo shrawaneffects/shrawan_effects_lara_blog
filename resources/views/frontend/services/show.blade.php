@@ -3,6 +3,9 @@
 @section('title', $service->title . ' - Shrawan Effects | Faridabad')
 @section('meta_description', Str::limit($service->short_description, 160))
 @section('canonical_url', route('services.show', $service->slug))
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generatePageSchema('Service', $service->title, Str::limit($service->short_description, 160), route('services.show', $service->slug), [['name' => 'Home', 'url' => route('home')], ['name' => 'Services', 'url' => route('services.index')], ['name' => $service->title, 'url' => route('services.show', $service->slug)]]) !!}
+@endpush
 
 @section('content')
     <!-- Service Header Banner -->

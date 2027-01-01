@@ -30,6 +30,9 @@
 
 @push('schema')
 {!! \App\Services\Seo\SeoSchemaService::generate($post) !!}
+@if(!empty($post->custom_schema))
+{!! $post->schema_json_ld !!}
+@endif
 @endpush
 
 @section('content')
@@ -69,7 +72,7 @@
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pb-4 mb-4 border-bottom">
                         <div class="d-flex align-items-center">
                             <a href="{{ route('blog.author', $post->author->id) }}">
-                                <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="author-avatar me-3">
+                                <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" width="40" height="40" class="author-avatar me-3" decoding="async">
                             </a>
                             <div>
                                 <h6 class="mb-0 fw-bold">
@@ -78,9 +81,12 @@
                                     </a>
                                 </h6>
                                 <span class="text-body-secondary d-block small">
-                                    {{ $post->published_at ? $post->published_at->format('M d, Y') : 'Draft' }} &bull;
-                                    <i class="bi bi-clock me-1 text-success"></i>{{ $post->reading_time }}m read &bull;
-                                    <i class="bi bi-eye me-1 text-success"></i>{{ number_format($post->views_count) }} views
+                                    {{ $post->published_at ? $post->published_at->format('M d, Y') : 'Draft' }}
+                                    @if($post->updated_at && $post->published_at && $post->updated_at->gt($post->published_at->copy()->addDay()))
+                                        &bull; Updated {{ $post->updated_at->format('M d, Y') }}
+                                    @endif
+                                    &bull; <i class="bi bi-clock me-1 text-success" aria-hidden="true"></i>{{ $post->reading_time }}m read &bull;
+                                    <i class="bi bi-eye me-1 text-success" aria-hidden="true"></i>{{ number_format($post->views_count) }} views
                                 </span>
                             </div>
                         </div>
@@ -88,17 +94,17 @@
                         <!-- Social Share Buttons with Gradient Hover -->
                         <div class="d-flex align-items-center gap-2">
                             <span class="text-muted d-none d-sm-inline fw-semibold small">Share:</span>
-                            <a href="https://twitter.com/intent/tweet?text={{ urlencode($post->title) }}&url={{ urlencode(request()->fullUrl()) }}" target="_blank" class="btn btn-outline-secondary btn-sm rounded-circle p-2 hover-lift" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;" title="Share on X">
-                                <i class="bi bi-twitter-x"></i>
+                            <a href="https://twitter.com/intent/tweet?text={{ urlencode($post->title) }}&url={{ urlencode(request()->fullUrl()) }}" target="_blank" rel="noopener noreferrer" aria-label="Share on X" class="btn btn-outline-secondary btn-sm rounded-circle p-2 hover-lift" style="width: 38px; height: 38px; display: inline-flex; align-items-center; justify-content: center;" title="Share on X">
+                                <i class="bi bi-twitter-x" aria-hidden="true"></i>
                             </a>
-                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(request()->fullUrl()) }}" target="_blank" class="btn btn-outline-secondary btn-sm rounded-circle p-2 hover-lift" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;" title="Share on Facebook">
-                                <i class="bi bi-facebook"></i>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(request()->fullUrl()) }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" class="btn btn-outline-secondary btn-sm rounded-circle p-2 hover-lift" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;" title="Share on Facebook">
+                                <i class="bi bi-facebook" aria-hidden="true"></i>
                             </a>
-                            <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ urlencode(request()->fullUrl()) }}&title={{ urlencode($post->title) }}" target="_blank" class="btn btn-outline-secondary btn-sm rounded-circle p-2 hover-lift" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;" title="Share on LinkedIn">
-                                <i class="bi bi-linkedin"></i>
+                            <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ urlencode(request()->fullUrl()) }}&title={{ urlencode($post->title) }}" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" class="btn btn-outline-secondary btn-sm rounded-circle p-2 hover-lift" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;" title="Share on LinkedIn">
+                                <i class="bi bi-linkedin" aria-hidden="true"></i>
                             </a>
-                            <button class="btn btn-outline-secondary btn-sm rounded-circle p-2 hover-lift" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;" onclick="navigator.clipboard.writeText(window.location.href); alert('Article link copied to clipboard!');" title="Copy Link">
-                                <i class="bi bi-link-45deg fs-5"></i>
+                            <button type="button" id="copyArticleUrlBtn" aria-label="Copy article link" class="btn btn-outline-secondary btn-sm rounded-circle p-2 hover-lift" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;" onclick="navigator.clipboard && navigator.clipboard.writeText(window.location.href).then(() => { this.innerHTML = '<i class=\'bi bi-check2 fs-5 text-success\' aria-hidden=\'true\'></i>'; window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'share_article', platform: 'copy_link' }); setTimeout(() => { this.innerHTML = '<i class=\'bi bi-link-45deg fs-5\' aria-hidden=\'true\'></i>'; }, 1800); });" title="Copy Link">
+                                <i class="bi bi-link-45deg fs-5" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
@@ -107,8 +113,9 @@
                     @include('components.ad-slot', ['slotName' => 'post_top', 'label' => 'Article Top Leaderboard (Responsive)', 'minHeight' => '90px', 'class' => 'mb-4'])
 
                     <!-- Featured Image -->
+                    @php $heroDim = $post->image_dimensions; @endphp
                     <div class="mb-5 text-center post-thumb-container">
-                        <img src="{{ $post->image_url }}" alt="{{ $post->title }}" itemprop="image" fetchpriority="high" loading="eager" class="img-fluid rounded-4 shadow-lg w-100 hover-lift" style="width: 100%; height: auto; display: block;">
+                        <img src="{{ $post->image_url }}" alt="{{ $post->title }}" width="{{ $heroDim['width'] }}" height="{{ $heroDim['height'] }}" itemprop="image" fetchpriority="high" loading="eager" decoding="async" class="img-fluid rounded-4 shadow-lg w-100 hover-lift" style="width: 100%; height: auto; display: block;">
                     </div>
 
                     <!-- Table of Contents (TOC) Component -->
@@ -158,6 +165,25 @@
                         </div>
                     @endif
 
+                    <!-- Contextual Tools & Consultation CRO Banner -->
+                    <div class="bento-card-navy p-4 mb-5 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                        <div style="max-width: 560px;">
+                            <span class="badge rounded-pill font-mono mb-2" style="background: #2E6E65; color: #F4F7ED; border: 1px solid #86EE60;">
+                                <i class="bi bi-lightning-charge-fill me-1" aria-hidden="true"></i> DEVELOPER &amp; SEO TOOLKIT
+                            </span>
+                            <h4 class="fw-bold mb-1">Need Faster Diagnostics or Custom Architecture?</h4>
+                            <p class="small mb-0 opacity-75">Run a full technical SEO site audit, build up to 10,000-URL XML sitemaps, or get in touch for fullstack engineering support.</p>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{{ route('tools.index') }}" class="btn btn-sm btn-gradient rounded-pill px-3">
+                                <i class="bi bi-tools me-1" aria-hidden="true"></i> Free SEO &amp; Dev Tools
+                            </a>
+                            <a href="{{ route('contact.index') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">
+                                <i class="bi bi-chat-square-text me-1" aria-hidden="true"></i> Contact Team
+                            </a>
+                        </div>
+                    </div>
+
                     <!-- Frequently Asked Questions (FAQs) -->
                     @if(!empty($post->faqs) && is_array($post->faqs) && count($post->faqs) > 0)
                         <div class="mb-5 pt-4 border-top" id="articleFaqs">
@@ -193,7 +219,7 @@
                     <!-- Author Box Bento Card -->
                     <div class="bento-card p-4 mb-5">
                         <div class="d-flex flex-wrap flex-sm-nowrap gap-4 align-items-center">
-                            <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="author-avatar-lg flex-shrink-0">
+                            <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" width="64" height="64" loading="lazy" decoding="async" class="author-avatar-lg flex-shrink-0">
                             <div>
                                 <span class="badge rounded-pill mb-1" style="background: #2B3752; color: #86EE60;">Written by</span>
                                 <h4 class="fw-bold mb-1">
@@ -210,9 +236,10 @@
                     <div class="bento-grid mb-5">
                         <div class="bento-span-6 d-flex">
                             @if(isset($previousPost) && $previousPost)
+                                @php $prevDim = $previousPost->image_dimensions; @endphp
                                 <a href="{{ route('blog.show', $previousPost->slug) }}" class="bento-card p-3 w-100 text-decoration-none d-flex align-items-center gap-3 position-relative">
                                     <div class="flex-shrink-0 rounded-3 overflow-hidden border" style="width: 96px; border-color: var(--bento-border) !important;">
-                                        <img src="{{ $previousPost->image_url }}" alt="{{ $previousPost->title }}" class="w-100" style="height: auto; display: block; object-fit: contain;" loading="lazy">
+                                        <img src="{{ $previousPost->thumbnail_url }}" alt="{{ $previousPost->title }}" width="{{ $prevDim['width'] }}" height="{{ $prevDim['height'] }}" class="w-100" style="height: auto; display: block; object-fit: contain;" loading="lazy" decoding="async">
                                     </div>
                                     <div class="min-w-0 flex-grow-1">
                                         <span class="text-success d-block small fw-bold font-mono"><i class="bi bi-arrow-left me-1"></i> PREVIOUS ARTICLE</span>
@@ -224,6 +251,7 @@
                         </div>
                         <div class="bento-span-6 d-flex">
                             @if(isset($nextPost) && $nextPost)
+                                @php $nextDim = $nextPost->image_dimensions; @endphp
                                 <a href="{{ route('blog.show', $nextPost->slug) }}" class="bento-card p-3 w-100 text-decoration-none d-flex align-items-center justify-content-between gap-3 text-sm-end position-relative">
                                     <div class="min-w-0 flex-grow-1">
                                         <span class="text-success d-block small fw-bold font-mono">NEXT ARTICLE <i class="bi bi-arrow-right ms-1"></i></span>
@@ -231,7 +259,7 @@
                                         <small class="text-body-secondary font-mono">{{ $nextPost->reading_time }}m read</small>
                                     </div>
                                     <div class="flex-shrink-0 rounded-3 overflow-hidden border" style="width: 96px; border-color: var(--bento-border) !important;">
-                                        <img src="{{ $nextPost->image_url }}" alt="{{ $nextPost->title }}" class="w-100" style="height: auto; display: block; object-fit: contain;" loading="lazy">
+                                        <img src="{{ $nextPost->thumbnail_url }}" alt="{{ $nextPost->title }}" width="{{ $nextDim['width'] }}" height="{{ $nextDim['height'] }}" class="w-100" style="height: auto; display: block; object-fit: contain;" loading="lazy" decoding="async">
                                     </div>
                                 </a>
                             @endif
@@ -311,10 +339,11 @@
                             </h3>
                             <div class="bento-grid">
                                 @foreach($relatedPosts as $rPost)
+                                    @php $rDim = $rPost->image_dimensions; @endphp
                                     <div class="bento-span-4 d-flex">
                                         <article class="card card-post bento-card spotlight-card w-100 d-flex flex-column">
                                             <div class="post-thumb-container">
-                                                <img src="{{ $rPost->image_url }}" class="card-img-top post-thumb" alt="{{ $rPost->title }}" style="width: 100%; height: auto; display: block;" loading="lazy">
+                                                <img src="{{ $rPost->thumbnail_url }}" class="card-img-top post-thumb" alt="{{ $rPost->title }}" width="{{ $rDim['width'] }}" height="{{ $rDim['height'] }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
                                             </div>
                                             <div class="card-body p-3 d-flex flex-column">
                                                 <h6 class="card-title fw-bold mb-2">

@@ -22,13 +22,18 @@
 @endphp
 
 @if(!empty($processedContent) || count($faqs) > 0 || !empty($toolTitle))
+@if(count($faqs) > 0)
+    @push('schema')
+    {!! \App\Services\Seo\SeoSchemaService::generateFaqSchema($faqs) !!}
+    @endpush
+@endif
 <section class="tool-guide-section pt-5 pb-5 mt-4 border-top border-secondary border-opacity-25" id="toolGuideSection" style="font-family: var(--font-main);">
     <div class="container-xl px-3 px-md-4">
-        <!-- Tool Article Title -->
+        <!-- Tool Article Guide Heading (H2 to preserve single H1 hierarchy in tool header) -->
         <div class="mb-4">
-            <h1 class="display-5 fw-bold text-body mb-2" style="letter-spacing: -0.02em; line-height: 1.25;">
+            <h2 class="h2 fw-bold text-body mb-2" style="letter-spacing: -0.02em; line-height: 1.25;">
                 {{ $toolTitle }}
-            </h1>
+            </h2>
             @if(!empty($tool->summary))
                 <p class="lead text-body-secondary mb-0">
                     {{ $tool->summary }}
@@ -232,9 +237,10 @@
 
                             <div class="d-flex flex-column gap-3">
                                 @foreach($relatedPosts as $rPost)
+                                    @php $trDim = $rPost->image_dimensions; @endphp
                                     <div class="d-flex gap-3 align-items-start {{ !$loop->last ? 'pb-3 border-bottom border-secondary border-opacity-10' : '' }}">
-                                        <a href="{{ route('blog.show', $rPost->slug) }}" class="flex-shrink-0 position-relative rounded-3 overflow-hidden shadow-sm" style="width: 60px; height: 60px;">
-                                            <img src="{{ $rPost->image_url }}" alt="{{ $rPost->title }}" class="w-100 h-100 object-fit-cover hover-scale" loading="lazy">
+                                        <a href="{{ route('blog.show', $rPost->slug) }}" class="flex-shrink-0 position-relative rounded-3 overflow-hidden shadow-sm" style="width: 60px;">
+                                            <img src="{{ $rPost->thumbnail_url }}" alt="{{ $rPost->title }}" width="{{ $trDim['width'] }}" height="{{ $trDim['height'] }}" class="w-100 hover-scale" style="height: auto; display: block; object-fit: cover;" loading="lazy" decoding="async">
                                         </a>
                                         <div class="flex-grow-1 overflow-hidden">
                                             @if($rPost->category)

@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('robots_meta', 'noindex, nofollow')
+
 @push('styles')
 <style>
     .openseo-hud-card {

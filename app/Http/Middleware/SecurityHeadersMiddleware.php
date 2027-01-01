@@ -24,6 +24,10 @@ class SecurityHeadersMiddleware
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
+        if ($request->isSecure()) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+        }
+
         // Safe Content Security Policy for blog assets (Bootstrap, Google Fonts, CDNs, AdSense, YouTube)
         $csp = "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; " .
                "img-src 'self' data: https: blob:; " .

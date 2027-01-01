@@ -174,7 +174,7 @@ class SeoSchemaService
                         '@type' => 'SearchAction',
                         'target' => [
                             '@type' => 'EntryPoint',
-                            'urlTemplate' => $siteUrl . '/articles?search={search_term_string}',
+                            'urlTemplate' => $siteUrl . '/blog?search={search_term_string}',
                         ],
                         'query-input' => 'required name=search_term_string',
                     ],
@@ -229,5 +229,140 @@ class SeoSchemaService
         ];
 
         return '<script type="application/ld+json">' . "\n" . json_encode($graph, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n" . '</script>';
+    }
+
+    /**
+     * Reusable BreadcrumbList Schema generator
+     */
+    public static function generateBreadcrumbSchema(array $items): string
+    {
+        if (empty($items)) {
+            return '';
+        }
+
+        $elements = [];
+        $pos = 1;
+        foreach ($items as $item) {
+            if (empty($item['name']) || empty($item['url'])) {
+                continue;
+            }
+            $elements[] = [
+                '@type' => 'ListItem',
+                'position' => $pos++,
+                'name' => $item['name'],
+                'item' => preg_replace('/^http:/i', 'https:', $item['url']),
+            ];
+        }
+
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => $elements,
+        ];
+
+        return '<script type="application/ld+json">' . "\n" . json_encode($schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n" . '</script>';
+    }
+
+    /**
+     * CollectionPage + BreadcrumbList Schema for archives (Blog, Category, Tag, Author)
+     */
+    public static function generateCollectionSchema(string $name, string $description, string $url, $posts, array $breadcrumbs = []): string
+    {
+        $siteUrl = rtrim(preg_replace('/^http:/i', 'https:', config('app.url', url('/'))), '/');
+        $cleanUrl = preg_replace('/^http:/i', 'https:', $url);
+
+        $itemList = [];
+        $pos = 1;
+        foreach ($posts as $p) {
+            $itemList[] = [
+                '@type' => 'ListItem',
+                'position' => $pos++,
+                'url' => preg_replace('/^http:/i', 'https:', route('blog.show', $p->slug)),
+                'name' => $p->title,
+            ];
+        }
+
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $name,
+            'description' => strip_tags($description),
+            'url' => $cleanUrl,
+            'inLanguage' => 'en-US',
+            'isPartOf' => ['@id' => $siteUrl . '/#website'],
+            'mainEntity' => [
+                '@type' => 'ItemList',
+                'itemListElement' => $itemList,
+            ],
+        ];
+
+        $out = '<script type="application/ld+json">' . "\n" . json_encode($schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n" . '</script>';
+        if (!empty($breadcrumbs)) {
+            $out .= "\n" . self::generateBreadcrumbSchema($breadcrumbs);
+        }
+        return $out;
+    }
+
+    /**
+     * FAQPage JSON-LD Schema generator
+     */
+    public static function generateFaqSchema(array $faqs): string
+    {
+        $entities = [];
+        foreach ($faqs as $faq) {
+            if (!empty($faq['question']) && !empty($faq['answer'])) {
+                $entities[] = [
+                    '@type' => 'Question',
+                    'name' => trim(strip_tags($faq['question'])),
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => trim(strip_tags($faq['answer'])),
+                    ],
+                ];
+            }
+        }
+
+        if (empty($entities)) {
+            return '';
+        }
+
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => $entities,
+        ];
+
+        return '<script type="application/ld+json">' . "\n" . json_encode($schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n" . '</script>';
+    }
+
+    /**
+     * WebPage / WebApplication / Service + Breadcrumb Schema generator
+     */
+    public static function generatePageSchema(string $pageType, string $name, string $description, string $url, array $breadcrumbs = []): string
+    {
+        $siteUrl = rtrim(preg_replace('/^http:/i', 'https:', config('app.url', url('/'))), '/');
+        $cleanUrl = preg_replace('/^http:/i', 'https:', $url);
+
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => $pageType,
+            'name' => $name,
+            'description' => strip_tags($description),
+            'url' => $cleanUrl,
+            'inLanguage' => 'en-US',
+            'isPartOf' => ['@id' => $siteUrl . '/#website'],
+            'publisher' => ['@id' => $siteUrl . '/#organization'],
+        ];
+
+        if ($pageType === 'WebApplication') {
+            $schema['applicationCategory'] = 'UtilitiesApplication';
+            $schema['operatingSystem'] = 'Any';
+        }
+
+        $out = '<script type="application/ld+json">' . "\n" . json_encode($schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n" . '</script>';
+        if (!empty($breadcrumbs)) {
+            $out .= "\n" . self::generateBreadcrumbSchema($breadcrumbs);
+        }
+        return $out;
     }
 }

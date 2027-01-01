@@ -3,6 +3,9 @@
 @section('title', $tool->meta_title ?? 'XML Sitemap Generator (Up to 10,000 Links) - Google, Yoast, AIOSEO & Rank Math Compliant | Shrawan Effects')
 @section('meta_description', $tool->meta_description ?? 'Free XML Sitemap Generator supporting up to 10,000 links for Posts, Pages, Categories, Tags, Images, Videos, and Documents following Google Search Central, Yoast SEO, Rank Math, and All in One SEO standards.')
 @section('canonical_url', route('tools.sitemap-generator'))
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generatePageSchema('WebApplication', 'XML Sitemap Generator (Up to 10,000 Links)', 'Generate split XML sitemaps, sitemap indexes, image, video, and document sitemaps aligned with Google Search Central.', route('tools.sitemap-generator'), [['name' => 'Home', 'url' => route('home')], ['name' => 'Tools', 'url' => route('tools.index')], ['name' => 'XML Sitemap Generator', 'url' => route('tools.sitemap-generator')]]) !!}
+@endpush
 
 @push('styles')
 <style>

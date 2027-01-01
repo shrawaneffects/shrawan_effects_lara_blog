@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
-@section('title', '#' . $tag->name . ' - Articles')
+@section('title', '#' . $tag->name . ' - Articles | Shrawan Effects')
+@section('meta_description', 'Explore curated technical guides and posts tagged with #' . $tag->name . ' at Shrawan Effects.')
 @section('canonical_url', route('blog.tag', $tag->slug))
+@if($posts->total() === 0)
+@section('robots_meta', 'noindex, follow')
+@endif
+@section('pagination_links')
+@if($posts->previousPageUrl())<link rel="prev" href="{{ preg_replace('/^http:/i', 'https:', $posts->previousPageUrl()) }}" />@endif
+@if($posts->nextPageUrl())<link rel="next" href="{{ preg_replace('/^http:/i', 'https:', $posts->nextPageUrl()) }}" />@endif
+@endsection
+@push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generateCollectionSchema('#' . $tag->name . ' Articles', 'Explore articles tagged #' . $tag->name, route('blog.tag', $tag->slug), $posts, [['name' => 'Home', 'url' => route('home')], ['name' => 'Articles', 'url' => route('blog.index')], ['name' => '#' . $tag->name, 'url' => route('blog.tag', $tag->slug)]]) !!}
+@endpush
 
 @php
     $tagLeadPost = (isset($posts) && $posts->count() > 0) ? $posts->first() : null;
@@ -39,10 +50,11 @@
             <div class="bento-span-8">
                 <div class="bento-grid">
                     @forelse($posts as $post)
+                        @php $tagDim = $post->image_dimensions; @endphp
                         <div class="bento-span-6 d-flex">
                             <article class="card card-post bento-card spotlight-card w-100 d-flex flex-column">
                                 <div class="post-thumb-container">
-                                    <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" style="width: 100%; height: auto; display: block;" loading="lazy">
+                                    <img src="{{ $post->thumbnail_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" width="{{ $tagDim['width'] }}" height="{{ $tagDim['height'] }}" style="width: 100%; height: auto; display: block;" @if($loop->first) fetchpriority="high" loading="eager" @else loading="lazy" @endif decoding="async">
                                 </div>
                                 <div class="card-body d-flex flex-column p-4">
                                     <h5 class="card-title fw-bold mb-2">
@@ -55,7 +67,7 @@
                                     </p>
                                     <div class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between">
                                         <div class="d-flex align-items-center">
-                                            <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="author-avatar me-2" style="width: 32px; height: 32px;">
+                                            <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" width="32" height="32" loading="lazy" decoding="async" class="author-avatar me-2" style="width: 32px; height: 32px;">
                                             <span class="fw-semibold">{{ $post->author->name }}</span>
                                         </div>
                                         <div class="text-body-secondary">

@@ -1,33 +1,35 @@
 # Shrawan Effects
 
-> Shrawan Effects is a high-performance web publication, technology engineering consultancy, and AI-driven software platform founded by Shrawan Sharma. It specializes in cutting-edge fullstack engineering (Laravel 12, PHP 8.3+, React, Vue, TypeScript), AI automation workflows, autonomous agents, OpenSEO intelligence tooling, and developer tutorials.
+> Shrawan Effects is a web publication, fullstack software engineering consultancy, and AI-assisted development & technical SEO tools platform founded by Shrawan Choudhary in Faridabad, Haryana, India. It publishes developer guides, hardware/mobile analysis, and provides free browser-based SEO and infrastructure utilities.
 
-## Core Mission & Architecture
+## Core Architecture & Stack
 - **Website**: https://shrawaneffects.com/
-- **Focus**: High-scalability web systems, custom CMS & SaaS platforms, LLM agent integration, real-time analytics, and Core Web Vitals engineering.
-- **Tech Stack**: Laravel 12, Bootstrap 5.3 Cyberpunk HUD, Livewire/Alpine, MySQL, Python AI agents, OpenSEO Suite, Google Cloud, Docker.
+- **Focus**: Fullstack web architecture (Laravel 12, PHP 8.3+, Bootstrap 5.3, MySQL), technical SEO tooling, structured data, and AI engineering workflows.
+- **UI System**: Light & Dark Bento Grid design system focused on readability, Core Web Vitals, and responsive accessibility.
 
-## Services Offered
-- **Fullstack Web Development**: Enterprise Laravel & PHP backends, responsive high-speed frontends.
-- **AI Automation & Agents**: Autonomous LLM agent workflows, RAG systems, API integrations, and prompt engineering.
-- **OpenSEO Suite**: Comprehensive real-time domain analysis, keyword research, SERP simulation, and Google Search Console integration.
-- **Technical SEO & Performance**: 90+ Core Web Vitals, rich JSON-LD knowledge graphs, accessibility compliance, and server-level caching.
+## Free Online Tools & Utilities
+- **Tools Hub**: https://shrawaneffects.com/tools
+- **XML Sitemap Generator (Up to 10,000 URLs)**: https://shrawaneffects.com/tools/sitemap-generator
+- **SHRAWANOZ AUDIT SEO (Technical SEO Crawler)**: https://shrawaneffects.com/shrawanoz-audit-seo
+- **Bulk Website IP Checker & Subnet Analyzer**: https://shrawaneffects.com/tools/bulk-website-ip-checker
+- **Convert Case Text Utility**: https://shrawaneffects.com/tools/convertcase
 
-## Key Sections & Resources
+## Core Website Sections
 - **Homepage**: https://shrawaneffects.com/
-- **Articles & Dispatches**: https://shrawaneffects.com/articles
-- **Services Portfolio**: https://shrawaneffects.com/services
-- **OpenSEO Domain Overview**: https://shrawaneffects.com/openseo/domain
-- **OpenSEO Keyword Research**: https://shrawaneffects.com/openseo/keywords
-- **OpenSEO SERP Simulator**: https://shrawaneffects.com/openseo/serp
-- **OpenSEO Backlink Intelligence**: https://shrawaneffects.com/openseo/backlinks
-- **FAQ**: https://shrawaneffects.com/faq
+- **All Technical Articles**: https://shrawaneffects.com/blog
+- **Services**: https://shrawaneffects.com/services
+- **Frequently Asked Questions**: https://shrawaneffects.com/faq
 - **Contact**: https://shrawaneffects.com/contact
-- **Sitemap**: https://shrawaneffects.com/sitemap.xml
+- **XML Sitemap**: https://shrawaneffects.com/sitemap.xml
+
+## Key Editorial Categories
+- **Laravel & PHP**: https://shrawaneffects.com/category/laravel-php
+- **Web Development**: https://shrawaneffects.com/category/web-development
+- **AI & Machine Learning**: https://shrawaneffects.com/category/ai-machine-learning
+- **Cloud & DevOps**: https://shrawaneffects.com/category/cloud-devops
+- **Mobile Phones & Hardware**: https://shrawaneffects.com/category/mobile-phones
 
 ## Contact Information
 - **Location**: House No. 1049, Jeevan Nagar, Gounchhi, Faridabad, Haryana 121004, India
 - **Email**: shrawaneffects@gmail.com
-- **GitHub**: https://github.com/shrawan-sharma
-- **Twitter / X**: https://twitter.com/shrawaneffects
-- **LinkedIn**: https://linkedin.com/in/shrawaneffects
+- **Sitemap**: https://shrawaneffects.com/sitemap.xml
