@@ -215,7 +215,7 @@
                                 @endif
 
                                 @if($faqCount > 0)
-                                    <span class="badge bg-purple-subtle text-purple rounded-pill" style="background-color: rgba(147, 51, 234, 0.12); color: #9333ea;" title="{{ $faqCount }} FAQs configured">
+                                    <span class="badge bg-primary-subtle text-primary rounded-pill" title="{{ $faqCount }} FAQs configured">
                                         <i class="bi bi-question-circle me-1"></i> {{ $faqCount }} FAQs
                                     </span>
                                 @endif

@@ -59,8 +59,8 @@
         const density = Math.min(window.innerWidth * window.innerHeight / 16000, 75);
 
         const colors = isDark 
-            ? ['rgba(99, 102, 241, ', 'rgba(139, 92, 246, ', 'rgba(217, 70, 239, ', 'rgba(6, 182, 212, ']
-            : ['rgba(99, 102, 241, ', 'rgba(129, 140, 248, ', 'rgba(168, 85, 247, ', 'rgba(14, 165, 233, '];
+            ? ['rgba(214, 239, 216, ', 'rgba(128, 175, 129, ', 'rgba(80, 141, 78, ']
+            : ['rgba(26, 83, 25, ', 'rgba(80, 141, 78, ', 'rgba(128, 175, 129, '];
 
         for (let i = 0; i < density; i++) {
             particles.push({

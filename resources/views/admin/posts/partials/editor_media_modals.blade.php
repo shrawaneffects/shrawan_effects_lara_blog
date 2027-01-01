@@ -164,7 +164,7 @@
 
                     <!-- Tab 2: Quick Upload Dropzone -->
                     <div class="tab-pane fade p-4" id="tab-upload" role="tabpanel">
-                        <div class="text-center p-5 border-2 border-dashed rounded-4 bg-body-tertiary" style="border-color: rgba(99, 102, 241, 0.4) !important;">
+                        <div class="text-center p-5 border-2 border-dashed rounded-4 bg-body-tertiary" style="border-color: #80AF81 !important;">
                             <i class="bi bi-cloud-arrow-up display-3 text-primary mb-3 d-inline-block"></i>
                             <h5 class="fw-bold mb-2">Drag &amp; Drop Media Files Here</h5>
                             <p class="text-muted mb-3">Upload Images (PNG, JPG, WebP), Audio (MP3, WAV), Videos (MP4), or Documents (PDF, DOCX, ZIP).</p>
@@ -221,14 +221,14 @@ figcaption.post-image-caption {
     caption-side: bottom;
     text-align: center;
     font-size: 1rem;
-    color: rgba(255, 255, 255, 0.65);
+    color: #80AF81;
     font-style: italic;
     margin-top: 0.45rem;
     padding: 0 0.5rem;
     letter-spacing: 0.01em;
 }
 [data-bs-theme="light"] figcaption.post-image-caption {
-    color: #6c757d;
+    color: #508D4E;
 }
 .media-picker-item {
     cursor: pointer;
@@ -237,10 +237,10 @@ figcaption.post-image-caption {
 }
 .media-picker-item:hover {
     transform: translateY(-2px);
-    border-color: #6366f1 !important;
+    border-color: #508D4E !important;
 }
 .media-picker-item.selected {
-    border-color: #6366f1 !important;
-    background-color: rgba(99, 102, 241, 0.08) !important;
+    border-color: #1A5319 !important;
+    background-color: rgba(128, 175, 129, 0.25) !important;
 }
 </style>

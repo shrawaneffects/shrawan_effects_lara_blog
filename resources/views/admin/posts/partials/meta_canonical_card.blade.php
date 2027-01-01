@@ -8,7 +8,7 @@
 @endphp
 
 <!-- Primary Meta & Canonical SEO Settings Card -->
-<div class="card border-0 shadow-sm p-4 rounded-4 bg-body mb-4" id="primarySeoCard" style="border-left: 4px solid #00ff66 !important;">
+<div class="card border-0 shadow-sm p-4 rounded-4 bg-body mb-4" id="primarySeoCard" style="border-left: 4px solid #508D4E !important;">
     <div class="d-flex align-items-center justify-content-between mb-3">
         <div class="d-flex align-items-center gap-2">
             <div class="p-2 bg-success bg-opacity-10 text-success rounded-3">
