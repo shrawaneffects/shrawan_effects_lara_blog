@@ -29,17 +29,20 @@
 @endsection
 
 @push('schema')
+{!! \App\Services\Seo\SeoSchemaService::generate($post) !!}
 @php
     $customSchemaRaw = trim((string) ($post->custom_schema ?? ''));
-    $customAlreadyFullGraph = $customSchemaRaw !== '' && (str_contains($customSchemaRaw, '"@graph"') || str_contains($customSchemaRaw, '"BreadcrumbList"'));
+    $customDuplicatesCoreGraph = $customSchemaRaw !== '' && (
+        str_contains($customSchemaRaw, '"@graph"') ||
+        str_contains($customSchemaRaw, '"BlogPosting"') ||
+        str_contains($customSchemaRaw, '"Article"') ||
+        str_contains($customSchemaRaw, '"TechArticle"') ||
+        str_contains($customSchemaRaw, '"NewsArticle"') ||
+        str_contains($customSchemaRaw, '"BreadcrumbList"')
+    );
 @endphp
-@if($customAlreadyFullGraph)
+@if($customSchemaRaw !== '' && !$customDuplicatesCoreGraph)
 {!! $post->schema_json_ld !!}
-@else
-{!! \App\Services\Seo\SeoSchemaService::generate($post) !!}
-@if($customSchemaRaw !== '')
-{!! $post->schema_json_ld !!}
-@endif
 @endif
 @endpush
 

@@ -8,8 +8,21 @@
     $authorAvatarVal = $schemaPost && $schemaPost->author ? $schemaPost->author->avatar_url : (auth()->check() ? auth()->user()->avatar_url : asset('storage/default.jpg'));
     $siteNameVal = \App\Models\Setting::get('site_name', 'Shrawan Effects');
     $siteLogoVal = \App\Models\Setting::getLogoUrl() ?? asset('storage/default.jpg');
-    $publishedIsoVal = ($schemaPost && $schemaPost->published_at) ? $schemaPost->published_at->toIso8601String() : now()->toIso8601String();
-    $modifiedIsoVal = ($schemaPost && $schemaPost->updated_at) ? $schemaPost->updated_at->toIso8601String() : now()->toIso8601String();
+    $publishedIsoVal = ($schemaPost && $schemaPost->published_at) ? \Carbon\Carbon::parse($schemaPost->published_at)->toIso8601String() : now()->toIso8601String();
+    $modifiedIsoVal = ($schemaPost && $schemaPost->updated_at) ? \Carbon\Carbon::parse($schemaPost->updated_at)->toIso8601String() : now()->toIso8601String();
+    $schemaStaticMeta = [
+        'siteUrl' => preg_replace('/^http:/i', 'https:', rtrim(url('/'), '/')),
+        'siteName' => $siteNameVal,
+        'siteLogo' => preg_replace('/^http:/i', 'https:', $siteLogoVal),
+        'blogBase' => preg_replace('/^http:/i', 'https:', url('/blog')),
+        'catBase' => preg_replace('/^http:/i', 'https:', url('/category')),
+        'authorName' => $authorNameVal,
+        'authorUrl' => preg_replace('/^http:/i', 'https:', $authorUrlVal),
+        'authorBio' => trim(strip_tags((string) $authorBioVal)),
+        'authorAvatar' => preg_replace('/^http:/i', 'https:', $authorAvatarVal),
+        'datePublished' => $publishedIsoVal,
+        'dateModified' => $modifiedIsoVal,
+    ];
 @endphp
 
 <!-- Schema.org Structured Data Card -->
@@ -71,19 +84,7 @@
 </div>
 
 <script>
-window.SCHEMA_STATIC_META = {
-    siteUrl: @json(preg_replace('/^http:/i', 'https:', rtrim(url('/'), '/'))),
-    siteName: @json($siteNameVal),
-    siteLogo: @json(preg_replace('/^http:/i', 'https:', $siteLogoVal)),
-    blogBase: @json(preg_replace('/^http:/i', 'https:', url('/blog'))),
-    catBase: @json(preg_replace('/^http:/i', 'https:', url('/category'))),
-    authorName: @json($authorNameVal),
-    authorUrl: @json(preg_replace('/^http:/i', 'https:', $authorUrlVal)),
-    authorBio: @json(trim(strip_tags((string) $authorBioVal))),
-    authorAvatar: @json(preg_replace('/^http:/i', 'https:', $authorAvatarVal)),
-    datePublished: @json($publishedIsoVal),
-    dateModified: @json($modifiedIsoVal)
-};
+window.SCHEMA_STATIC_META = {!! json_encode($schemaStaticMeta, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!};
 
 window.buildFullArticleSchemaGraph = function () {
     const m = window.SCHEMA_STATIC_META;
