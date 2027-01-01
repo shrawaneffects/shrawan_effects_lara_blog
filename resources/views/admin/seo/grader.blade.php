@@ -7,14 +7,14 @@
 <link rel="stylesheet" href="{{ asset('css/trending-seo.css') }}">
 <style>
     .grader-hero {
-        background: linear-gradient(135deg, rgba(214, 239, 216, 0.72) 0%, rgba(128, 175, 129, 0.35) 50%, rgba(80, 141, 78, 0.22) 100%);
-        border: 1.5px solid #80AF81;
+        background: linear-gradient(135deg, #f5faee 0%, rgba(163, 230, 53, 0.22) 100%);
+        border: 1.5px solid #65a30d;
     }
     .filter-btn.active {
-        background: #508D4E !important;
-        color: #D6EFD8 !important;
-        border-color: #1A5319 !important;
-        box-shadow: 0 4px 14px rgba(26, 83, 25, 0.25);
+        background: #65a30d !important;
+        color: #ffffff !important;
+        border-color: #12210e !important;
+        box-shadow: 0 4px 14px rgba(18, 33, 14, 0.22);
     }
 </style>
 @endpush
@@ -85,7 +85,7 @@
                     <div class="grade-ring-wrapper mb-2">
                         <svg class="grade-ring-svg">
                             <circle class="grade-ring-circle-bg" cx="70" cy="70" r="60"></circle>
-                            <circle class="grade-ring-circle-val" cx="70" cy="70" r="60" style="stroke-dashoffset: {{ $dashOffset }}; stroke: #508D4E;"></circle>
+                            <circle class="grade-ring-circle-val" cx="70" cy="70" r="60" style="stroke-dashoffset: {{ $dashOffset }}; stroke: #65a30d;"></circle>
                         </svg>
                         <div class="grade-letter-text text-{{ $gradeColor }}">{{ $grade }}</div>
                     </div>

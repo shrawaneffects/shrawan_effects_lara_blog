@@ -10,9 +10,9 @@
         font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
         font-size: 1rem;
         line-height: 1.5;
-        background-color: #1A5319;
-        color: #D6EFD8;
-        border: 1.5px solid #508D4E;
+        background-color: #12210e;
+        color: #f5faee;
+        border: 1.5px solid #65a30d;
         border-radius: 12px;
         padding: 1rem;
         tab-size: 4;
@@ -20,11 +20,11 @@
         min-height: 280px;
     }
     .code-editor-area:focus {
-        background-color: #1A5319;
-        color: #D6EFD8;
-        border-color: #80AF81;
+        background-color: #12210e;
+        color: #ffffff;
+        border-color: #a3e635;
         outline: none;
-        box-shadow: 0 0 0 3px rgba(128, 175, 129, 0.35);
+        box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.32);
     }
 </style>
 @endpush

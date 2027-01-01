@@ -10,12 +10,12 @@
     --bs-body-font-family: var(--font-main);
     --bs-font-monospace: 'JetBrains Mono', monospace;
     --bs-body-font-size: 0.9375rem;
-    --grade-a-plus: #1A5319;
-    --grade-a: #508D4E;
-    --grade-b: #508D4E;
-    --grade-c: #80AF81;
-    --grade-d: #80AF81;
-    --grade-f: #1A5319;
+    --grade-a-plus: #a3e635;
+    --grade-a: #65a30d;
+    --grade-b: #65a30d;
+    --grade-c: #12210e;
+    --grade-d: #65a30d;
+    --grade-f: #12210e;
 }
 
 body {
@@ -80,23 +80,23 @@ small, .small, .text-small,
 
 /* Glassmorphism Card Panels */
 .glass-panel {
-    background: rgba(214, 239, 216, 0.85) !important;
+    background: #ffffff !important;
     backdrop-filter: blur(18px) saturate(150%);
     -webkit-backdrop-filter: blur(18px) saturate(150%);
-    border: 1.5px solid #80AF81 !important;
-    box-shadow: 0 12px 36px 0 rgba(26, 83, 25, 0.10);
+    border: 1.5px solid rgba(101, 163, 13, 0.28) !important;
+    box-shadow: 0 12px 36px 0 rgba(18, 33, 14, 0.08);
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 [data-bs-theme="dark"] .glass-panel {
-    background: rgba(26, 83, 25, 0.88) !important;
-    border-color: #508D4E !important;
-    box-shadow: 0 12px 36px 0 rgba(26, 83, 25, 0.35);
+    background: rgba(163, 230, 53, 0.08) !important;
+    border-color: #65a30d !important;
+    box-shadow: 0 12px 36px 0 rgba(18, 33, 14, 0.35);
 }
 
 .glass-panel:hover {
-    border-color: #508D4E !important;
-    box-shadow: 0 20px 48px 0 rgba(80, 141, 78, 0.18);
+    border-color: #65a30d !important;
+    box-shadow: 0 20px 48px 0 rgba(163, 230, 53, 0.16);
 }
 
 /* Animated Letter Grade Ring */
@@ -156,42 +156,42 @@ small, .small, .text-small,
 }
 
 @keyframes pulseGlow {
-    0% { filter: drop-shadow(0 0 2px rgba(80, 141, 78, 0.45)); }
-    100% { filter: drop-shadow(0 0 10px rgba(26, 83, 25, 0.75)); }
+    0% { filter: drop-shadow(0 0 2px rgba(101, 163, 13, 0.45)); }
+    100% { filter: drop-shadow(0 0 10px rgba(163, 230, 53, 0.75)); }
 }
 
 /* Link Type Badges */
 .badge-follow {
-    background: rgba(80, 141, 78, 0.2);
-    color: #1A5319;
-    border: 1px solid #508D4E;
+    background: #f5faee;
+    color: #12210e;
+    border: 1px solid #65a30d;
 }
 
 .badge-nofollow {
-    background: rgba(128, 175, 129, 0.25);
-    color: #1A5319;
-    border: 1px solid #80AF81;
+    background: #ffffff;
+    color: #12210e;
+    border: 1px solid rgba(101, 163, 13, 0.5);
 }
 
 .badge-sponsored {
-    background: rgba(214, 239, 216, 0.6);
-    color: #1A5319;
-    border: 1px solid #508D4E;
+    background: rgba(163, 230, 53, 0.25);
+    color: #12210e;
+    border: 1px solid #65a30d;
 }
 
 .badge-ugc {
-    background: rgba(26, 83, 25, 0.14);
-    color: #1A5319;
-    border: 1px solid #1A5319;
+    background: #12210e;
+    color: #a3e635;
+    border: 1px solid #12210e;
 }
 
 [data-bs-theme="dark"] .badge-follow,
 [data-bs-theme="dark"] .badge-nofollow,
 [data-bs-theme="dark"] .badge-sponsored,
 [data-bs-theme="dark"] .badge-ugc {
-    background: rgba(80, 141, 78, 0.3);
-    color: #D6EFD8;
-    border-color: #80AF81;
+    background: rgba(163, 230, 53, 0.18);
+    color: #a3e635;
+    border-color: #65a30d;
 }
 
 /* Floating Animation */

@@ -92,7 +92,7 @@
     </div>
 
     <!-- SEO & Server Performance Health Banner -->
-    <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-body glass-panel" style="background: linear-gradient(135deg, rgba(128, 175, 129, 0.28) 0%, rgba(80, 141, 78, 0.18) 100%);">
+    <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-body glass-panel" style="background: linear-gradient(135deg, #f5faee 0%, rgba(163, 230, 53, 0.16) 100%);">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div>
                 <div class="d-flex align-items-center gap-2 mb-1">

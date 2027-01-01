@@ -38,7 +38,7 @@
     </div>
 
     <!-- Performance & Cache Management Hub -->
-    <div class="card border-0 shadow-sm p-4 rounded-4 bg-body glass-panel mb-4" style="background: linear-gradient(135deg, rgba(128, 175, 129, 0.24) 0%, rgba(80, 141, 78, 0.16) 100%);">
+    <div class="card border-0 shadow-sm p-4 rounded-4 bg-body glass-panel mb-4" style="background: linear-gradient(135deg, #f5faee 0%, rgba(163, 230, 53, 0.16) 100%);">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
             <div>
                 <h6 class="fw-bold mb-1 text-danger d-flex align-items-center gap-2">

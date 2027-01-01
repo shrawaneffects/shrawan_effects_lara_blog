@@ -91,7 +91,7 @@
 
     <!-- Drag & Drop Multi-file Upload Zone (Collapsible / Dynamic) -->
     <div class="collapse mb-4" id="uploadCollapse">
-        <div class="card border-0 shadow-sm rounded-4 bg-body p-4 border-2 border-dashed" style="border-color: #80AF81 !important;">
+        <div class="card border-0 shadow-sm rounded-4 bg-body p-4 border-2 border-dashed" style="border-color: #65a30d !important;">
             <form action="{{ route('admin.media.store') }}" method="POST" enctype="multipart/form-data" id="mediaUploadForm">
                 @csrf
                 <div class="text-center py-4">
