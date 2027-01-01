@@ -269,7 +269,7 @@ window.buildFullArticleSchemaGraph = function () {
     }
 
     return {
-        '@context': 'https://schema.org',
+        ['@' + 'context']: 'https://schema.org',
         '@graph': graph
     };
 };
