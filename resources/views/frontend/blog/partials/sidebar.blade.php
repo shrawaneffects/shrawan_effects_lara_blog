@@ -4,7 +4,7 @@
 <div class="sticky-sidebar d-flex flex-column gap-4" style="font-family: var(--font-main);">
 
     <!-- 0. BLOG SEARCH WIDGET -->
-    <div class="card border-0 shadow-sm p-3 p-xl-4 rounded-4 bg-body sidebar-widget hover-lift">
+    <div class="bento-card p-3 p-xl-4 sidebar-widget">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-10">
             <span class="text-gradient fw-bold small">
                 <i class="bi bi-search text-success me-1"></i> SEARCH ARTICLES
@@ -21,7 +21,7 @@
     </div>
 
     <!-- 1. AUTHOR BIO WIDGET -->
-    <div class="card border-0 shadow-sm p-3 p-xl-4 rounded-4 bg-body sidebar-widget hover-lift">
+    <div class="bento-card p-3 p-xl-4 sidebar-widget">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-10">
             <span class="text-success fw-bold small">
                 <i class="bi bi-person-badge-fill me-1"></i> AUTHOR PROFILE
@@ -33,7 +33,7 @@
 
         <div class="text-center mb-3">
             <a href="{{ route('blog.author', $post->author->id) }}" class="d-inline-block position-relative">
-                <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="rounded-circle shadow-sm" width="72" height="72" style="object-fit: cover; border: 2px solid var(--neon-green, #00ff66); padding: 2px;">
+                <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="rounded-circle shadow-sm" width="72" height="72" style="object-fit: cover; border: 2px solid #1DBF04; padding: 2px;">
             </a>
             <h5 class="fw-bold mt-2 mb-1">
                 <a href="{{ route('blog.author', $post->author->id) }}" class="text-decoration-none text-body hover-gradient">
@@ -100,7 +100,7 @@
 
     <!-- 2. RECENT POSTS WIDGET -->
     @if(isset($recentPosts) && $recentPosts->count() > 0)
-        <div class="card border-0 shadow-sm p-3 p-xl-4 rounded-4 bg-body sidebar-widget hover-lift">
+        <div class="bento-card p-3 p-xl-4 sidebar-widget">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-10">
                 <span class="text-gradient fw-bold small">
                     <i class="bi bi-clock-history text-primary me-1"></i> RECENT POSTS
@@ -141,7 +141,7 @@
 
     <!-- 3. TOP CATEGORIES WIDGET -->
     @if(isset($topCategories) && $topCategories->count() > 0)
-        <div class="card border-0 shadow-sm p-3 p-xl-4 rounded-4 bg-body sidebar-widget hover-lift">
+        <div class="bento-card p-3 p-xl-4 sidebar-widget">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-10">
                 <span class="text-gradient fw-bold small">
                     <i class="bi bi-folder-fill text-success me-1"></i> TOP CATEGORIES
@@ -171,7 +171,7 @@
 
     <!-- 4. TOP COMMENTS WIDGET -->
     @if(isset($topComments) && $topComments->count() > 0)
-        <div class="card border-0 shadow-sm p-3 p-xl-4 rounded-4 bg-body sidebar-widget hover-lift">
+        <div class="bento-card p-3 p-xl-4 sidebar-widget">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-10">
                 <span class="text-gradient fw-bold small">
                     <i class="bi bi-chat-left-quote-fill text-info me-1"></i> TOP COMMENTS

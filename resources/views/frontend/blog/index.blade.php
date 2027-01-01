@@ -27,8 +27,8 @@
     </div>
 
     <div class="container">
-        <!-- Filter & Search Bar -->
-        <div class="card border-0 shadow-sm p-4 mb-5 rounded-4 bg-body hover-lift">
+        <!-- Filter & Search Bento Card -->
+        <div class="bento-card p-4 mb-4">
             <form action="{{ route('blog.index') }}" method="GET" class="row g-3 align-items-center">
                 <div class="col-lg-5 col-md-6">
                     <div class="input-group">
@@ -65,9 +65,9 @@
             </form>
         </div>
 
-        <div class="row g-4">
-            <!-- Articles Grid -->
-            <div class="col-lg-8">
+        <div class="bento-grid">
+            <!-- Articles Bento Grid (8 Columns) -->
+            <div class="bento-span-8">
                 @if(request('search'))
                     <div class="mb-4">
                         <span class="text-body-secondary">Showing results for:</span>
@@ -76,12 +76,12 @@
                     </div>
                 @endif
 
-                <div class="row g-4">
+                <div class="bento-grid">
                     @forelse($posts as $post)
-                        <div class="col-md-6">
-                            <div class="card card-post spotlight-card h-100 shadow-sm border-0">
+                        <div class="{{ $loop->first ? 'bento-span-12' : 'bento-span-6 d-flex' }}">
+                            <article class="card card-post bento-card spotlight-card w-100 {{ $loop->first ? 'bento-spotlight-horizontal' : 'd-flex flex-column' }}">
                                 <div class="post-thumb-container position-relative">
-                                    <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}">
+                                    <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" style="width: 100%; height: auto; display: block;" loading="lazy">
                                     @if($post->category)
                                         <a href="{{ route('blog.category', $post->category->slug) }}" class="badge badge-category text-white text-decoration-none position-absolute top-0 start-0 m-3" style="background-color: {{ $post->category->color }};">
                                             {{ $post->category->name }}
@@ -103,21 +103,21 @@
                                             <span class="fw-semibold small">{{ $post->author->name }}</span>
                                         </div>
                                         <div class="text-body-secondary small">
-                                            <i class="bi bi-clock me-1 text-primary"></i>{{ $post->reading_time }} min
+                                            <i class="bi bi-clock me-1 text-success"></i>{{ $post->reading_time }} min
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </article>
                         </div>
 
                         @if($loop->iteration === 2 || ($loop->iteration % 4 === 0 && !$loop->last))
-                            <div class="col-12">
+                            <div class="bento-span-12">
                                 @include('components.ad-slot', ['slotName' => 'feed', 'label' => 'In-Feed Native Ad (Responsive)', 'minHeight' => '100px'])
                             </div>
                         @endif
                     @empty
-                        <div class="col-12">
-                            <div class="p-5 text-center bg-body rounded-4 shadow-sm border-0">
+                        <div class="bento-span-12">
+                            <div class="p-5 text-center bento-card">
                                 <i class="bi bi-search fs-1 text-muted"></i>
                                 <h4 class="mt-3 fw-bold">No articles found</h4>
                                 <p class="text-muted">Try adjusting your keyword search or category filters.</p>
@@ -134,12 +134,12 @@
                 @endif
             </div>
 
-            <!-- Sidebar -->
-            <div class="col-lg-4">
-                <div class="sticky-top-widget d-flex flex-column gap-4">
+            <!-- Sidebar Bento Stack (4 Columns) -->
+            <div class="bento-span-4">
+                <div class="sticky-top-widget d-flex flex-column gap-3">
                     <!-- Categories Widget -->
-                    <div class="card border-0 shadow-sm p-4 rounded-4 bg-body hover-lift">
-                        <h5 class="fw-bold mb-3"><i class="bi bi-folder2-open me-2 text-primary"></i> Categories</h5>
+                    <div class="bento-card p-4">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-folder2-open me-2 text-success"></i> Categories</h5>
                         <ul class="list-group list-group-flush">
                             @foreach($categories as $cat)
                                 <li class="list-group-item d-flex justify-content-between align-items-center px-0 bg-transparent">
@@ -159,8 +159,8 @@
                     <!-- Popular Tags Widget -->
                     @php $displayTags = isset($tags) ? $tags : (isset($popularTags) ? $popularTags : collect()); @endphp
                     @if($displayTags->count() > 0)
-                        <div class="card border-0 shadow-sm p-4 rounded-4 bg-body hover-lift" style="border: 1px solid rgba(0,255,102,0.18) !important;">
-                            <h5 class="fw-bold mb-3 font-cyber"><i class="bi bi-tags me-2 text-success"></i> Intel Tags</h5>
+                        <div class="bento-card p-4">
+                            <h5 class="fw-bold mb-3 font-cyber"><i class="bi bi-tags me-2 text-success"></i> Tags</h5>
                             <div class="d-flex flex-wrap gap-1">
                                 @foreach($displayTags as $tag)
                                     <a href="{{ route('blog.tag', $tag->slug) }}" class="tag-pill">
@@ -171,19 +171,19 @@
                         </div>
                     @endif
 
-                    <!-- Newsletter Card -->
-                    <div class="card card-newsletter-gradient border-0 shadow-lg p-4 p-md-5 text-white hover-lift">
+                    <!-- Newsletter Bento Card -->
+                    <div class="card card-newsletter-gradient bento-card-navy p-4">
                         <div class="position-relative" style="z-index: 1;">
-                            <i class="bi bi-envelope-paper-heart fs-1 mb-2 d-inline-block"></i>
+                            <i class="bi bi-envelope-paper-heart fs-2 mb-2 d-inline-block text-accent-green"></i>
                             <h4 class="fw-bold">Newsletter</h4>
-                            <p class="opacity-75" style="font-size: 1rem;">Subscribe to get the newest guides and articles right in your inbox.</p>
+                            <p class="opacity-75 small">Subscribe to get the newest guides and articles right in your inbox.</p>
                             <form action="{{ route('newsletter.store') }}" method="POST">
                                 @csrf
                                 <div class="mb-3">
                                     <input type="email" name="email" class="form-control rounded-pill border-0 px-3 py-2" placeholder="Your email address" required>
                                 </div>
                                 @include('components.captcha')
-                                <button type="submit" class="btn btn-light text-primary fw-bold w-100 rounded-pill py-2 shadow-sm">
+                                <button type="submit" class="btn btn-gradient fw-bold w-100 rounded-pill py-2 shadow-sm">
                                     <i class="bi bi-send-fill me-1"></i> Subscribe
                                 </button>
                             </form>

@@ -8,7 +8,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <meta name="text-scale" content="scale">
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-bs-theme', t);
+        document.documentElement.style.colorScheme = t;
+      })();
+    </script>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Admin Dashboard') - Admin Panel</title>
     @if($siteFavicon)
@@ -36,10 +48,29 @@
             --bs-body-font-family: var(--font-main);
             --bs-font-monospace: 'JetBrains Mono', monospace;
             --bs-body-font-size: 0.875rem;
+            --brand-navy: #163A59;
+            --brand-green: #1DBF04;
+            --brand-light: #F5F5F5;
+            --bs-primary: #163A59;
+            --bs-success: #1DBF04;
             --sidebar-width: 248px;
-            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
-            --gradient-sunset: linear-gradient(135deg, #f43f5e 0%, #fb7185 45%, #fb923c 100%);
-            --gradient-emerald: linear-gradient(135deg, #10b981 0%, #14b8a6 50%, #06b6d4 100%);
+            --gradient-primary: linear-gradient(135deg, #163A59 0%, #1DBF04 100%);
+            --gradient-sunset: linear-gradient(135deg, #163A59 0%, #148A02 100%);
+            --gradient-emerald: linear-gradient(135deg, #1DBF04 0%, #148A02 100%);
+            color-scheme: light dark;
+            accent-color: #1DBF04;
+        }
+        [data-bs-theme="light"] {
+            --bs-body-bg: #FFFFFF;
+            --bs-tertiary-bg: #F5F5F5;
+            --bs-body-color: #163A59;
+            --bs-border-color: rgba(22, 58, 89, 0.14);
+        }
+        [data-bs-theme="dark"] {
+            --bs-body-bg: #0F273D;
+            --bs-tertiary-bg: #081826;
+            --bs-body-color: #F5F5F5;
+            --bs-border-color: rgba(245, 245, 245, 0.14);
         }
         html, body {
             font-family: var(--font-main);
@@ -73,7 +104,7 @@
         }
         .top-gradient-bar {
             height: 3px;
-            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899, #f43f5e, #fb923c, #10b981, #06b6d4, #6366f1);
+            background: linear-gradient(90deg, #163A59, #1DBF04, #F5F5F5, #1DBF04, #163A59);
             background-size: 200% 100%;
             animation: gradientMove 6s linear infinite;
         }
@@ -181,18 +212,18 @@
             transition: transform 0.25s ease;
         }
         .sidebar-link:hover {
-            color: #6366f1;
-            background-color: rgba(99, 102, 241, 0.08);
+            color: #1DBF04;
+            background-color: rgba(29, 191, 4, 0.1);
             transform: translateX(4px);
         }
         .sidebar-link:hover i {
             transform: scale(1.15);
         }
         .sidebar-link.active {
-            color: #6366f1;
+            color: #1DBF04;
             font-weight: 700;
-            background-color: rgba(99, 102, 241, 0.12);
-            border-right: 4px solid #6366f1;
+            background-color: rgba(22, 58, 89, 0.14);
+            border-right: 4px solid #1DBF04;
         }
         .admin-topbar {
             background-color: var(--bs-body-bg);
@@ -202,15 +233,16 @@
             gap: 0.75rem;
         }
         .stat-card {
-            border: 1px solid var(--bs-border-color-translucent);
+            border: 1px solid var(--bs-border-color);
             border-radius: 18px;
             background-color: var(--bs-body-bg);
             padding: 1.5rem;
-            transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.35s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
         .stat-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 16px 32px rgba(99, 102, 241, 0.12);
+            transform: translateY(-4px);
+            border-color: #1DBF04;
+            box-shadow: 0 14px 28px rgba(22, 58, 89, 0.12);
         }
         .stat-icon-box {
             width: 52px;
@@ -657,11 +689,12 @@
 
             function setTheme(theme) {
                 htmlElement.setAttribute('data-bs-theme', theme);
+                htmlElement.style.colorScheme = theme;
                 localStorage.setItem('theme', theme);
                 if (theme === 'dark') {
                     themeIcon.className = 'bi bi-sun-fill text-warning';
                 } else {
-                    themeIcon.className = 'bi bi-moon-stars-fill text-dark';
+                    themeIcon.className = 'bi bi-moon-stars-fill';
                 }
             }
 

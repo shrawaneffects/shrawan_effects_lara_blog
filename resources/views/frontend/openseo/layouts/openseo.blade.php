@@ -3,26 +3,17 @@
 @push('styles')
 <style>
     .openseo-hud-card {
-        background: rgba(9, 18, 6, 0.75);
-        border: 1px solid rgba(0, 255, 102, 0.22);
-        border-radius: 14px;
-        backdrop-filter: blur(10px);
+        background: var(--bento-surface, #ffffff);
+        border: 1px solid var(--bento-border, rgba(22, 58, 89, 0.14));
+        border-radius: 18px;
         position: relative;
         overflow: hidden;
+        box-shadow: var(--bento-shadow);
         transition: all 0.3s ease;
     }
-    [data-bs-theme="light"] .openseo-hud-card {
-        background: #ffffff !important;
-        border: 1px solid #e2e8f0 !important;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    }
     .openseo-hud-card:hover {
-        border-color: rgba(0, 255, 102, 0.45);
-        box-shadow: 0 0 20px rgba(0, 255, 102, 0.12);
-    }
-    [data-bs-theme="light"] .openseo-hud-card:hover {
-        border-color: #15803d !important;
-        box-shadow: 0 6px 20px rgba(21, 128, 61, 0.08) !important;
+        border-color: #1DBF04;
+        box-shadow: var(--bento-shadow-hover);
     }
 
     .openseo-stat-num {
@@ -30,12 +21,10 @@
         font-weight: 800;
         font-size: 2.1rem;
         line-height: 1.1;
-        color: #00ff66;
-        text-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+        color: #1DBF04;
     }
     [data-bs-theme="light"] .openseo-stat-num {
-        color: #15803d !important;
-        text-shadow: none !important;
+        color: #163A59 !important;
     }
 
     .openseo-nav-tab {
@@ -65,15 +54,10 @@
         border-color: #86efac;
     }
     .openseo-nav-tab.active {
-        color: #050804 !important;
-        background: linear-gradient(135deg, #00ff66 0%, #00f0ff 100%) !important;
+        color: #F5F5F5 !important;
+        background: #163A59 !important;
+        border-color: #1DBF04 !important;
         font-weight: 700;
-        box-shadow: 0 0 18px rgba(0, 255, 102, 0.35);
-    }
-    [data-bs-theme="light"] .openseo-nav-tab.active {
-        color: #ffffff !important;
-        background: linear-gradient(135deg, #16a34a 0%, #0284c7 100%) !important;
-        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25) !important;
     }
 
     .openseo-table {

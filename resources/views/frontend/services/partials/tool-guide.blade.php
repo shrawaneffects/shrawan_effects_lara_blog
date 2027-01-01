@@ -41,7 +41,7 @@
             <div class="col-lg-8 col-xl-8">
                 <!-- Table of Contents (TOC) Component -->
                 @if($enableToc && count($tocItems) > 0)
-                    <div class="toc-container card border-0 shadow-sm rounded-4 mb-5 p-4 bg-body hover-lift" style="border-left: 4px solid var(--neon-green, #00ff66) !important; background: rgba(9, 18, 6, 0.75);">
+                    <div class="toc-container bento-card mb-5 p-4" style="border-left: 4px solid #1DBF04 !important;">
                         <div class="d-flex align-items-center justify-content-between" data-bs-toggle="collapse" data-bs-target="#toolTocCollapse" aria-expanded="true" style="cursor: pointer;">
                             <h5 class="fw-bold mb-0 d-flex align-items-center">
                                 <i class="bi bi-list-nested text-success me-2 fs-4"></i>
@@ -86,7 +86,7 @@
                         <div class="accordion accordion-flush d-flex flex-column gap-3" id="toolFaqAccordion">
                             @foreach($faqs as $index => $faq)
                                 @if(!empty($faq['question']) && !empty($faq['answer']))
-                                    <div class="accordion-item border rounded-4 bg-body shadow-sm overflow-hidden hover-lift" style="border-color: rgba(0, 255, 102, 0.15) !important;">
+                                    <div class="accordion-item border rounded-4 bg-body shadow-sm overflow-hidden hover-lift">
                                         <h2 class="accordion-header" id="toolFaqHeading{{ $index }}">
                                             <button class="accordion-button {{ $index !== 0 ? 'collapsed' : '' }} fw-bold text-body bg-transparent p-4" type="button" data-bs-toggle="collapse" data-bs-target="#toolFaqCollapse{{ $index }}" aria-expanded="{{ $index === 0 ? 'true' : 'false' }}" aria-controls="toolFaqCollapse{{ $index }}">
                                                 <span class="badge bg-primary-subtle text-primary rounded-circle me-3 px-2 py-1" style="font-size: 0.9rem;">Q{{ $index + 1 }}</span>
@@ -110,7 +110,7 @@
             <aside class="col-lg-4 col-xl-4 tool-sidebar">
                 <div class="sticky-sidebar d-flex flex-column gap-4" style="font-family: var(--font-main);">
                     <!-- 1. SEARCH ARTICLES WIDGET -->
-                    <div class="card border-0 shadow-sm p-3 p-xl-4 rounded-4 bg-body sidebar-widget hover-lift" style="border: 1px solid rgba(0, 255, 102, 0.15) !important;">
+                    <div class="bento-card p-3 p-xl-4 sidebar-widget">
                         <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom border-secondary border-opacity-10">
                             <span class="text-success fw-bold" style="font-size: 0.95rem; letter-spacing: 0.05em;">
                                 <i class="bi bi-search text-success me-1"></i> SEARCH ARTICLES
@@ -127,7 +127,7 @@
                     </div>
 
                     <!-- 2. AUTHOR PROFILE WIDGET -->
-                    <div class="card border-0 shadow-sm p-3 p-xl-4 rounded-4 bg-body sidebar-widget hover-lift" style="border: 1px solid rgba(0, 255, 102, 0.15) !important;">
+                    <div class="bento-card p-3 p-xl-4 sidebar-widget">
                         <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom border-secondary border-opacity-10">
                             <span class="text-success fw-bold" style="font-size: 0.95rem; letter-spacing: 0.05em;">
                                 <i class="bi bi-person-badge-fill me-1"></i> AUTHOR PROFILE
@@ -187,7 +187,7 @@
 
                     <!-- 3. RELATED TOOLS WIDGET -->
                     @if(isset($relatedTools) && $relatedTools->count() > 0)
-                        <div class="card border-0 shadow-sm p-3 p-xl-4 rounded-4 bg-body sidebar-widget hover-lift" style="border: 1px solid rgba(0, 255, 102, 0.15) !important;">
+                        <div class="bento-card p-3 p-xl-4 sidebar-widget">
                             <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom border-secondary border-opacity-10">
                                 <span class="text-success fw-bold" style="font-size: 0.95rem; letter-spacing: 0.05em;">
                                     <i class="bi bi-tools text-success me-1"></i> RELATED TOOLS
@@ -222,7 +222,7 @@
 
                     <!-- 4. RELATED ARTICLES WIDGET -->
                     @if(isset($relatedPosts) && $relatedPosts->count() > 0)
-                        <div class="card border-0 shadow-sm p-3 p-xl-4 rounded-4 bg-body sidebar-widget hover-lift" style="border: 1px solid rgba(0, 255, 102, 0.15) !important;">
+                        <div class="bento-card p-3 p-xl-4 sidebar-widget">
                             <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom border-secondary border-opacity-10">
                                 <span class="text-success fw-bold" style="font-size: 0.95rem; letter-spacing: 0.05em;">
                                     <i class="bi bi-clock-history text-success me-1"></i> RELATED ARTICLES

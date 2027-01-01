@@ -24,12 +24,12 @@
     </div>
 
     <div class="container mb-5">
-        <div class="row g-4">
-            <!-- Contact Info & Business Profile -->
-            <div class="col-lg-5">
-                <div class="d-flex flex-column gap-4">
+        <div class="bento-grid">
+            <!-- Contact Info Bento Stack -->
+            <div class="bento-span-5">
+                <div class="d-flex flex-column gap-3">
                     <!-- Location Card -->
-                    <div class="card border-0 shadow-sm p-4 rounded-4 bg-body hover-lift">
+                    <div class="bento-card p-4">
                         <div class="d-flex align-items-start gap-3 mb-3">
                             <div class="d-inline-flex align-items-center justify-content-center bg-primary-subtle text-primary rounded-4 shadow-sm flex-shrink-0" style="width: 50px; height: 50px;">
                                 <i class="bi bi-geo-alt-fill fs-4 text-gradient"></i>
@@ -51,7 +51,7 @@
                     </div>
 
                     <!-- Email & Communication Card -->
-                    <div class="card border-0 shadow-sm p-4 rounded-4 bg-body hover-lift">
+                    <div class="bento-card p-4">
                         <div class="d-flex align-items-start gap-3 mb-3">
                             <div class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-4 shadow-sm flex-shrink-0" style="width: 50px; height: 50px;">
                                 <i class="bi bi-envelope-fill fs-4 text-gradient-emerald"></i>
@@ -69,25 +69,30 @@
                         </p>
                     </div>
 
-                    <!-- Services Spotlight Card -->
-                    <div class="card card-newsletter-gradient border-0 shadow-lg p-4 p-md-4 rounded-4 text-white hover-lift">
+                    <!-- Tools & Services Spotlight Card -->
+                    <div class="card card-newsletter-gradient bento-card-navy p-4">
                         <div class="position-relative" style="z-index: 1;">
-                            <span class="badge bg-white text-dark font-mono mb-2">SERVICES SUITE</span>
-                            <h4 class="fw-bold mb-2 font-cyber">Fullstack Solutions</h4>
-                            <p class="text-white-50 mb-3">
-                                Custom Websites, Enterprise Software, E-Commerce, Mobile Apps, REST APIs, and Cloud Infrastructure.
+                            <span class="badge font-mono mb-2" style="background: rgba(29, 191, 4, 0.2); color: #1DBF04; border: 1px solid #1DBF04;">TOOLS &amp; SOLUTIONS</span>
+                            <h4 class="fw-bold mb-2 font-cyber">Fullstack Engineering</h4>
+                            <p class="opacity-75 mb-3">
+                                Custom Websites, Enterprise Software, E-Commerce, REST APIs, and Free SEO &amp; Sitemap Tools.
                             </p>
-                            <a href="{{ route('services.index') }}" class="btn btn-gradient rounded-pill px-4 shadow-sm w-100">
-                                <i class="bi bi-briefcase me-1"></i> View All Services
-                            </a>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="{{ route('tools.index') }}" class="btn btn-gradient rounded-pill px-4 flex-grow-1">
+                                    <i class="bi bi-tools me-1"></i> Explore Tools
+                                </a>
+                                <a href="{{ route('services.index') }}" class="btn btn-outline-light rounded-pill px-3">
+                                    Services
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Contact Form -->
-            <div class="col-lg-7">
-                <div class="card border-0 shadow-sm p-3 p-md-4 rounded-4 bg-body hover-lift">
+            <!-- Contact Form Bento Card -->
+            <div class="bento-span-7">
+                <div class="bento-card p-3 p-md-4 h-100">
                     <h3 class="fw-bold mb-2 font-cyber">
                         <i class="bi bi-chat-dots-fill text-gradient me-2"></i>
                         <span>Transmit a <span class="text-gradient">Message</span></span>

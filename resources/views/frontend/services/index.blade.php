@@ -118,16 +118,16 @@
             </p>
         </div>
 
-        <div class="row g-4">
+        <div class="bento-grid">
             @foreach($services as $service)
-                <div class="col-lg-4 col-md-6">
-                    <div class="card card-post spotlight-card h-100 p-4 rounded-4 shadow-sm d-flex flex-column">
+                <div class="{{ $loop->index < 2 ? 'bento-span-6' : 'bento-span-4' }} d-flex">
+                    <article class="card card-post bento-card spotlight-card w-100 p-4 d-flex flex-column">
                         <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary-subtle text-primary" style="width: 52px; height: 52px;">
-                                <i class="bi {{ $service->icon ?: 'bi-briefcase' }} fs-3 text-gradient"></i>
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-3 border" style="width: 50px; height: 50px; background: rgba(29, 191, 4, 0.1); border-color: rgba(29, 191, 4, 0.35) !important; color: var(--neon-green);">
+                                <i class="bi {{ $service->icon ?: 'bi-briefcase' }} fs-4"></i>
                             </div>
                             @if($service->pricing_starts_at)
-                                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 font-mono">
+                                <span class="badge rounded-pill px-2.5 py-1 font-mono" style="background: #163A59; color: #F5F5F5; border: 1px solid #1DBF04;">
                                     {{ $service->pricing_starts_at }}
                                 </span>
                             @endif
@@ -162,7 +162,7 @@
                                 Scope <i class="bi bi-arrow-right ms-1"></i>
                             </a>
                         </div>
-                    </div>
+                    </article>
                 </div>
             @endforeach
         </div>

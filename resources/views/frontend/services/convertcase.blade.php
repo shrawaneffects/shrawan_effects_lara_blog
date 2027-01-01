@@ -29,19 +29,19 @@
         line-height: 1.4;
     }
 
-    /* Main Black Textarea Container */
+    /* Main Editor Container */
     .cc-editor-box {
-        background-color: #000000;
-        border: 1px solid #1a241b;
-        border-radius: 8px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 1px rgba(0, 255, 102, 0.2);
+        background-color: var(--bento-surface, #0F273D);
+        border: 1px solid var(--bento-border, #163A59);
+        border-radius: 16px;
+        box-shadow: var(--bento-shadow);
         overflow: visible;
         position: relative;
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .cc-editor-box:focus-within {
-        border-color: rgba(0, 255, 102, 0.4);
-        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 255, 102, 0.15);
+        border-color: #1DBF04;
+        box-shadow: 0 10px 30px rgba(22, 58, 89, 0.16);
     }
 
     /* Textarea */
@@ -49,28 +49,28 @@
         width: 100%;
         min-height: 220px;
         background-color: transparent !important;
-        color: #f1f5f9;
+        color: var(--bento-ink, #F5F5F5);
         font-family: var(--font-main, 'Google Sans', 'Google Sans Text', sans-serif);
         font-size: 1.05rem;
         line-height: 1.6;
         padding: 1rem 1.25rem;
         border: none !important;
-        border-radius: 8px 8px 0 0;
+        border-radius: 16px 16px 0 0;
         outline: none !important;
         box-shadow: none !important;
         resize: vertical;
     }
     .cc-textarea::placeholder {
-        color: #a3a3a3;
+        color: var(--bento-muted, #94a3b8);
         font-family: var(--font-main, 'Google Sans', 'Google Sans Text', sans-serif);
         font-size: 1.05rem;
     }
 
     /* Bottom Action Toolbar inside the container */
     .cc-toolbar {
-        background-color: #0a0e0a;
-        border-top: 1px solid #1c261e;
-        border-radius: 0 0 8px 8px;
+        background-color: var(--bento-subtle, #163A59);
+        border-top: 1px solid var(--bento-border);
+        border-radius: 0 0 16px 16px;
         padding: 0.6rem 1.15rem;
         display: flex;
         align-items: center;
@@ -81,10 +81,10 @@
 
     /* Left Icon Buttons */
     .cc-tool-btn {
-        background-color: #171c18;
-        border: 1px solid #28342a;
-        color: #d1d5db;
-        border-radius: 6px;
+        background-color: #163A59;
+        border: 1px solid rgba(29, 191, 4, 0.35);
+        color: #F5F5F5;
+        border-radius: 8px;
         width: 40px;
         height: 40px;
         display: inline-flex;
@@ -97,9 +97,9 @@
         text-decoration: none;
     }
     .cc-tool-btn:hover {
-        background-color: #232b24;
-        color: #ffffff;
-        border-color: #3e5042;
+        background-color: #1DBF04;
+        color: #081C0B;
+        border-color: #1DBF04;
         transform: translateY(-1px);
     }
     .cc-tool-btn:active {
@@ -136,15 +136,15 @@
 
     /* Transformation Pill Button */
     .cc-case-btn {
-        background-color: #0b0f0c;
-        border: 1px solid #242d26;
-        color: #f1f5f9;
+        background-color: var(--bento-surface, #0F273D);
+        border: 1px solid var(--bento-border, #163A59);
+        color: var(--bento-ink, #F5F5F5);
         font-family: var(--font-main, 'Google Sans', 'Google Sans Text', sans-serif);
         font-size: 0.85rem;
         font-weight: 500;
         letter-spacing: -0.015em;
         padding: 0.38rem 0.55rem 0.38rem 0.35rem;
-        border-radius: 6px;
+        border-radius: 8px;
         display: inline-flex;
         align-items: center;
         white-space: nowrap;
@@ -153,11 +153,11 @@
         user-select: none;
     }
     .cc-case-btn:hover {
-        background-color: #161e18;
-        border-color: #3b4b3f;
-        color: #ffffff;
+        background-color: #163A59;
+        border-color: #1DBF04;
+        color: #F5F5F5;
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 4px 12px rgba(22, 58, 89, 0.22);
     }
     .cc-case-btn:active {
         transform: translateY(0);

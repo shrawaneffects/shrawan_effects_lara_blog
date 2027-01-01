@@ -20,19 +20,19 @@
     </div>
 
     <div class="container">
-        <div class="row g-4">
-            <div class="col-lg-8">
+        <div class="bento-grid">
+            <div class="bento-span-8">
                 <h4 class="fw-bold mb-4">
                     <i class="bi bi-journal-bookmark-fill text-gradient me-2"></i>
                     <span>Articles by <span class="text-gradient">{{ $author->name }}</span> ({{ $posts->total() }})</span>
                 </h4>
 
-                <div class="row g-4">
+                <div class="bento-grid">
                     @forelse($posts as $post)
-                        <div class="col-md-6">
-                            <div class="card card-post spotlight-card h-100 shadow-sm border-0">
+                        <div class="bento-span-6 d-flex">
+                            <article class="card card-post bento-card spotlight-card w-100 d-flex flex-column">
                                 <div class="post-thumb-container">
-                                    <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}">
+                                    <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" style="width: 100%; height: auto; display: block;" loading="lazy">
                                 </div>
                                 <div class="card-body d-flex flex-column p-4">
                                     <h5 class="card-title fw-bold mb-2">
@@ -46,15 +46,15 @@
                                     <div class="mt-auto pt-3 border-top d-flex align-items-center justify-content-between">
                                         <span class="text-body-secondary">{{ $post->published_at ? $post->published_at->format('M d, Y') : 'Draft' }}</span>
                                         <div class="text-body-secondary">
-                                            <i class="bi bi-clock me-1 text-primary"></i>{{ $post->reading_time }} min
+                                            <i class="bi bi-clock me-1 text-success"></i>{{ $post->reading_time }} min
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </article>
                         </div>
                     @empty
-                        <div class="col-12">
-                            <div class="p-5 text-center bg-body rounded-4 shadow-sm border-0">
+                        <div class="bento-span-12">
+                            <div class="p-5 text-center bento-card">
                                 <h5 class="text-muted">No articles published by this author yet.</h5>
                             </div>
                         </div>
@@ -69,9 +69,9 @@
             </div>
 
             <!-- Sidebar -->
-            <div class="col-lg-4">
-                <div class="sticky-top-widget d-flex flex-column gap-4">
-                    <div class="card border-0 shadow-sm p-4 rounded-4 bg-body hover-lift">
+            <div class="bento-span-4">
+                <div class="sticky-top-widget d-flex flex-column gap-3">
+                    <div class="bento-card p-4">
                         <h5 class="fw-bold mb-3"><i class="bi bi-folder2 me-2 text-primary"></i> Categories</h5>
                         <ul class="list-group list-group-flush">
                             @foreach($categories as $cat)

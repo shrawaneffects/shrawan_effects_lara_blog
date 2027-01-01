@@ -113,7 +113,7 @@
 
                     <!-- Table of Contents (TOC) Component -->
                     @if($post->enable_toc && count($post->table_of_contents) > 0)
-                        <div class="toc-container card border-0 shadow-sm rounded-4 mb-5 p-4 bg-body hover-lift" style="border-left: 4px solid #6366f1 !important;">
+                        <div class="toc-container bento-card mb-5 p-4" style="border-left: 4px solid #1DBF04 !important;">
                             <div class="d-flex align-items-center justify-content-between" data-bs-toggle="collapse" data-bs-target="#tableOfContentsCollapse" aria-expanded="true" style="cursor: pointer;">
                                 <h5 class="fw-bold mb-0 d-flex align-items-center">
                                     <i class="bi bi-list-nested text-gradient me-2 fs-4"></i>

@@ -7,26 +7,18 @@
 @push('styles')
 <style>
     .smg-card {
-        background: rgba(9, 18, 6, 0.82);
-        border: 1px solid rgba(0, 255, 102, 0.22);
-        border-radius: 16px;
-        backdrop-filter: blur(12px);
-    }
-    [data-bs-theme="light"] .smg-card {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+        background: var(--bento-surface, #ffffff);
+        border: 1px solid var(--bento-border, rgba(22, 58, 89, 0.14));
+        border-radius: 18px;
+        box-shadow: var(--bento-shadow);
     }
     .smg-kpi {
-        background: rgba(9, 18, 6, 0.72);
-        border: 1px solid rgba(0, 255, 102, 0.16);
-        border-radius: 12px;
+        background: var(--bento-surface, #ffffff);
+        border: 1px solid var(--bento-border, rgba(22, 58, 89, 0.14));
+        border-radius: 14px;
         padding: 0.75rem 0.6rem;
         text-align: center;
-    }
-    [data-bs-theme="light"] .smg-kpi {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        box-shadow: var(--bento-shadow);
     }
     .smg-kpi-val {
         font-family: var(--font-cyber);
@@ -35,10 +27,10 @@
         line-height: 1.15;
     }
     .smg-type-pill {
-        border: 1px solid rgba(0, 255, 102, 0.25);
+        border: 1px solid var(--bento-border, rgba(22, 58, 89, 0.18));
         border-radius: 10px;
         padding: 0.45rem 0.7rem;
-        background: rgba(5, 10, 6, 0.45);
+        background: var(--bento-subtle, #eaeff4);
         display: flex;
         align-items: center;
         gap: 0.45rem;
@@ -48,16 +40,12 @@
         font-size: 0.85rem;
     }
     .smg-type-pill:hover {
-        border-color: #00ff66;
-    }
-    [data-bs-theme="light"] .smg-type-pill {
-        background: #f8fafc;
-        border-color: #cbd5e1;
+        border-color: #1DBF04;
     }
     .smg-file-btn {
-        border: 1px solid rgba(0, 255, 102, 0.22);
-        background: rgba(9, 18, 6, 0.55);
-        color: inherit;
+        border: 1px solid var(--bento-border, rgba(22, 58, 89, 0.18));
+        background: var(--bento-subtle, #eaeff4);
+        color: var(--bento-ink, inherit);
         border-radius: 10px;
         padding: 0.45rem 0.75rem;
         font-size: 0.82rem;
@@ -67,25 +55,14 @@
     }
     .smg-file-btn.active,
     .smg-file-btn:hover {
-        background: rgba(0, 255, 102, 0.14);
-        border-color: #00ff66;
-        color: #00ff66;
-    }
-    [data-bs-theme="light"] .smg-file-btn {
-        background: #f1f5f9;
-        border-color: #cbd5e1;
-        color: #0f172a;
-    }
-    [data-bs-theme="light"] .smg-file-btn.active,
-    [data-bs-theme="light"] .smg-file-btn:hover {
-        background: #dcfce7;
-        border-color: #16a34a;
-        color: #15803d;
+        background: #163A59;
+        border-color: #1DBF04;
+        color: #F5F5F5;
     }
     .smg-xml-preview {
-        background: #040805;
-        color: #a7f3d0;
-        border: 1px solid rgba(0, 255, 102, 0.22);
+        background: #081826;
+        color: #F5F5F5;
+        border: 1px solid #163A59;
         border-radius: 12px;
         padding: 1rem;
         font-family: var(--font-mono);
@@ -95,10 +72,6 @@
         overflow: auto;
         white-space: pre;
         tab-size: 2;
-    }
-    [data-bs-theme="light"] .smg-xml-preview {
-        background: #0f172a;
-        color: #e2e8f0;
     }
 </style>
 @endpush

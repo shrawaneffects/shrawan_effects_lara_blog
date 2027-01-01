@@ -7,31 +7,22 @@
 @push('styles')
 <style>
     .shz-card {
-        background: rgba(9, 18, 6, 0.82);
-        border: 1px solid rgba(0, 255, 102, 0.22);
-        border-radius: 16px;
-        backdrop-filter: blur(12px);
-    }
-    [data-bs-theme="light"] .shz-card {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+        background: var(--bento-surface, #ffffff);
+        border: 1px solid var(--bento-border, rgba(22, 58, 89, 0.14));
+        border-radius: 18px;
+        box-shadow: var(--bento-shadow);
     }
 
     .shz-kpi-card {
-        background: rgba(9, 18, 6, 0.78);
-        border: 1px solid rgba(0, 255, 102, 0.18);
-        border-radius: 14px;
+        background: var(--bento-surface, #ffffff);
+        border: 1px solid var(--bento-border, rgba(22, 58, 89, 0.14));
+        border-radius: 16px;
+        box-shadow: var(--bento-shadow);
         transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .shz-kpi-card:hover {
         transform: translateY(-2px);
-        border-color: rgba(0, 255, 102, 0.45);
-    }
-    [data-bs-theme="light"] .shz-kpi-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        border-color: #1DBF04;
     }
 
     .shz-stat-num {
@@ -42,9 +33,9 @@
     }
 
     .shz-issue-tile {
-        background: rgba(14, 24, 10, 0.75);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 12px;
+        background: var(--bento-subtle, #eaeff4);
+        border: 1px solid var(--bento-border, rgba(22, 58, 89, 0.14));
+        border-radius: 14px;
         padding: 0.7rem 0.85rem;
         cursor: pointer;
         transition: all 0.2s ease;
@@ -53,18 +44,9 @@
     }
     .shz-issue-tile:hover,
     .shz-issue-tile.active {
-        border-color: #00ff66;
-        background: rgba(0, 255, 102, 0.1);
+        border-color: #1DBF04;
+        background: rgba(29, 191, 4, 0.12);
         transform: translateY(-1px);
-    }
-    [data-bs-theme="light"] .shz-issue-tile {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-    }
-    [data-bs-theme="light"] .shz-issue-tile:hover,
-    [data-bs-theme="light"] .shz-issue-tile.active {
-        background: #f0fdf4;
-        border-color: #16a34a;
     }
 
     .shz-table th {

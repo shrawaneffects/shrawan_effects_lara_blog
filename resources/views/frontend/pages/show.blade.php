@@ -25,7 +25,7 @@
     <div class="container mb-5">
         <div class="row justify-content-center">
             <div class="col-lg-10">
-                <div class="card border-0 shadow-sm p-4 p-md-5 rounded-4 bg-body hover-lift">
+                <div class="bento-card p-4 p-md-5">
                     @if($page->image_url)
                         <div class="mb-4 text-center">
                             <img src="{{ $page->image_url }}" alt="{{ $page->title }}" class="img-fluid rounded-4 shadow-sm w-100 object-fit-cover" style="max-height: 420px;">

@@ -47,16 +47,16 @@
 @endpush
 
 @section('content')
-    <!-- Hero Banner / Featured Section -->
+    <!-- Hero Bento Grid / Featured Section -->
     @if($featuredPosts->count() > 0)
         <section class="hero-banner">
             <div class="container position-relative" style="z-index: 1;">
-                <div class="row g-4 align-items-stretch">
-                    <!-- Main Hero Post -->
+                <div class="bento-grid">
+                    <!-- Main Lead Hero Post (7 Columns Bento Cell) -->
                     @php $leadPost = $featuredPosts->first(); @endphp
-                    <div class="col-lg-7">
-                        <div class="card card-post spotlight-card h-100 position-relative shadow-lg">
-                            <div class="post-thumb-container position-relative overflow-hidden">
+                    <div class="bento-span-7 d-flex">
+                        <article class="card card-post bento-card spotlight-card w-100 position-relative d-flex flex-column">
+                            <div class="post-thumb-container position-relative">
                                 <img src="{{ $leadPost->image_url }}" class="featured-thumb" alt="{{ $leadPost->title }}" style="width: 100%; height: auto; display: block;" fetchpriority="high" loading="eager" decoding="async">
                                 <div class="position-absolute top-0 end-0 m-3">
                                     <span class="badge priority-intel-badge">
@@ -85,19 +85,19 @@
                                     <div class="d-flex flex-column">
                                         <h6 class="mb-0 fw-semibold">{{ $leadPost->author->name }}</h6>
                                         <span class="text-body-secondary font-mono small">
-                                            {{ $leadPost->published_at ? $leadPost->published_at->format('M d, Y') : 'Recently' }} &bull; // {{ $leadPost->reading_time }} MIN READ
+                                            {{ $leadPost->published_at ? $leadPost->published_at->format('M d, Y') : 'Recently' }} &bull; {{ $leadPost->reading_time }} MIN READ
                                         </span>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </article>
                     </div>
 
-                    <!-- Secondary Featured Posts -->
-                    <div class="col-lg-5 d-flex flex-column gap-4">
+                    <!-- Secondary Bento Stack (5 Columns Bento Column) -->
+                    <div class="bento-span-5 d-flex flex-column gap-3">
                         @foreach($featuredPosts->skip(1) as $fPost)
-                            <div class="card card-post spotlight-card h-100 shadow-sm">
-                                <div class="post-thumb-container position-relative overflow-hidden">
+                            <article class="card card-post bento-card spotlight-card flex-grow-1 d-flex flex-column">
+                                <div class="post-thumb-container position-relative">
                                     <img src="{{ $fPost->image_url }}" class="img-fluid w-100 post-thumb" alt="{{ $fPost->title }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
                                 </div>
                                 <div class="card-body p-3 p-md-4 d-flex flex-column">
@@ -109,12 +109,12 @@
                                         @endif
                                     </div>
                                     <h5 class="fw-bold mb-2 card-title">
-                                        <a href="{{ route('blog.show', $fPost->slug) }}" class="text-decoration-none text-body">
+                                        <a href="{{ route('blog.show', $fPost->slug) }}" class="text-decoration-none text-body stretched-link">
                                             {{ $fPost->title }}
                                         </a>
                                     </h5>
                                     <p class="card-text text-body-secondary mt-1 mb-3 small">
-                                        {{ Str::limit($fPost->excerpt, 110) }}
+                                        {{ Str::limit($fPost->excerpt, 100) }}
                                     </p>
                                     <div class="d-flex align-items-center justify-content-between mt-auto pt-2 border-top border-secondary border-opacity-25 text-body-secondary font-mono small">
                                         <div class="d-flex align-items-center gap-2">
@@ -126,25 +126,52 @@
                                         <div>
                                             <span>{{ $fPost->published_at ? $fPost->published_at->format('M d, Y') : 'Recent' }}</span>
                                             <span class="mx-1">&bull;</span>
-                                            <span class="text-success"><i class="bi bi-clock me-1"></i>{{ $fPost->reading_time }}m read</span>
+                                            <span class="text-success"><i class="bi bi-clock me-1"></i>{{ $fPost->reading_time }}m</span>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </article>
                         @endforeach
+
+                        <!-- Quick SEO & Web Tools Navy Bento Tile -->
+                        <div class="bento-card-navy p-3 p-md-4 d-flex flex-column justify-content-between">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge rounded-pill font-mono" style="background: rgba(29, 191, 4, 0.18); color: #1DBF04; border: 1px solid #1DBF04;">
+                                    <i class="bi bi-tools me-1"></i> WEB TOOLS SUITE
+                                </span>
+                                <a href="{{ route('tools.index') }}" class="small text-decoration-none fw-semibold" style="color: #1DBF04;">
+                                    All Tools <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                            <h5 class="fw-bold mb-2">Fast SEO, Sitemap &amp; Utility Tools</h5>
+                            <div class="d-flex flex-wrap gap-2 mt-1">
+                                <a href="{{ route('tools.sitemap-generator') }}" class="btn btn-sm btn-gradient rounded-pill px-3">
+                                    <i class="bi bi-diagram-3 me-1"></i> Sitemap Generator
+                                </a>
+                                <a href="{{ route('shrawanoz.audit') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">
+                                    <i class="bi bi-radar me-1"></i> SEO Audit
+                                </a>
+                                <a href="{{ route('tools.bulk-ip-checker') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">
+                                    <i class="bi bi-hdd-network me-1"></i> Bulk IP
+                                </a>
+                                <a href="{{ route('tools.convertcase') }}" class="btn btn-sm btn-outline-light rounded-pill px-3">
+                                    <i class="bi bi-type me-1"></i> Convert Case
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
     @endif
 
-    <!-- Trending Articles Strip -->
+    <!-- Trending Topics Bento Row -->
     @if($trendingPosts->count() > 0)
-        <section class="py-4 border-bottom position-relative" style="background: rgba(9,18,6,0.35);">
+        <section class="py-4 border-bottom position-relative">
             <div class="container">
-                <div class="d-flex align-items-center justify-content-between mb-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
                     <h3 class="fw-bold mb-0 d-flex align-items-center font-cyber">
-                        <i class="bi bi-cpu-fill text-success me-2 fs-3"></i>
+                        <i class="bi bi-cpu-fill text-success me-2 fs-4"></i>
                         <span>Trending <span class="text-gradient">Topics</span></span>
                     </h3>
                     <a href="{{ route('blog.index', ['sort' => 'popular']) }}" class="btn btn-tactical btn-sm rounded-pill px-3">
@@ -152,15 +179,15 @@
                     </a>
                 </div>
 
-                <div class="row g-4">
+                <div class="bento-grid">
                     @foreach($trendingPosts as $index => $tPost)
-                        <div class="col-lg-3 col-md-6">
-                            <div class="trending-card d-flex gap-3 h-100 spotlight-card">
-                                <span class="trend-number fs-1 fw-bold opacity-85 lh-1">0{{ $index + 1 }}</span>
-                                <div class="d-flex flex-column">
+                        <div class="bento-span-3 d-flex">
+                            <article class="trending-card bento-card d-flex gap-3 w-100 spotlight-card">
+                                <span class="trend-number fs-2 fw-bold lh-1">0{{ $index + 1 }}</span>
+                                <div class="d-flex flex-column min-w-0">
                                     <div class="d-flex align-items-center gap-2 mb-1">
                                         <img src="{{ $tPost->author->avatar_url }}" alt="{{ $tPost->author->name }}" class="rounded-circle author-avatar" width="22" height="22" loading="lazy" decoding="async" style="width: 22px; height: 22px;">
-                                        <span class="fw-semibold small">{{ $tPost->author->name }}</span>
+                                        <span class="fw-semibold small text-truncate">{{ $tPost->author->name }}</span>
                                     </div>
                                     <h6 class="fw-bold mb-2">
                                         <a href="{{ route('blog.show', $tPost->slug) }}" class="text-decoration-none text-body">
@@ -173,7 +200,7 @@
                                         <span class="text-success"><i class="bi bi-eye me-1"></i>{{ number_format($tPost->views_count) }}</span>
                                     </div>
                                 </div>
-                            </div>
+                            </article>
                         </div>
                     @endforeach
                 </div>
@@ -181,26 +208,26 @@
         </section>
     @endif
 
-    <!-- Category Highlights Section -->
+    <!-- Category Highlights Bento Grid -->
     @if($categories->count() > 0)
         <section class="py-4 border-bottom position-relative">
             <div class="container">
-                <div class="d-flex align-items-center justify-content-between mb-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
                     <h3 class="fw-bold mb-0 font-cyber">
-                        <i class="bi bi-grid-3x3-gap-fill text-gradient me-2"></i>
+                        <i class="bi bi-grid-3x3-gap-fill text-success me-2"></i>
                         <span>Explore <span class="text-gradient">Categories</span></span>
                     </h3>
                     <a href="{{ route('blog.index') }}" class="btn btn-tactical btn-sm rounded-pill px-3">All Categories</a>
                 </div>
 
-                <div class="row g-3">
+                <div class="bento-grid">
                     @foreach($categories as $category)
-                        <div class="col-lg-2 col-md-4 col-6">
-                            <a href="{{ route('blog.category', $category->slug) }}" class="category-card text-decoration-none text-center p-3 h-100 shadow-sm d-block">
-                                <div class="category-icon d-inline-flex align-items-center justify-content-center mx-auto mb-2 rounded-circle text-white shadow-sm" style="width: 50px; height: 50px; background: linear-gradient(135deg, {{ $category->color }}, var(--neon-green));">
+                        <div class="bento-span-2 d-flex">
+                            <a href="{{ route('blog.category', $category->slug) }}" class="category-card bento-card text-decoration-none text-center p-3 w-100 d-flex flex-column align-items-center justify-content-center">
+                                <div class="category-icon d-inline-flex align-items-center justify-content-center mx-auto mb-2 rounded-circle text-white shadow-sm" style="width: 48px; height: 48px; background: linear-gradient(135deg, #163A59, #1DBF04);">
                                     <i class="bi bi-bookmark-fill fs-5"></i>
                                 </div>
-                                <h6 class="fw-bold text-body mb-1 text-truncate">{{ $category->name }}</h6>
+                                <h6 class="fw-bold text-body mb-1 text-truncate w-100">{{ $category->name }}</h6>
                                 <span class="badge font-mono rounded-pill px-2 category-docs-count">
                                     {{ $category->published_posts_count }} Articles
                                 </span>
@@ -217,13 +244,13 @@
         @include('components.ad-slot', ['slotName' => 'home_middle', 'label' => 'Homepage Mid-Feed Leaderboard (728x90 / Responsive)', 'minHeight' => '100px'])
     </div>
 
-    <!-- Latest Articles with Sidebar -->
+    <!-- Latest Posts Bento Section + Sidebar -->
     <section class="py-4">
         <div class="container">
-            <div class="row g-4">
-                <!-- Articles Grid -->
-                <div class="col-lg-8">
-                    <div class="d-flex align-items-center justify-content-between mb-4">
+            <div class="bento-grid">
+                <!-- Articles Bento Grid (8 Columns) -->
+                <div class="bento-span-8">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
                         <h3 class="fw-bold mb-0 font-cyber">
                             <i class="bi bi-hdd-network-fill text-success me-2"></i>
                             <span>Latest <span class="text-gradient">Posts</span></span>
@@ -231,74 +258,112 @@
                         <a href="{{ route('blog.index') }}" class="btn btn-tactical btn-sm rounded-pill px-3">All Posts</a>
                     </div>
 
-                    <div class="row g-4">
+                    <div class="bento-grid">
                         @forelse($recentPosts as $post)
-                            <div class="col-md-6">
-                                <div class="card card-post spotlight-card h-100 shadow-sm">
-                                    <div class="post-thumb-container position-relative">
-                                        <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
-                                        @if($post->category)
-                                            <a href="{{ route('blog.category', $post->category->slug) }}" class="badge badge-category text-white text-decoration-none position-absolute top-0 start-0 m-3" style="background-color: {{ $post->category->color }};">
-                                                {{ $post->category->name }}
-                                            </a>
-                                        @endif
-                                    </div>
-                                    <div class="card-body d-flex flex-column p-4">
-                                        <h5 class="card-title fw-bold mb-2">
-                                            <a href="{{ route('blog.show', $post->slug) }}" class="text-decoration-none text-body">
-                                                {{ $post->title }}
-                                            </a>
-                                        </h5>
-                                        <p class="card-text text-body-secondary mb-3 small">
-                                            {{ Str::limit($post->excerpt, 110) }}
-                                        </p>
-                                        <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
-                                            <div class="d-flex align-items-center">
-                                                <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="author-avatar me-2" width="32" height="32" loading="lazy" decoding="async" style="width: 32px; height: 32px;">
-                                                <span class="fw-semibold small">{{ $post->author->name }}</span>
-                                            </div>
-                                            <div class="font-mono text-body-secondary small">
-                                                <i class="bi bi-clock me-1 text-success"></i>{{ $post->reading_time }}m
+                            @if($loop->first)
+                                <!-- First Latest Post: Full-Width Bento Horizontal Feature Card -->
+                                <div class="bento-span-12">
+                                    <article class="card card-post bento-card spotlight-card bento-spotlight-horizontal">
+                                        <div class="post-thumb-container position-relative d-flex align-items-center">
+                                            <img src="{{ $post->image_url }}" class="post-thumb w-100" alt="{{ $post->title }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+                                            @if($post->category)
+                                                <a href="{{ route('blog.category', $post->category->slug) }}" class="badge badge-category text-white text-decoration-none position-absolute top-0 start-0 m-3" style="background-color: {{ $post->category->color }};">
+                                                    {{ $post->category->name }}
+                                                </a>
+                                            @endif
+                                        </div>
+                                        <div class="card-body d-flex flex-column p-4">
+                                            <span class="badge rounded-pill font-mono mb-2 align-self-start" style="background: rgba(29, 191, 4, 0.14); color: var(--neon-green); border: 1px solid rgba(29, 191, 4, 0.4);">
+                                                LATEST RELEASE
+                                            </span>
+                                            <h4 class="card-title fw-bold mb-2">
+                                                <a href="{{ route('blog.show', $post->slug) }}" class="text-decoration-none text-body">
+                                                    {{ $post->title }}
+                                                </a>
+                                            </h4>
+                                            <p class="card-text text-body-secondary mb-3 small">
+                                                {{ Str::limit($post->excerpt, 150) }}
+                                            </p>
+                                            <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="author-avatar me-2" width="32" height="32" loading="lazy" decoding="async" style="width: 32px; height: 32px;">
+                                                    <span class="fw-semibold small">{{ $post->author->name }}</span>
+                                                </div>
+                                                <div class="font-mono text-body-secondary small">
+                                                    <i class="bi bi-clock me-1 text-success"></i>{{ $post->reading_time }}m
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </article>
                                 </div>
-                            </div>
+                            @else
+                                <div class="bento-span-6 d-flex">
+                                    <article class="card card-post bento-card spotlight-card w-100 d-flex flex-column">
+                                        <div class="post-thumb-container position-relative">
+                                            <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" style="width: 100%; height: auto; display: block;" loading="lazy" decoding="async">
+                                            @if($post->category)
+                                                <a href="{{ route('blog.category', $post->category->slug) }}" class="badge badge-category text-white text-decoration-none position-absolute top-0 start-0 m-3" style="background-color: {{ $post->category->color }};">
+                                                    {{ $post->category->name }}
+                                                </a>
+                                            @endif
+                                        </div>
+                                        <div class="card-body d-flex flex-column p-4">
+                                            <h5 class="card-title fw-bold mb-2">
+                                                <a href="{{ route('blog.show', $post->slug) }}" class="text-decoration-none text-body">
+                                                    {{ $post->title }}
+                                                </a>
+                                            </h5>
+                                            <p class="card-text text-body-secondary mb-3 small">
+                                                {{ Str::limit($post->excerpt, 110) }}
+                                            </p>
+                                            <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="author-avatar me-2" width="32" height="32" loading="lazy" decoding="async" style="width: 32px; height: 32px;">
+                                                    <span class="fw-semibold small">{{ $post->author->name }}</span>
+                                                </div>
+                                                <div class="font-mono text-body-secondary small">
+                                                    <i class="bi bi-clock me-1 text-success"></i>{{ $post->reading_time }}m
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                            @endif
                         @empty
-                            <div class="col-12">
-                                <div class="p-4 text-center rounded-4 empty-state-box">
+                            <div class="bento-span-12">
+                                <div class="p-4 text-center rounded-4 empty-state-box bento-card">
                                     <i class="bi bi-cpu fs-1 text-success opacity-50"></i>
-                                    <h5 class="mt-3 font-cyber">NO DATA PACKETS DETECTED</h5>
-                                    <p class="text-body-secondary font-mono small">No posts published yet.</p>
+                                    <h5 class="mt-3 font-cyber">NO ARTICLES PUBLISHED YET</h5>
+                                    <p class="text-body-secondary font-mono small">Check back soon for new updates.</p>
                                 </div>
                             </div>
                         @endforelse
                     </div>
 
-                    <div class="text-center mt-5">
-                        <a href="{{ route('blog.index') }}" class="btn btn-gradient btn-lg px-5 shadow-lg rounded-pill">
-                            <i class="bi bi-grid me-2"></i> EXPLORE All Posts
+                    <div class="text-center mt-4">
+                        <a href="{{ route('blog.index') }}" class="btn btn-gradient btn-lg px-5 shadow-sm rounded-pill">
+                            <i class="bi bi-grid me-2"></i> Explore All Posts
                         </a>
                     </div>
                 </div>
 
-                <!-- Sidebar -->
-                <div class="col-lg-4">
-                    <div class="sticky-top-widget d-flex flex-column gap-4">
-                        <!-- Search Box Widget -->
-                        <div class="card border-0 shadow-sm p-4 rounded-4 bg-body hover-lift" style="border: 1px solid rgba(0,255,102,0.18) !important;">
+                <!-- Sidebar Bento Stack (4 Columns) -->
+                <div class="bento-span-4">
+                    <div class="sticky-top-widget d-flex flex-column gap-3">
+                        <!-- Search Box Bento Widget -->
+                        <div class="bento-card p-4">
                             <h5 class="fw-bold mb-3 font-cyber"><i class="bi bi-search me-2 text-success"></i> Search Articles</h5>
                             <form action="{{ route('blog.index') }}" method="GET" role="search">
                                 <div class="input-group">
-                                    <input type="text" name="search" class="form-control rounded-start-pill ps-3" placeholder="Search articles..." aria-label="Search articles by keywords" style="border-color: rgba(0,255,102,0.25); font-family: var(--font-main);">
+                                    <input type="text" name="search" class="form-control rounded-start-pill ps-3" placeholder="Search articles..." aria-label="Search articles by keywords">
                                     <button class="btn btn-gradient rounded-end-pill px-3" type="submit" aria-label="Search articles"><i class="bi bi-search" aria-hidden="true"></i></button>
                                 </div>
                             </form>
                         </div>
 
-                        <!-- Popular Tags Widget -->
+                        <!-- Popular Tags Bento Widget -->
                         @if($popularTags->count() > 0)
-                            <div class="card border-0 shadow-sm p-4 rounded-4 bg-body hover-lift" style="border: 1px solid rgba(0,255,102,0.18) !important;">
+                            <div class="bento-card p-4">
                                 <h5 class="fw-bold mb-3 font-cyber"><i class="bi bi-tags me-2 text-success"></i> Popular Tags</h5>
                                 <div class="d-flex flex-wrap gap-1">
                                     @foreach($popularTags as $tag)
@@ -313,12 +378,12 @@
                         <!-- Sidebar Ad Slot -->
                         @include('components.ad-slot', ['slotName' => 'sidebar', 'label' => 'Sidebar Display Ad (300x250)', 'minHeight' => '250px', 'class' => 'my-0'])
 
-                        <!-- Newsletter CTA Card -->
-                        <div class="card card-newsletter-gradient p-4 text-white hover-lift">
+                        <!-- Newsletter Navy Bento Card -->
+                        <div class="card card-newsletter-gradient bento-card-navy p-4">
                             <div class="position-relative" style="z-index: 1;">
-                                <i class="bi bi-broadcast-pin fs-2 mb-2 d-inline-block text-success"></i>
+                                <i class="bi bi-broadcast-pin fs-2 mb-2 d-inline-block text-accent-green"></i>
                                 <h4 class="fw-bold font-cyber">Subscribe Newsletter</h4>
-                                <p class="text-white-50 small">Receive curated web development tutorials, tech insights, and software updates.</p>
+                                <p class="small opacity-75">Receive curated web development tutorials, tech insights, and software updates.</p>
                                 <form action="{{ route('newsletter.store') }}" method="POST">
                                     @csrf
                                     <div class="mb-3">

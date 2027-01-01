@@ -55,12 +55,12 @@
             </p>
         </div>
 
-        <div class="row g-4">
+        <div class="bento-grid">
             @forelse($tools as $tool)
-                <div class="col-md-6 col-lg-4">
-                    <div class="card card-post spotlight-card h-100 p-4 d-flex flex-column shadow-sm">
+                <div class="{{ $loop->index < 2 ? 'bento-span-6' : 'bento-span-4' }} d-flex">
+                    <article class="card card-post bento-card spotlight-card w-100 p-4 d-flex flex-column">
                         <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
-                            <div class="p-3 rounded-4 bg-success bg-opacity-10 border border-success border-opacity-25 text-success fs-4">
+                            <div class="p-3 rounded-4 border text-success fs-4" style="background: rgba(29, 191, 4, 0.1); border-color: rgba(29, 191, 4, 0.35) !important;">
                                 <i class="bi {{ $tool->icon ?: 'bi-tools' }}"></i>
                             </div>
                             <div class="d-flex align-items-center gap-2">
@@ -68,7 +68,7 @@
                                     <span class="badge bg-body-tertiary text-body border font-mono">{{ $tool->category }}</span>
                                 @endif
                                 @if(!empty($tool->badge))
-                                    <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono">{{ $tool->badge }}</span>
+                                    <span class="badge font-mono" style="background: #163A59; color: #F5F5F5; border: 1px solid #1DBF04;">{{ $tool->badge }}</span>
                                 @endif
                             </div>
                         </div>
@@ -87,11 +87,11 @@
                             <span>Launch Tool</span>
                             <i class="bi bi-arrow-right"></i>
                         </div>
-                    </div>
+                    </article>
                 </div>
             @empty
-                <div class="col-12">
-                    <div class="p-5 text-center rounded-4 empty-state-box">
+                <div class="bento-span-12">
+                    <div class="p-5 text-center rounded-4 empty-state-box bento-card">
                         <i class="bi bi-tools fs-1 text-success opacity-50"></i>
                         <h4 class="mt-3">No public tools configured yet</h4>
                     </div>
@@ -105,10 +105,10 @@
                     <h3 class="h4 fw-bold mb-0 font-cyber">Related <span class="text-gradient">Articles</span></h3>
                     <a href="{{ route('blog.index') }}" class="btn btn-tactical btn-sm rounded-pill px-3">All Posts</a>
                 </div>
-                <div class="row g-4">
+                <div class="bento-grid">
                     @foreach($recentPosts as $post)
-                        <div class="col-md-6 col-lg-3">
-                            <div class="card card-post spotlight-card h-100 shadow-sm">
+                        <div class="bento-span-3 d-flex">
+                            <article class="card card-post bento-card spotlight-card w-100 d-flex flex-column">
                                 <div class="post-thumb-container">
                                     <img src="{{ $post->image_url }}" class="card-img-top post-thumb" alt="{{ $post->title }}" style="width: 100%; height: auto; display: block;" loading="lazy">
                                 </div>
@@ -122,7 +122,7 @@
                                         {{ $post->published_at ? $post->published_at->format('M d, Y') : 'Recent' }} &bull; {{ $post->reading_time }}m read
                                     </div>
                                 </div>
-                            </div>
+                            </article>
                         </div>
                     @endforeach
                 </div>
