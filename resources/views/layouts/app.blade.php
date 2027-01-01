@@ -75,19 +75,27 @@
     @endif
     <meta name="description" content="@yield('meta_description', $defaultMetaDesc)">
     <meta name="keywords" content="@yield('meta_keywords', $defaultMetaKeywords)">
-    <meta name="robots" content="@yield('robots_meta', 'index, follow')">
-
-    <!-- Canonical URL Optimization (Strip query strings & enforce HTTPS) -->
     @php
-        $rawCanonical = View::getSection('canonical_url') ?: url()->current();
+        $rawRobotsMeta = trim((string) (View::getSection('robots_meta') ?: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'));
+        if (stripos($rawRobotsMeta, 'noindex') === false && stripos($rawRobotsMeta, 'max-image-preview') === false) {
+            $rawRobotsMeta = rtrim($rawRobotsMeta, ', ') . ', max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+        }
+        $rawCanonical = trim((string) (View::getSection('canonical_url') ?: url()->current()));
+        if ($rawCanonical === '') {
+            $rawCanonical = url()->current();
+        }
         $cleanCanonical = preg_replace('/^http:/i', 'https:', strtok($rawCanonical, '?'));
-        if (strlen($cleanCanonical) > 8) {
+        $parsedCanonical = parse_url($cleanCanonical);
+        if (!empty($parsedCanonical['host']) && ($parsedCanonical['path'] ?? '') === '') {
+            $cleanCanonical = rtrim($cleanCanonical, '/') . '/';
+        } elseif (strlen($cleanCanonical) > 8) {
             $cleanCanonical = rtrim($cleanCanonical, '/');
         }
         $appTitle = View::getSection('title', $siteName);
         $appDesc = View::getSection('meta_description', $defaultMetaDesc);
     @endphp
-    <link rel="canonical" href="{{ $cleanCanonical }}">
+    <meta name="robots" content="{{ $rawRobotsMeta }}" />
+    <link rel="canonical" href="{{ $cleanCanonical }}" />
     @yield('lcp_preload')
 
     <!-- OpenGraph Social Metadata -->
@@ -1115,12 +1123,238 @@
         }
 
         .post-content blockquote {
-            border-left: 4px solid #00ff66;
+            border-left: 4px solid #86EE60;
             padding: 1.2rem 1.8rem;
-            background: rgba(33, 54, 8, 0.35);
+            background: rgba(46, 110, 101, 0.12);
             border-radius: 0 12px 12px 0;
             font-style: italic;
             position: relative;
+        }
+
+        /* Responsive Article / Guide / Page Data Tables */
+        .content-table-wrapper {
+            overflow: auto;
+            max-inline-size: 100%;
+            max-block-size: min(560px, 78vh);
+            margin: 1.5rem 0;
+            border-radius: 14px;
+            border: 1px solid rgba(43, 55, 82, 0.16);
+            background: #FFFFFF;
+            box-shadow: 0 6px 20px rgba(43, 55, 82, 0.06);
+            container-type: inline-size;
+            scrollbar-width: thin;
+        }
+
+        .content-table-wrapper:focus-visible {
+            outline: 2px solid #2E6E65;
+            outline-offset: 2px;
+        }
+
+        [data-bs-theme="dark"] .content-table-wrapper {
+            border-color: rgba(134, 238, 96, 0.24);
+            background: #1B2335;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+        }
+
+        .post-content table,
+        .tool-guide-content table,
+        .page-content table {
+            width: 100% !important;
+            min-width: 100% !important;
+            margin: 0 !important;
+            border-collapse: separate !important;
+            border-spacing: 0 !important;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: #2B3752;
+            background: #FFFFFF;
+        }
+
+        [data-bs-theme="dark"] .post-content table,
+        [data-bs-theme="dark"] .tool-guide-content table,
+        [data-bs-theme="dark"] .page-content table {
+            color: #F4F7ED;
+            background: #1B2335;
+        }
+
+        /* Fallback border radius if table appears without wrapper */
+        .post-content > table,
+        .tool-guide-content > table,
+        .page-content > table {
+            display: block;
+            overflow-x: auto;
+            margin: 1.5rem 0 !important;
+            border: 1px solid rgba(43, 55, 82, 0.16);
+            border-radius: 14px;
+        }
+
+        .post-content table caption,
+        .tool-guide-content table caption,
+        .page-content table caption {
+            caption-side: top;
+            padding: 0.65rem 1rem;
+            font-weight: 700;
+            color: #2B3752;
+            background: rgba(244, 247, 237, 0.7);
+            border-bottom: 1px solid rgba(43, 55, 82, 0.14);
+        }
+
+        [data-bs-theme="dark"] .post-content table caption,
+        [data-bs-theme="dark"] .tool-guide-content table caption,
+        [data-bs-theme="dark"] .page-content table caption {
+            color: #F4F7ED;
+            background: rgba(43, 55, 82, 0.6);
+            border-bottom-color: rgba(134, 238, 96, 0.22);
+        }
+
+        .post-content table thead,
+        .tool-guide-content table thead,
+        .page-content table thead {
+            position: sticky;
+            inset-block-start: 0;
+            z-index: 2;
+        }
+
+        .post-content table thead th,
+        .post-content table thead td,
+        .post-content table tbody > tr:first-child:has(> th:only-child),
+        .post-content table tbody > tr:first-child > th,
+        .tool-guide-content table thead th,
+        .tool-guide-content table tbody > tr:first-child > th,
+        .page-content table thead th,
+        .page-content table tbody > tr:first-child > th {
+            background: #2B3752 !important;
+            color: #F4F7ED !important;
+            font-weight: 700;
+            text-align: left;
+            border-bottom: 2px solid #86EE60 !important;
+            border-right: 1px solid rgba(244, 247, 237, 0.16);
+        }
+
+        [data-bs-theme="dark"] .post-content table thead th,
+        [data-bs-theme="dark"] .post-content table thead td,
+        [data-bs-theme="dark"] .post-content table tbody > tr:first-child > th,
+        [data-bs-theme="dark"] .tool-guide-content table thead th,
+        [data-bs-theme="dark"] .tool-guide-content table tbody > tr:first-child > th,
+        [data-bs-theme="dark"] .page-content table thead th,
+        [data-bs-theme="dark"] .page-content table tbody > tr:first-child > th {
+            background: #141B29 !important;
+            color: #86EE60 !important;
+            border-bottom: 2px solid #86EE60 !important;
+            border-right: 1px solid rgba(134, 238, 96, 0.2);
+        }
+
+        .post-content table th,
+        .post-content table td,
+        .tool-guide-content table th,
+        .tool-guide-content table td,
+        .page-content table th,
+        .page-content table td {
+            padding: 0.78rem 1rem !important;
+            vertical-align: top;
+            border-bottom: 1px solid rgba(43, 55, 82, 0.14);
+            border-right: 1px solid rgba(43, 55, 82, 0.12);
+            min-width: 110px;
+        }
+
+        [data-bs-theme="dark"] .post-content table th,
+        [data-bs-theme="dark"] .post-content table td,
+        [data-bs-theme="dark"] .tool-guide-content table th,
+        [data-bs-theme="dark"] .tool-guide-content table td,
+        [data-bs-theme="dark"] .page-content table th,
+        [data-bs-theme="dark"] .page-content table td {
+            border-bottom-color: rgba(244, 247, 237, 0.14);
+            border-right-color: rgba(244, 247, 237, 0.12);
+        }
+
+        .post-content table th:last-child,
+        .post-content table td:last-child,
+        .tool-guide-content table th:last-child,
+        .tool-guide-content table td:last-child,
+        .page-content table th:last-child,
+        .page-content table td:last-child {
+            border-right: none;
+        }
+
+        .post-content table tbody tr:last-child th,
+        .post-content table tbody tr:last-child td,
+        .tool-guide-content table tbody tr:last-child th,
+        .tool-guide-content table tbody tr:last-child td,
+        .page-content table tbody tr:last-child th,
+        .page-content table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .post-content table tbody tr:nth-child(even) td,
+        .tool-guide-content table tbody tr:nth-child(even) td,
+        .page-content table tbody tr:nth-child(even) td {
+            background-color: rgba(244, 247, 237, 0.65);
+        }
+
+        [data-bs-theme="dark"] .post-content table tbody tr:nth-child(even) td,
+        [data-bs-theme="dark"] .tool-guide-content table tbody tr:nth-child(even) td,
+        [data-bs-theme="dark"] .page-content table tbody tr:nth-child(even) td {
+            background-color: rgba(43, 55, 82, 0.35);
+        }
+
+        .post-content table tbody tr:hover td,
+        .tool-guide-content table tbody tr:hover td,
+        .page-content table tbody tr:hover td {
+            background-color: rgba(134, 238, 96, 0.12);
+        }
+
+        [data-bs-theme="dark"] .post-content table tbody tr:hover td,
+        [data-bs-theme="dark"] .tool-guide-content table tbody tr:hover td,
+        [data-bs-theme="dark"] .page-content table tbody tr:hover td {
+            background-color: rgba(46, 110, 101, 0.28);
+        }
+
+        .post-content table tbody th,
+        .tool-guide-content table tbody th,
+        .page-content table tbody th {
+            font-weight: 600;
+            background: rgba(244, 247, 237, 0.85);
+            color: #2B3752;
+        }
+
+        [data-bs-theme="dark"] .post-content table tbody th,
+        [data-bs-theme="dark"] .tool-guide-content table tbody th,
+        [data-bs-theme="dark"] .page-content table tbody th {
+            background: rgba(43, 55, 82, 0.55);
+            color: #F4F7ED;
+        }
+
+        .post-content table th p,
+        .post-content table td p,
+        .tool-guide-content table th p,
+        .tool-guide-content table td p,
+        .page-content table th p,
+        .page-content table td p {
+            margin: 0 !important;
+            line-height: 1.5 !important;
+            color: inherit !important;
+        }
+
+        .post-content table th p + p,
+        .post-content table td p + p,
+        .tool-guide-content table th p + p,
+        .tool-guide-content table td p + p,
+        .page-content table th p + p,
+        .page-content table td p + p {
+            margin-top: 0.4rem !important;
+        }
+
+        @container (width < 520px) {
+            .post-content table th,
+            .post-content table td,
+            .tool-guide-content table th,
+            .tool-guide-content table td,
+            .page-content table th,
+            .page-content table td {
+                padding: 0.62rem 0.72rem !important;
+                font-size: 0.86rem;
+                min-width: 120px;
+            }
         }
 
         .footer {
@@ -2479,6 +2713,40 @@
     <!-- Multi-level Nested Submenus Mobile/Touch Script -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Enhance raw tables inside articles, tool guides, and custom pages
+            document.querySelectorAll('.post-content table, .tool-guide-content table, .page-content table').forEach(function(tbl) {
+                // Promote first header-only row into <thead> when imported without <thead>
+                if (!tbl.tHead && tbl.tBodies.length > 0 && tbl.tBodies[0].rows.length > 0) {
+                    const firstRow = tbl.tBodies[0].rows[0];
+                    const cells = Array.from(firstRow.cells || []);
+                    if (cells.length > 0 && cells.every(function(c) { return c.tagName === 'TH'; })) {
+                        const thead = tbl.createTHead();
+                        thead.appendChild(firstRow);
+                    }
+                }
+
+                // Clear cramped inline table/col min-widths that squeeze cell columns
+                if (tbl.style && tbl.style.minWidth) {
+                    tbl.style.minWidth = '100%';
+                }
+                tbl.querySelectorAll('col').forEach(function(col) {
+                    if (col.style && col.style.minWidth) {
+                        col.style.minWidth = '';
+                    }
+                });
+
+                // Wrap in accessible focusable responsive table region
+                if (!tbl.closest('.content-table-wrapper')) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'content-table-wrapper';
+                    wrapper.setAttribute('tabindex', '0');
+                    wrapper.setAttribute('role', 'region');
+                    wrapper.setAttribute('aria-label', 'Comparison data table');
+                    tbl.parentNode.insertBefore(wrapper, tbl);
+                    wrapper.appendChild(tbl);
+                }
+            });
+
             document.querySelectorAll('.dropdown-submenu > a.dropdown-toggle').forEach(function(toggleLink) {
                 toggleLink.addEventListener('click', function(e) {
                     if (window.innerWidth < 992 || ('ontouchstart' in window)) {

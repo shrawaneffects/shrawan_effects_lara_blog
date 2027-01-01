@@ -4,18 +4,8 @@
 @section('page_title', 'Edit Custom Page')
 
 @push('styles')
-    <!-- Summernote CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.css" rel="stylesheet">
-    <style>
-        .note-editor.note-frame {
-            border-radius: 0.75rem;
-            border-color: rgba(var(--bs-border-color-rgb), 0.8);
-            overflow: hidden;
-        }
-        .note-toolbar {
-            background: var(--bs-tertiary-bg) !important;
-        }
-    </style>
+    <!-- Summernote BS5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-bs5.min.css" rel="stylesheet">
 @endpush
 
 @section('content')
@@ -164,28 +154,16 @@
             </div>
         </div>
     </form>
+
+    @include('admin.posts.partials.editor_media_modals')
 @endsection
 
 @push('scripts')
-    <!-- jQuery and Summernote JS -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-bs5.min.js"></script>
+    <script src="{{ asset('js/summernote-media-caption.js') }}?v=20270101"></script>
     <script>
         $(document).ready(function() {
-            $('#summernoteEditor').summernote({
-                height: 360,
-                toolbar: [
-                    ['style', ['style']],
-                    ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
-                    ['fontname', ['fontname']],
-                    ['fontsize', ['fontsize']],
-                    ['color', ['color']],
-                    ['para', ['ul', 'ol', 'paragraph']],
-                    ['table', ['table']],
-                    ['insert', ['link', 'picture', 'video', 'hr']],
-                    ['view', ['fullscreen', 'codeview', 'help']]
-                ]
-            });
+            initSummernoteWithMedia('#summernoteEditor', { height: 380 });
         });
     </script>
 @endpush

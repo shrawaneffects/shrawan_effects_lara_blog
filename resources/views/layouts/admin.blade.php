@@ -362,6 +362,169 @@
         .form-control-sm, .form-select-sm {
             font-size: 0.8125rem;
         }
+
+        /* Summernote Rich Editor + Visible Tables + Light/Dark Theme Consistency */
+        .note-editor [class^="note-icon-"],
+        .note-editor [class*=" note-icon-"] {
+            font-family: "summernote" !important;
+        }
+        .note-editor.note-frame {
+            border: 1px solid var(--bs-border-color) !important;
+            border-radius: 14px !important;
+            overflow: hidden;
+            background-color: var(--bs-body-bg) !important;
+            box-shadow: 0 4px 16px rgba(43, 55, 82, 0.06);
+        }
+        .note-editor .note-toolbar {
+            background-color: var(--bs-tertiary-bg) !important;
+            border-bottom: 1px solid var(--bs-border-color) !important;
+            padding: 0.45rem 0.65rem !important;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .note-editor .note-btn-group {
+            margin-right: 0.2rem !important;
+        }
+        .note-editor .note-btn {
+            background-color: var(--bs-body-bg) !important;
+            color: var(--bs-body-color) !important;
+            border: 1px solid var(--bs-border-color) !important;
+            font-size: 0.82rem !important;
+            padding: 0.28rem 0.55rem !important;
+            border-radius: 6px !important;
+        }
+        .note-editor .note-btn:hover,
+        .note-editor .note-btn:focus,
+        .note-editor .note-btn.active {
+            background-color: rgba(134, 238, 96, 0.22) !important;
+            border-color: #2E6E65 !important;
+            color: var(--bs-body-color) !important;
+        }
+        .note-editor .note-editable {
+            background-color: var(--bs-body-bg) !important;
+            color: var(--bs-body-color) !important;
+            padding: 1.15rem 1.25rem !important;
+            font-family: var(--font-main) !important;
+            font-size: 0.98rem !important;
+            line-height: 1.7 !important;
+        }
+        .note-editor .note-placeholder {
+            color: var(--bs-secondary-color) !important;
+            padding: 1.15rem 1.25rem !important;
+        }
+        .note-editor .note-statusbar {
+            background-color: var(--bs-tertiary-bg) !important;
+            border-top: 1px solid var(--bs-border-color) !important;
+        }
+        .note-editor .note-dropdown-menu {
+            background-color: var(--bs-body-bg) !important;
+            color: var(--bs-body-color) !important;
+            border: 1px solid var(--bs-border-color) !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18) !important;
+        }
+        .note-editor .note-dropdown-item,
+        .note-editor .dropdown-item {
+            color: var(--bs-body-color) !important;
+        }
+        .note-editor .note-dropdown-item:hover,
+        .note-editor .dropdown-item:hover {
+            background-color: rgba(134, 238, 96, 0.18) !important;
+        }
+        .note-modal .modal-content {
+            background-color: var(--bs-body-bg) !important;
+            color: var(--bs-body-color) !important;
+            border: 1px solid var(--bs-border-color) !important;
+            border-radius: 14px !important;
+        }
+        .note-modal .modal-header,
+        .note-modal .modal-footer {
+            border-color: var(--bs-border-color) !important;
+        }
+        .note-popover .popover-content,
+        .note-popover.popover {
+            background-color: var(--bs-body-bg) !important;
+            border: 1px solid var(--bs-border-color) !important;
+            color: var(--bs-body-color) !important;
+        }
+
+        /* Always render visible gridlines, headers, and cell padding for tables inside Rich Editor */
+        .note-editable table {
+            width: 100% !important;
+            min-width: 100% !important;
+            margin: 1rem 0 !important;
+            border-collapse: collapse !important;
+            border: 1.5px solid #2E6E65 !important;
+            background-color: var(--bs-body-bg) !important;
+        }
+        .note-editable table caption {
+            caption-side: top;
+            font-weight: 700;
+            padding: 0.45rem 0.75rem;
+            color: var(--bs-body-color);
+        }
+        .note-editable table thead th,
+        .note-editable table thead td,
+        .note-editable table tbody > tr:first-child > th {
+            background-color: #2B3752 !important;
+            color: #F4F7ED !important;
+            font-weight: 700 !important;
+            border: 1px solid rgba(244, 247, 237, 0.28) !important;
+            border-bottom: 2px solid #86EE60 !important;
+        }
+        [data-bs-theme="dark"] .note-editable table thead th,
+        [data-bs-theme="dark"] .note-editable table thead td,
+        [data-bs-theme="dark"] .note-editable table tbody > tr:first-child > th {
+            background-color: #141B29 !important;
+            color: #86EE60 !important;
+            border-color: rgba(134, 238, 96, 0.28) !important;
+        }
+        .note-editable table th,
+        .note-editable table td {
+            border: 1px solid rgba(43, 55, 82, 0.28) !important;
+            padding: 0.65rem 0.85rem !important;
+            min-width: 72px;
+            vertical-align: top;
+        }
+        [data-bs-theme="dark"] .note-editable table th,
+        [data-bs-theme="dark"] .note-editable table td {
+            border-color: rgba(244, 247, 237, 0.24) !important;
+        }
+        .note-editable table tbody tr:nth-child(even) td {
+            background-color: rgba(244, 247, 237, 0.55);
+        }
+        [data-bs-theme="dark"] .note-editable table tbody tr:nth-child(even) td {
+            background-color: rgba(43, 55, 82, 0.35);
+        }
+        .note-editable table td:focus,
+        .note-editable table th:focus {
+            outline: 2px solid #86EE60 !important;
+            outline-offset: -2px;
+        }
+        .note-editable table th p,
+        .note-editable table td p {
+            margin: 0 !important;
+            line-height: 1.5 !important;
+        }
+        .note-editable table th p + p,
+        .note-editable table td p + p {
+            margin-top: 0.35rem !important;
+        }
+        .note-editable blockquote {
+            border-left: 4px solid #86EE60;
+            padding: 0.75rem 1.15rem;
+            margin: 1rem 0;
+            background: rgba(46, 110, 101, 0.10);
+            border-radius: 0 10px 10px 0;
+        }
+        .note-editable pre {
+            background: #141B29;
+            color: #86EE60;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            font-family: var(--font-mono) !important;
+        }
     </style>
 </head>
 <body>

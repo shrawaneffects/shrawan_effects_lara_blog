@@ -100,12 +100,15 @@ class PostSeo extends Model
     }
 
     /**
-     * Effective Robots Directive string (ensures max-image-preview:large for Google SERP thumbnails)
+     * Effective Robots Directive string (ensures max-image-preview:large, max-snippet:-1, max-video-preview:-1 for Google SERP thumbnails)
      */
     public function getRobotsDirectiveAttribute(): string
     {
         $index = $this->robots_index ? 'index' : 'noindex';
         $follow = $this->robots_follow ? 'follow' : 'nofollow';
-        return "{$index}, {$follow}";
+        if (!$this->robots_index) {
+            return "{$index}, {$follow}";
+        }
+        return "{$index}, {$follow}, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
     }
 }

@@ -251,9 +251,8 @@
 @include('admin.posts.partials.editor_media_modals')
 
 @push('scripts')
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-bs5.min.js"></script>
-<script src="{{ asset('js/summernote-media-caption.js') }}"></script>
+<script src="{{ asset('js/summernote-media-caption.js') }}?v=20270101"></script>
 <script>
     $(document).ready(function() {
         // Initialize full-featured Summernote Rich Editor with Media Library integration

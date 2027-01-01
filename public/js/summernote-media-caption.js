@@ -48,28 +48,83 @@ function initSummernoteWithMedia(editorSelector, options = {}) {
         return button.render();
     };
 
+    const hasMediaModal = $('#editorMediaPickerModal').length > 0;
+
+    // Define Custom Button: Keyboard Shortcuts Cheatsheet
+    const ShortcutsButton = function () {
+        const ui = $.summernote.ui;
+        return ui.button({
+            contents: '<i class="bi bi-keyboard me-1"></i> <span class="fw-semibold small">Shortcuts</span>',
+            tooltip: 'View All Rich Editor Keyboard Shortcuts (Ctrl + /)',
+            click: function () {
+                showEditorShortcutsModal();
+            }
+        }).render();
+    };
+
+    // Define Custom Button: Quick 3x3 Header Table
+    const QuickTableButton = function (context) {
+        const ui = $.summernote.ui;
+        return ui.button({
+            contents: '<i class="bi bi-table me-1"></i> <span class="fw-semibold small">Quick Table</span>',
+            tooltip: 'Insert Styled 3x3 Table with Header (Ctrl + Shift + T)',
+            click: function () {
+                insertStyledTable($editor);
+            }
+        }).render();
+    };
+
     // Merge Options
     const defaultToolbar = [
         ['style', ['style']],
-        ['font', ['bold', 'italic', 'underline', 'clear']],
+        ['font', ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript', 'clear']],
+        ['fontsize', ['fontsize']],
         ['color', ['color']],
         ['para', ['ul', 'ol', 'paragraph']],
-        ['table', ['table']],
-        ['insert', ['link', 'picture', 'video']],
-        ['mediaSuite', ['mediaLibraryBtn', 'imageCaptionBtn']],
-        ['view', ['fullscreen', 'codeview', 'help']]
+        ['table', ['table', 'quickTableBtn']],
+        ['insert', ['link', 'picture', 'video', 'hr']],
+        ...(hasMediaModal ? [['mediaSuite', ['mediaLibraryBtn', 'imageCaptionBtn']]] : []),
+        ['view', ['fullscreen', 'codeview', 'shortcutsBtn', 'help']]
     ];
 
     const summernoteConfig = Object.assign({
-        height: 380,
+        height: 400,
+        shortcuts: true,
+        tabDisable: false,
+        tabsize: 4,
         toolbar: defaultToolbar,
+        popover: {
+            table: [
+                ['add', ['addRowDown', 'addRowUp', 'addColLeft', 'addColRight']],
+                ['delete', ['deleteRow', 'deleteCol', 'deleteTable']]
+            ],
+            image: [
+                ['image', ['resizeFull', 'resizeHalf', 'resizeQuarter', 'resizeNone']],
+                ['float', ['floatLeft', 'floatRight', 'floatNone']],
+                ['remove', ['removeMedia']]
+            ],
+            link: [
+                ['link', ['linkDialogShow', 'unlink']]
+            ]
+        },
         buttons: {
             mediaLibraryBtn: MediaLibraryButton,
-            imageCaptionBtn: ImageCaptionButton
+            imageCaptionBtn: ImageCaptionButton,
+            quickTableBtn: QuickTableButton,
+            shortcutsBtn: ShortcutsButton
         },
         callbacks: {
             onInit: function () {
+                const $editable = $editor.next('.note-editor').find('.note-editable');
                 setupEditorImageClickHandlers($editor);
+                normalizeEditorTables($editable);
+                bindRichEditorShortcuts($editor, $editable);
+            },
+            onPaste: function () {
+                const $editable = $editor.next('.note-editor').find('.note-editable');
+                setTimeout(function () {
+                    normalizeEditorTables($editable);
+                }, 40);
             },
             onChange: function (contents) {
                 if (typeof updateDetectedHeadings === 'function') {
@@ -83,6 +138,261 @@ function initSummernoteWithMedia(editorSelector, options = {}) {
     }, options);
 
     $editor.summernote(summernoteConfig);
+}
+
+function normalizeEditorTables($editable) {
+    $editable.find('table').each(function () {
+        const tbl = this;
+        tbl.classList.add('table', 'table-bordered');
+        if (tbl.style && tbl.style.minWidth) {
+            tbl.style.minWidth = '100%';
+        }
+        tbl.querySelectorAll('col').forEach(function (col) {
+            if (col.style && col.style.minWidth) {
+                col.style.minWidth = '';
+            }
+        });
+        if (!tbl.tHead && tbl.tBodies.length > 0 && tbl.tBodies[0].rows.length > 0) {
+            const firstRow = tbl.tBodies[0].rows[0];
+            const cells = Array.from(firstRow.cells || []);
+            if (cells.length > 0 && cells.every(function (c) { return c.tagName === 'TH'; })) {
+                const thead = tbl.createTHead();
+                thead.appendChild(firstRow);
+            }
+        }
+    });
+}
+
+function insertStyledTable($editor) {
+    const html = '<table class="table table-bordered"><thead><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr></thead><tbody><tr><td>Data 1</td><td>Data 2</td><td>Data 3</td></tr><tr><td>Data 4</td><td>Data 5</td><td>Data 6</td></tr></tbody></table><p><br></p>';
+    $editor.summernote('pasteHTML', html);
+    const $editable = $editor.next('.note-editor').find('.note-editable');
+    normalizeEditorTables($editable);
+}
+
+function focusTableCell(cell) {
+    if (!cell) return;
+    cell.focus();
+    const sel = window.getSelection();
+    if (!sel) return;
+    const range = document.createRange();
+    range.selectNodeContents(cell);
+    range.collapse(false);
+    sel.removeAllRanges();
+    sel.addRange(range);
+}
+
+function bindRichEditorShortcuts($editor, $editable) {
+    $editable.off('keydown.richShortcuts').on('keydown.richShortcuts', function (e) {
+        const mod = e.ctrlKey || e.metaKey;
+        const code = e.code || '';
+        const key = (e.key || '').toLowerCase();
+
+        // Tab / Shift+Tab navigation inside table cells
+        if (e.key === 'Tab') {
+            const sel = window.getSelection();
+            const anchorNode = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
+            const currentCell = anchorNode ? anchorNode.closest('td, th') : null;
+            if (currentCell) {
+                const table = currentCell.closest('table');
+                if (table) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const cells = Array.from(table.querySelectorAll('th, td'));
+                    const idx = cells.indexOf(currentCell);
+                    if (e.shiftKey) {
+                        if (idx > 0) focusTableCell(cells[idx - 1]);
+                    } else {
+                        if (idx >= 0 && idx + 1 < cells.length) {
+                            focusTableCell(cells[idx + 1]);
+                        } else if (currentCell.closest('tbody')) {
+                            const currentRow = currentCell.closest('tr');
+                            const newRow = document.createElement('tr');
+                            for (let i = 0; i < currentRow.cells.length; i++) {
+                                const td = document.createElement('td');
+                                td.innerHTML = '<br>';
+                                newRow.appendChild(td);
+                            }
+                            currentRow.parentNode.appendChild(newRow);
+                            focusTableCell(newRow.cells[0]);
+                            $editor.trigger('summernote.change');
+                        }
+                    }
+                    return;
+                }
+            }
+        }
+
+        if (!mod) return;
+
+        // Open Shortcuts Modal: Ctrl + /
+        if (key === '/' || code === 'Slash') {
+            e.preventDefault();
+            e.stopPropagation();
+            showEditorShortcutsModal();
+            return;
+        }
+
+        // Save Admin Form: Ctrl + S
+        if (key === 's' && !e.shiftKey && !e.altKey) {
+            e.preventDefault();
+            e.stopPropagation();
+            $editor.val($editor.summernote('code'));
+            const form = $editor.closest('form')[0];
+            if (form) {
+                if (typeof form.requestSubmit === 'function') {
+                    form.requestSubmit();
+                } else {
+                    form.submit();
+                }
+            }
+            return;
+        }
+
+        // Link Dialog: Ctrl + K
+        if (key === 'k' && !e.shiftKey && !e.altKey) {
+            e.preventDefault();
+            e.stopPropagation();
+            $editor.summernote('linkDialog.show');
+            return;
+        }
+
+        // Redo: Ctrl + Y or Ctrl + Shift + Z
+        if ((key === 'y' && !e.shiftKey) || (key === 'z' && e.shiftKey)) {
+            e.preventDefault();
+            e.stopPropagation();
+            $editor.summernote('redo');
+            return;
+        }
+
+        // Undo: Ctrl + Z
+        if (key === 'z' && !e.shiftKey) {
+            e.preventDefault();
+            e.stopPropagation();
+            $editor.summernote('undo');
+            return;
+        }
+
+        // Strikethrough: Ctrl + Shift + S or Ctrl + Shift + X
+        if (e.shiftKey && (key === 's' || key === 'x')) {
+            e.preventDefault();
+            e.stopPropagation();
+            $editor.summernote('strikethrough');
+            return;
+        }
+
+        // Headings & Paragraph: Ctrl + Alt + 0..6 OR Ctrl + 0..6
+        const digitMatch = code.match(/^(?:Digit|Numpad)([0-6])$/);
+        if (digitMatch && (e.altKey || !e.shiftKey)) {
+            e.preventDefault();
+            e.stopPropagation();
+            const level = digitMatch[1];
+            if (level === '0') {
+                $editor.summernote('formatPara');
+            } else {
+                $editor.summernote('formatH' + level);
+            }
+            return;
+        }
+
+        // Lists: Ctrl + Shift + 7 (Ordered) & Ctrl + Shift + 8 (Unordered)
+        if (e.shiftKey && (code === 'Digit7' || code === 'Numpad7')) {
+            e.preventDefault();
+            e.stopPropagation();
+            $editor.summernote('insertOrderedList');
+            return;
+        }
+        if (e.shiftKey && (code === 'Digit8' || code === 'Numpad8')) {
+            e.preventDefault();
+            e.stopPropagation();
+            $editor.summernote('insertUnorderedList');
+            return;
+        }
+
+        // Blockquote (Ctrl + Shift + Q), Code Block (Ctrl + Shift + C), Quick Table (Ctrl + Shift + T)
+        if (e.shiftKey && code === 'KeyQ') {
+            e.preventDefault();
+            e.stopPropagation();
+            $editor.summernote('formatBlock', 'BLOCKQUOTE');
+            return;
+        }
+        if (e.shiftKey && code === 'KeyC') {
+            e.preventDefault();
+            e.stopPropagation();
+            $editor.summernote('formatBlock', 'PRE');
+            return;
+        }
+        if (e.shiftKey && code === 'KeyT') {
+            e.preventDefault();
+            e.stopPropagation();
+            insertStyledTable($editor);
+            return;
+        }
+
+        // Text Alignment: Ctrl + Shift + L / E / R / J
+        if (e.shiftKey && code === 'KeyL') { e.preventDefault(); e.stopPropagation(); $editor.summernote('justifyLeft'); return; }
+        if (e.shiftKey && code === 'KeyE') { e.preventDefault(); e.stopPropagation(); $editor.summernote('justifyCenter'); return; }
+        if (e.shiftKey && code === 'KeyR') { e.preventDefault(); e.stopPropagation(); $editor.summernote('justifyRight'); return; }
+        if (e.shiftKey && code === 'KeyJ') { e.preventDefault(); e.stopPropagation(); $editor.summernote('justifyFull'); return; }
+
+        // Clear formatting: Ctrl + \
+        if (code === 'Backslash' || key === '\\') {
+            e.preventDefault();
+            e.stopPropagation();
+            $editor.summernote('removeFormat');
+        }
+    });
+}
+
+function showEditorShortcutsModal() {
+    let modalEl = document.getElementById('editorKeyboardShortcutsModal');
+    if (!modalEl) {
+        modalEl = document.createElement('div');
+        modalEl.id = 'editorKeyboardShortcutsModal';
+        modalEl.className = 'modal fade';
+        modalEl.tabIndex = -1;
+        modalEl.setAttribute('aria-hidden', 'true');
+        const shortcuts = [
+            ['Ctrl + B / I / U', 'Bold / Italic / Underline'],
+            ['Ctrl + Shift + S / X', 'Strikethrough'],
+            ['Ctrl + K', 'Insert or Edit Link'],
+            ['Ctrl + \\', 'Clear Text Formatting'],
+            ['Ctrl + Z / Ctrl + Y', 'Undo / Redo'],
+            ['Ctrl + 1..6 (or Ctrl + Alt + 1..6)', 'Headings H1 to H6'],
+            ['Ctrl + 0 (or Ctrl + Alt + 0)', 'Normal Paragraph'],
+            ['Ctrl + Shift + 7 / 8', 'Ordered List / Bullet List'],
+            ['Ctrl + Shift + L / E / R / J', 'Align Left / Center / Right / Justify'],
+            ['Ctrl + ] / [', 'Indent / Outdent'],
+            ['Ctrl + Shift + Q / C', 'Blockquote / Code Block'],
+            ['Ctrl + Enter', 'Insert Horizontal Divider'],
+            ['Ctrl + Shift + T', 'Insert 3x3 Table with Header'],
+            ['Tab / Shift + Tab (in Table)', 'Next / Previous Cell (Tab at end adds row)'],
+            ['Ctrl + S', 'Save Article / Tool / Page'],
+            ['Ctrl + /', 'Open Shortcuts Guide']
+        ];
+        const rowsHtml = shortcuts.map(function (row) {
+            return '<tr><td><kbd>' + row[0] + '</kbd></td><td>' + row[1] + '</td></tr>';
+        }).join('');
+        modalEl.innerHTML =
+            '<div class="modal-dialog modal-dialog-centered modal-lg">' +
+              '<div class="modal-content rounded-4 border-0 shadow-lg bg-body">' +
+                '<div class="modal-header border-bottom py-3">' +
+                  '<h6 class="modal-title fw-bold mb-0"><i class="bi bi-keyboard text-primary me-2"></i>Rich Editor Keyboard Shortcuts</h6>' +
+                  '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
+                '</div>' +
+                '<div class="modal-body p-3 p-md-4">' +
+                  '<div class="table-responsive">' +
+                    '<table class="table table-sm table-bordered align-middle mb-0">' +
+                      '<thead><tr><th>Shortcut</th><th>Action</th></tr></thead>' +
+                      '<tbody>' + rowsHtml + '</tbody>' +
+                    '</table>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        document.body.appendChild(modalEl);
+    }
+    bootstrap.Modal.getOrCreateInstance(modalEl).show();
 }
 
 // ---------------------------------------------------------------------------
