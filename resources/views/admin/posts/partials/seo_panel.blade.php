@@ -184,24 +184,35 @@
                             </div>
                         </div>
 
-                        <div class="p-3.5 rounded-4 bg-body border shadow-sm" id="serpPreviewContainer" style="max-width: 600px; font-family: var(--font-main);">
-                            <!-- Breadcrumb URL -->
-                            <div class="d-flex align-items-center gap-2 mb-1 text-truncate" style="font-size: 1rem;">
-                                <div class="bg-body-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 20px; height: 20px;">
-                                    <i class="bi bi-globe2 text-muted" style="font-size: 1rem;"></i>
+                        @php $advThumbUrl = (isset($post) && !empty($post->image_url)) ? $post->image_url : ''; @endphp
+                        <div class="p-3 rounded-4 serp-preview-white" id="serpPreviewContainer" style="max-width: 650px; font-family: Arial, var(--font-main), sans-serif;">
+                            <div class="d-flex align-items-start justify-content-between gap-3">
+                                <div class="min-w-0 flex-grow-1">
+                                    <!-- Breadcrumb URL -->
+                                    <div class="d-flex align-items-center gap-2 mb-1 text-truncate" style="font-size: 0.85rem;">
+                                        <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 20px; height: 20px; background: #f1f3f4;">
+                                            <i class="bi bi-globe2" style="font-size: 0.75rem; color: #5f6368;"></i>
+                                        </div>
+                                        <span class="serp-url-host text-truncate" id="serpUrlDisplay">{{ url('/blog') }}/{{ $post->slug ?? 'example-article-slug' }}</span>
+                                    </div>
+
+                                    <!-- Title -->
+                                    <h5 class="fw-normal mb-1 serp-title-link text-truncate" id="serpTitleDisplay" style="cursor: pointer; font-size: 1.15rem; line-height: 1.3;">
+                                        {{ $postSeo->seo_title ?? ($post->title ?? 'Article Headline Will Appear Here in Google') }}
+                                    </h5>
+
+                                    <!-- Description -->
+                                    <p class="mb-0 serp-desc-text" id="serpDescDisplay" style="font-size: 0.9rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                                        {{ $postSeo->meta_description ?? ($post->excerpt ?? 'A captivating meta description that summarizes the article value proposition for search engines.') }}
+                                    </p>
                                 </div>
-                                <span class="text-dark-emphasis text-truncate" id="serpUrlDisplay">{{ url('/blog') }}/{{ $post->slug ?? 'example-article-slug' }}</span>
+                                <div class="flex-shrink-0 rounded-3 overflow-hidden d-flex align-items-center justify-content-center" style="width: 100px; height: 70px; background: #f1f3f4; border: 1px solid #dadce0;">
+                                    <img id="serpThumbDisplay" src="{{ $advThumbUrl }}" alt="Featured thumbnail" class="{{ $advThumbUrl ? '' : 'd-none' }}" style="width: 100%; height: 100%; object-fit: cover;">
+                                    <span id="serpThumbDisplayPlaceholder" class="{{ $advThumbUrl ? 'd-none' : '' }} text-center px-1" style="color: #5f6368; font-size: 0.7rem;">
+                                        <i class="bi bi-image d-block fs-5"></i>No Image
+                                    </span>
+                                </div>
                             </div>
-
-                            <!-- Title -->
-                            <h5 class="fw-normal mb-1 text-primary text-truncate" id="serpTitleDisplay" style="color: #1a0dab !important; cursor: pointer; font-size: 1.15rem; line-height: 1.3;">
-                                {{ $postSeo->seo_title ?? ($post->title ?? 'Article Headline Will Appear Here in Google') }}
-                            </h5>
-
-                            <!-- Description -->
-                            <p class="mb-0 text-secondary" id="serpDescDisplay" style="color: #4d5156 !important; font-size: 1rem; line-height: 1.45;">
-                                {{ $postSeo->meta_description ?? ($post->excerpt ?? 'A captivating meta description that summarizes the article value proposition for search engines.') }}
-                            </p>
                         </div>
                     </div>
                 </div>

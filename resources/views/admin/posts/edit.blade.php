@@ -70,42 +70,8 @@
                     </div>
                 </div>
 
-                <!-- Schema.org Structured Data Card -->
-                <div class="card border-0 shadow-sm p-4 rounded-4 bg-body">
-                    <div class="d-flex align-items-center justify-content-between mb-3">
-                        <h5 class="fw-bold mb-0">
-                            <i class="bi bi-diagram-3-fill me-2 text-primary"></i> Schema.org Structured Data
-                        </h5>
-                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3">SEO Rich Snippets</span>
-                    </div>
-                    <p class="text-body-secondary mb-3">
-                        Google uses Schema.org JSON-LD to display rich results (breadcrumbs, author, carousels, FAQs).
-                    </p>
-
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Schema Type</label>
-                        <select name="schema_type" id="schemaTypeSelect" class="form-select rounded-pill">
-                            <option value="BlogPosting" {{ old('schema_type', $post->schema_type ?? 'BlogPosting') === 'BlogPosting' ? 'selected' : '' }}>BlogPosting (Standard blog post)</option>
-                            <option value="Article" {{ old('schema_type', $post->schema_type) === 'Article' ? 'selected' : '' }}>Article (General news or technical article)</option>
-                            <option value="TechArticle" {{ old('schema_type', $post->schema_type) === 'TechArticle' ? 'selected' : '' }}>TechArticle (Developer tutorials, API guides)</option>
-                            <option value="NewsArticle" {{ old('schema_type', $post->schema_type) === 'NewsArticle' ? 'selected' : '' }}>NewsArticle (Time-sensitive news)</option>
-                            <option value="HowTo" {{ old('schema_type', $post->schema_type) === 'HowTo' ? 'selected' : '' }}>HowTo (Step-by-step guides)</option>
-                            <option value="FAQPage" {{ old('schema_type', $post->schema_type) === 'FAQPage' ? 'selected' : '' }}>FAQPage (Question & Answer pages)</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-0">
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <label class="form-label fw-semibold mb-0">Custom JSON-LD Schema (Optional Override / Additional Schema)</label>
-                            <div class="btn-group btn-group-sm">
-                                <button type="button" class="btn btn-outline-secondary btn-sm py-0" onclick="insertFaqTemplate()">+ FAQ Template</button>
-                                <button type="button" class="btn btn-outline-secondary btn-sm py-0" onclick="insertHowToTemplate()">+ HowTo Template</button>
-                            </div>
-                        </div>
-                        <textarea name="custom_schema" id="customSchemaTextarea" class="form-control font-monospace rounded-3" rows="6" placeholder="// Leave blank for automatic Google-compliant BlogPosting Schema, or paste custom JSON-LD...">{{ old('custom_schema', $post->custom_schema) }}</textarea>
-                        <span class="text-muted">If left blank, a valid Schema is automatically generated from post data.</span>
-                    </div>
-                </div>
+                <!-- Schema.org Structured Data Card (Auto-Updated: Article, Breadcrumb, Author, FAQs, TOC, AIO) -->
+                @include('admin.posts.partials.schema_card')
             </div>
 
             <!-- Right Column: Settings & Publishing -->

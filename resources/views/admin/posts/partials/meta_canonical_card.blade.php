@@ -5,6 +5,7 @@
     $metaDescVal = old('meta_description', $curPost->meta_description ?? ($curSeo->meta_description ?? ''));
     $canonicalVal = old('canonical_url', $curSeo->canonical_url ?? ($curPost->canonical_url ?? ''));
     $slugVal = old('slug', $curPost->slug ?? 'article-slug');
+    $featuredImgPreviewUrl = ($curPost && !empty($curPost->image_url)) ? $curPost->image_url : '';
 @endphp
 
 <!-- Primary Meta & Canonical SEO Settings Card -->
@@ -70,25 +71,35 @@
         </span>
     </div>
 
-    <!-- Live Google SERP Mockup Box -->
+    <!-- Live Google SERP Mockup Box (Pure White Background + Featured Image Preview) -->
     <div class="p-3 rounded-4 bg-body-tertiary border mt-3">
         <div class="d-flex align-items-center justify-content-between mb-2">
             <div class="d-flex align-items-center gap-2">
                 <i class="bi bi-google text-primary"></i>
                 <span class="fw-semibold">Google SERP Live Snippet Preview</span>
             </div>
-            <span class="badge bg-body text-secondary border font-monospace" style="font-size: 1rem;">Search Preview</span>
+            <span class="badge bg-body text-secondary border font-monospace" style="font-size: 0.85rem;">Search Preview</span>
         </div>
-        <div class="p-3 bg-body rounded-3 border" style="font-family: var(--font-main); max-width: 650px;">
-            <div class="text-truncate mb-1" style="font-size: 1rem; color: #202124;">
-                <span class="text-secondary">{{ url('/blog') }}/</span><span id="serpLiveSlug" class="fw-semibold">{{ $slugVal }}</span>
+        <div class="p-3 rounded-3 serp-preview-white" style="font-family: Arial, var(--font-main), sans-serif; max-width: 680px;">
+            <div class="d-flex align-items-start justify-content-between gap-3">
+                <div class="min-w-0 flex-grow-1">
+                    <div class="text-truncate mb-1" style="font-size: 0.85rem;">
+                        <span class="serp-url-prefix">{{ url('/blog') }}/</span><span id="serpLiveSlug" class="fw-semibold serp-url-host">{{ $slugVal }}</span>
+                    </div>
+                    <h6 class="fw-normal mb-1 text-truncate serp-title-link" id="serpLiveTitle" style="font-size: 1.15rem; line-height: 1.3; cursor: pointer;">
+                        {{ $metaTitleVal ?: ($curPost->title ?? 'Article Headline Will Appear Here') }}
+                    </h6>
+                    <p class="mb-0 serp-desc-text" id="serpLiveDesc" style="font-size: 0.9rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                        {{ $metaDescVal ?: ($curPost->excerpt ?? 'Your meta description will appear here as the Google snippet preview.') }}
+                    </p>
+                </div>
+                <div class="flex-shrink-0 rounded-3 overflow-hidden d-flex align-items-center justify-content-center" style="width: 104px; height: 72px; background: #f1f3f4; border: 1px solid #dadce0;">
+                    <img id="serpLiveThumb" src="{{ $featuredImgPreviewUrl }}" alt="Featured thumbnail preview" class="{{ $featuredImgPreviewUrl ? '' : 'd-none' }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span id="serpLiveThumbPlaceholder" class="{{ $featuredImgPreviewUrl ? 'd-none' : '' }} text-center px-1" style="color: #5f6368; font-size: 0.72rem; line-height: 1.2;">
+                        <i class="bi bi-image d-block fs-5 mb-1"></i>No Image
+                    </span>
+                </div>
             </div>
-            <h6 class="fw-normal mb-1 text-truncate" id="serpLiveTitle" style="color: #1a0dab !important; font-size: 1.15rem; line-height: 1.3; cursor: pointer;">
-                {{ $metaTitleVal ?: ($curPost->title ?? 'Article Headline Will Appear Here') }}
-            </h6>
-            <p class="mb-0 text-truncate" id="serpLiveDesc" style="color: #4d5156; font-size: 1rem; line-height: 1.45;">
-                {{ $metaDescVal ?: ($curPost->excerpt ?? 'Your meta description will appear here as the Google snippet preview.') }}
-            </p>
         </div>
     </div>
 </div>
@@ -98,6 +109,53 @@ document.addEventListener('DOMContentLoaded', function() {
     const postTitle = document.getElementById('postTitle');
     const postSlug = document.getElementById('postSlug');
     const excerptEl = document.querySelector('textarea[name="excerpt"]');
+    const featuredFileInput = document.querySelector('input[name="featured_image"]');
+    const imageUrlInput = document.querySelector('input[name="image_url"]');
+    let activeFeaturedSrc = @json($featuredImgPreviewUrl);
+
+    window.getActiveFeaturedImageUrl = function() {
+        return activeFeaturedSrc || '';
+    };
+
+    function updateSerpThumb(src) {
+        activeFeaturedSrc = src || '';
+        const pairs = [
+            ['serpLiveThumb', 'serpLiveThumbPlaceholder'],
+            ['serpThumbDisplay', 'serpThumbDisplayPlaceholder']
+        ];
+        pairs.forEach(function(pair) {
+            const imgEl = document.getElementById(pair[0]);
+            const phEl = document.getElementById(pair[1]);
+            if (!imgEl) return;
+            if (activeFeaturedSrc) {
+                imgEl.src = activeFeaturedSrc;
+                imgEl.classList.remove('d-none');
+                if (phEl) phEl.classList.add('d-none');
+            } else {
+                imgEl.classList.add('d-none');
+                if (phEl) phEl.classList.remove('d-none');
+            }
+        });
+    }
+
+    if (featuredFileInput) {
+        featuredFileInput.addEventListener('change', function() {
+            const file = this.files && this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    updateSerpThumb(ev.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+    if (imageUrlInput) {
+        imageUrlInput.addEventListener('input', function() {
+            const val = this.value.trim();
+            if (val) updateSerpThumb(val);
+        });
+    }
     
     // Primary Card inputs
     const metaTitle = document.getElementById('postMetaTitle');

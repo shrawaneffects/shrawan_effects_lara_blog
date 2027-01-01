@@ -12,71 +12,152 @@ class SeoSchemaService
      */
     public static function generate(Post $post): string
     {
-        $siteName = Setting::get('site_name', 'LaravelBlog');
+        $siteName = Setting::get('site_name', 'Shrawan Effects');
         $siteLogo = Setting::getLogoUrl() ?? asset('storage/default.jpg');
         $seo = $post->seo_data;
 
         $schemaType = $seo->schema_type ?: ($post->schema_type ?: 'BlogPosting');
+        $postUrl = preg_replace('/^http:/i', 'https:', route('blog.show', $post->slug));
+        $imageUrl = preg_replace('/^http:/i', 'https:', $post->image_url);
+        $imgDim = $post->image_dimensions;
 
-        $imageUrl = $post->image_url;
+        $authorName = $post->author ? $post->author->name : 'Editorial Staff';
+        $authorUrl = $post->author ? preg_replace('/^http:/i', 'https:', route('blog.author', $post->author->id)) : preg_replace('/^http:/i', 'https:', route('home'));
+        $authorSameAs = array_values(array_filter([
+            Setting::get('twitter_url'),
+            Setting::get('linkedin_url'),
+            Setting::get('github_url'),
+        ]));
 
-        // 1. Main Article Schema (Structured for Google Rich Snippets & SERP Image Thumbnails)
+        $authorNode = [
+            '@type' => 'Person',
+            '@id' => $authorUrl . '#author',
+            'name' => $authorName,
+            'url' => $authorUrl,
+        ];
+        if ($post->author && !empty($post->author->bio)) {
+            $authorNode['description'] = trim(strip_tags($post->author->bio));
+        }
+        if ($post->author && !empty($post->author->avatar_url)) {
+            $authorNode['image'] = preg_replace('/^http:/i', 'https:', $post->author->avatar_url);
+        }
+        if (!empty($authorSameAs)) {
+            $authorNode['sameAs'] = $authorSameAs;
+        }
+
+        // Table of Contents / Table of Index parts (WebPageElements + ItemList)
+        $tocItems = $post->enable_toc ? $post->table_of_contents : [];
+        $hasPart = [];
+        $tocListItems = [];
+        $tocPos = 1;
+        foreach ($tocItems as $item) {
+            $sectionUrl = $postUrl . '#' . $item['id'];
+            $hasPart[] = [
+                '@type' => 'WebPageElement',
+                'name' => $item['title'],
+                'url' => $sectionUrl,
+            ];
+            $tocListItems[] = [
+                '@type' => 'ListItem',
+                'position' => $tocPos++,
+                'name' => $item['title'],
+                'url' => $sectionUrl,
+            ];
+        }
+
+        // 1. WebPage + AIO Speakable node
+        $webPageNode = [
+            '@type' => 'WebPage',
+            '@id' => $postUrl . '#webpage',
+            'url' => $postUrl,
+            'name' => $seo->effective_title,
+            'description' => $seo->effective_description,
+            'inLanguage' => 'en-US',
+            'isAccessibleForFree' => true,
+            'primaryImageOfPage' => [
+                '@type' => 'ImageObject',
+                '@id' => $postUrl . '#primaryimage',
+                'url' => $imageUrl,
+                'width' => $imgDim['width'] ?? 1200,
+                'height' => $imgDim['height'] ?? 675,
+            ],
+            'speakable' => [
+                '@type' => 'SpeakableSpecification',
+                'cssSelector' => ['h1', '.post-content > p:first-of-type', '.post-content h2', '#articleFaqs'],
+            ],
+        ];
+        if (!empty($hasPart)) {
+            $webPageNode['hasPart'] = $hasPart;
+        }
+
+        // 2. Main Article Schema (Article / BlogPosting / TechArticle / NewsArticle / AIO signals)
         $articleSchema = [
             '@context' => 'https://schema.org',
             '@type' => $schemaType,
-            'mainEntityOfPage' => [
-                '@type' => 'WebPage',
-                '@id' => route('blog.show', $post->slug),
-                'primaryImageOfPage' => [
-                    '@type' => 'ImageObject',
-                    'url' => $imageUrl,
-                ],
-            ],
+            '@id' => $postUrl . '#article',
+            'mainEntityOfPage' => $webPageNode,
             'headline' => $seo->effective_title,
             'description' => $seo->effective_description,
+            'inLanguage' => 'en-US',
+            'isAccessibleForFree' => true,
             'image' => [
-                $imageUrl,
+                '@type' => 'ImageObject',
+                'url' => $imageUrl,
+                'width' => $imgDim['width'] ?? 1200,
+                'height' => $imgDim['height'] ?? 675,
             ],
             'thumbnailUrl' => $imageUrl,
             'datePublished' => $post->published_at ? $post->published_at->toIso8601String() : $post->created_at->toIso8601String(),
             'dateModified' => $post->updated_at ? $post->updated_at->toIso8601String() : $post->created_at->toIso8601String(),
-            'author' => [
-                '@type' => 'Person',
-                'name' => $post->author ? $post->author->name : 'Editorial Staff',
-                'url' => $post->author ? route('blog.author', $post->author->id) : route('home'),
-            ],
+            'author' => $authorNode,
             'publisher' => [
                 '@type' => 'Organization',
                 'name' => $siteName,
                 'logo' => [
                     '@type' => 'ImageObject',
-                    'url' => $siteLogo,
+                    'url' => preg_replace('/^http:/i', 'https:', $siteLogo),
                 ],
             ],
             'articleSection' => $post->category ? $post->category->name : 'General',
             'wordCount' => str_word_count(strip_tags($post->content ?? '')),
             'timeRequired' => 'PT' . ($post->reading_time ?: 1) . 'M',
+            'speakable' => [
+                '@type' => 'SpeakableSpecification',
+                'cssSelector' => ['h1', '.post-content > p:first-of-type', '.post-content h2', '#articleFaqs'],
+            ],
         ];
 
-        if (!empty($seo->primary_keyword)) {
-            $articleSchema['keywords'] = $seo->primary_keyword;
+        $aboutEntities = [];
+        if ($post->category) {
+            $aboutEntities[] = ['@type' => 'Thing', 'name' => $post->category->name];
+        }
+        $tagNames = $post->tags ? $post->tags->pluck('name')->filter()->values()->all() : [];
+        $keywordsList = array_values(array_unique(array_filter(array_merge([$seo->primary_keyword], $tagNames))));
+        if (!empty($keywordsList)) {
+            $articleSchema['keywords'] = implode(', ', $keywordsList);
+            foreach (array_slice($keywordsList, 0, 5) as $kw) {
+                $aboutEntities[] = ['@type' => 'Thing', 'name' => $kw];
+            }
+        }
+        if (!empty($aboutEntities)) {
+            $articleSchema['about'] = $aboutEntities;
         }
 
         $scripts = '<script type="application/ld+json">' . "\n" . json_encode($articleSchema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n" . '</script>';
 
-        // 2. BreadcrumbList Schema
+        // 3. BreadcrumbList Schema
         $breadcrumbElements = [
             [
                 '@type' => 'ListItem',
                 'position' => 1,
                 'name' => 'Home',
-                'item' => route('home'),
+                'item' => preg_replace('/^http:/i', 'https:', rtrim(route('home'), '/') . '/'),
             ],
             [
                 '@type' => 'ListItem',
                 'position' => 2,
                 'name' => 'Articles',
-                'item' => route('blog.index'),
+                'item' => preg_replace('/^http:/i', 'https:', route('blog.index')),
             ],
         ];
 
@@ -86,7 +167,7 @@ class SeoSchemaService
                 '@type' => 'ListItem',
                 'position' => $pos++,
                 'name' => $post->category->name,
-                'item' => route('blog.category', $post->category->slug),
+                'item' => preg_replace('/^http:/i', 'https:', route('blog.category', $post->category->slug)),
             ];
         }
 
@@ -94,7 +175,7 @@ class SeoSchemaService
             '@type' => 'ListItem',
             'position' => $pos,
             'name' => $post->title,
-            'item' => route('blog.show', $post->slug),
+            'item' => $postUrl,
         ];
 
         $breadcrumbSchema = [
@@ -104,6 +185,19 @@ class SeoSchemaService
         ];
 
         $scripts .= "\n" . '<script type="application/ld+json">' . "\n" . json_encode($breadcrumbSchema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n" . '</script>';
+
+        // 4. Table of Contents ItemList Schema
+        if (!empty($tocListItems)) {
+            $tocSchema = [
+                '@context' => 'https://schema.org',
+                '@type' => 'ItemList',
+                '@id' => $postUrl . '#toc',
+                'name' => 'Table of Contents',
+                'numberOfItems' => count($tocListItems),
+                'itemListElement' => $tocListItems,
+            ];
+            $scripts .= "\n" . '<script type="application/ld+json">' . "\n" . json_encode($tocSchema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n" . '</script>';
+        }
 
         // 3. Optional FAQPage Schema if article has FAQs
         if (!empty($post->faqs) && is_array($post->faqs)) {

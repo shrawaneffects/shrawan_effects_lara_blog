@@ -29,9 +29,17 @@
 @endsection
 
 @push('schema')
-{!! \App\Services\Seo\SeoSchemaService::generate($post) !!}
-@if(!empty($post->custom_schema))
+@php
+    $customSchemaRaw = trim((string) ($post->custom_schema ?? ''));
+    $customAlreadyFullGraph = $customSchemaRaw !== '' && (str_contains($customSchemaRaw, '"@graph"') || str_contains($customSchemaRaw, '"BreadcrumbList"'));
+@endphp
+@if($customAlreadyFullGraph)
 {!! $post->schema_json_ld !!}
+@else
+{!! \App\Services\Seo\SeoSchemaService::generate($post) !!}
+@if($customSchemaRaw !== '')
+{!! $post->schema_json_ld !!}
+@endif
 @endif
 @endpush
 

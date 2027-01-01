@@ -480,6 +480,26 @@
             color: #ffffff !important;
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28) !important;
         }
+        /* Always crisp Pure White background for Google SERP Preview boxes in both Light & Dark mode */
+        .serp-preview-white,
+        [data-bs-theme="dark"] .serp-preview-white {
+            background-color: #ffffff !important;
+            color: #202124 !important;
+            border: 1px solid #dadce0 !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+        }
+        .serp-preview-white .serp-url-host {
+            color: #202124 !important;
+        }
+        .serp-preview-white .serp-url-prefix {
+            color: #4d5156 !important;
+        }
+        .serp-preview-white .serp-title-link {
+            color: #1a0dab !important;
+        }
+        .serp-preview-white .serp-desc-text {
+            color: #4d5156 !important;
+        }
         .card-header, .card-footer {
             background-color: #f5faee !important;
             border-color: rgba(101, 163, 13, 0.24) !important;
