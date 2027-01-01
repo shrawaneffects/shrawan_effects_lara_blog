@@ -123,11 +123,11 @@
                 <div class="{{ $loop->index < 2 ? 'bento-span-6' : 'bento-span-4' }} d-flex">
                     <article class="card card-post bento-card spotlight-card w-100 p-4 d-flex flex-column">
                         <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="d-inline-flex align-items-center justify-content-center rounded-3 border" style="width: 50px; height: 50px; background: rgba(29, 191, 4, 0.1); border-color: rgba(29, 191, 4, 0.35) !important; color: var(--neon-green);">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-3 border" style="width: 50px; height: 50px; background: var(--bento-subtle); border-color: var(--bento-border) !important; color: var(--neon-green);">
                                 <i class="bi {{ $service->icon ?: 'bi-briefcase' }} fs-4"></i>
                             </div>
                             @if($service->pricing_starts_at)
-                                <span class="badge rounded-pill px-2.5 py-1 font-mono" style="background: #163A59; color: #F5F5F5; border: 1px solid #1DBF04;">
+                                <span class="badge rounded-pill px-2.5 py-1 font-mono" style="background: #2B3752; color: #86EE60; border: 1px solid #2E6E65;">
                                     {{ $service->pricing_starts_at }}
                                 </span>
                             @endif

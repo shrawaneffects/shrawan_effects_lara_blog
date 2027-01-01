@@ -72,7 +72,7 @@
                     <!-- Tools & Services Spotlight Card -->
                     <div class="card card-newsletter-gradient bento-card-navy p-4">
                         <div class="position-relative" style="z-index: 1;">
-                            <span class="badge font-mono mb-2" style="background: rgba(29, 191, 4, 0.2); color: #1DBF04; border: 1px solid #1DBF04;">TOOLS &amp; SOLUTIONS</span>
+                            <span class="badge font-mono mb-2" style="background: #2E6E65; color: #F4F7ED; border: 1px solid #86EE60;">TOOLS &amp; SOLUTIONS</span>
                             <h4 class="fw-bold mb-2 font-cyber">Fullstack Engineering</h4>
                             <p class="opacity-75 mb-3">
                                 Custom Websites, Enterprise Software, E-Commerce, REST APIs, and Free SEO &amp; Sitemap Tools.

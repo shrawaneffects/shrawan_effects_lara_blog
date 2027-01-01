@@ -60,7 +60,7 @@
                 <div class="{{ $loop->index < 2 ? 'bento-span-6' : 'bento-span-4' }} d-flex">
                     <article class="card card-post bento-card spotlight-card w-100 p-4 d-flex flex-column">
                         <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
-                            <div class="p-3 rounded-4 border text-success fs-4" style="background: rgba(29, 191, 4, 0.1); border-color: rgba(29, 191, 4, 0.35) !important;">
+                            <div class="p-3 rounded-4 border text-success fs-4" style="background: var(--bento-subtle); border-color: var(--bento-border) !important;">
                                 <i class="bi {{ $tool->icon ?: 'bi-tools' }}"></i>
                             </div>
                             <div class="d-flex align-items-center gap-2">
@@ -68,7 +68,7 @@
                                     <span class="badge bg-body-tertiary text-body border font-mono">{{ $tool->category }}</span>
                                 @endif
                                 @if(!empty($tool->badge))
-                                    <span class="badge font-mono" style="background: #163A59; color: #F5F5F5; border: 1px solid #1DBF04;">{{ $tool->badge }}</span>
+                                    <span class="badge font-mono" style="background: #2B3752; color: #86EE60; border: 1px solid #2E6E65;">{{ $tool->badge }}</span>
                                 @endif
                             </div>
                         </div>

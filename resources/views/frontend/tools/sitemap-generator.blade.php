@@ -40,11 +40,11 @@
         font-size: 0.85rem;
     }
     .smg-type-pill:hover {
-        border-color: #1DBF04;
+        border-color: #86EE60;
     }
     .smg-file-btn {
-        border: 1px solid var(--bento-border, rgba(22, 58, 89, 0.18));
-        background: var(--bento-subtle, #eaeff4);
+        border: 1px solid var(--bento-border, rgba(43, 55, 82, 0.18));
+        background: var(--bento-subtle, #E7EFE0);
         color: var(--bento-ink, inherit);
         border-radius: 10px;
         padding: 0.45rem 0.75rem;
@@ -55,14 +55,14 @@
     }
     .smg-file-btn.active,
     .smg-file-btn:hover {
-        background: #163A59;
-        border-color: #1DBF04;
-        color: #F5F5F5;
+        background: #2B3752;
+        border-color: #86EE60;
+        color: #F4F7ED;
     }
     .smg-xml-preview {
-        background: #081826;
-        color: #F5F5F5;
-        border: 1px solid #163A59;
+        background: #1B2335;
+        color: #F4F7ED;
+        border: 1px solid #2E6E65;
         border-radius: 12px;
         padding: 1rem;
         font-family: var(--font-mono);

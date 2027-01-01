@@ -31,8 +31,8 @@
 
     /* Main Editor Container */
     .cc-editor-box {
-        background-color: var(--bento-surface, #0F273D);
-        border: 1px solid var(--bento-border, #163A59);
+        background-color: var(--bento-surface, #FFFFFF);
+        border: 1px solid var(--bento-border, rgba(43, 55, 82, 0.16));
         border-radius: 16px;
         box-shadow: var(--bento-shadow);
         overflow: visible;
@@ -40,8 +40,8 @@
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .cc-editor-box:focus-within {
-        border-color: #1DBF04;
-        box-shadow: 0 10px 30px rgba(22, 58, 89, 0.16);
+        border-color: #86EE60;
+        box-shadow: 0 10px 30px rgba(43, 55, 82, 0.16);
     }
 
     /* Textarea */
@@ -49,7 +49,7 @@
         width: 100%;
         min-height: 220px;
         background-color: transparent !important;
-        color: var(--bento-ink, #F5F5F5);
+        color: var(--bento-ink, #2B3752);
         font-family: var(--font-main, 'Google Sans', 'Google Sans Text', sans-serif);
         font-size: 1.05rem;
         line-height: 1.6;
@@ -61,14 +61,14 @@
         resize: vertical;
     }
     .cc-textarea::placeholder {
-        color: var(--bento-muted, #94a3b8);
+        color: var(--bento-muted, #54667E);
         font-family: var(--font-main, 'Google Sans', 'Google Sans Text', sans-serif);
         font-size: 1.05rem;
     }
 
     /* Bottom Action Toolbar inside the container */
     .cc-toolbar {
-        background-color: var(--bento-subtle, #163A59);
+        background-color: var(--bento-subtle, #E7EFE0);
         border-top: 1px solid var(--bento-border);
         border-radius: 0 0 16px 16px;
         padding: 0.6rem 1.15rem;
@@ -81,9 +81,9 @@
 
     /* Left Icon Buttons */
     .cc-tool-btn {
-        background-color: #163A59;
-        border: 1px solid rgba(29, 191, 4, 0.35);
-        color: #F5F5F5;
+        background-color: #2B3752;
+        border: 1px solid #2E6E65;
+        color: #F4F7ED;
         border-radius: 8px;
         width: 40px;
         height: 40px;
@@ -97,9 +97,9 @@
         text-decoration: none;
     }
     .cc-tool-btn:hover {
-        background-color: #1DBF04;
-        color: #081C0B;
-        border-color: #1DBF04;
+        background-color: #86EE60;
+        color: #2B3752;
+        border-color: #2E6E65;
         transform: translateY(-1px);
     }
     .cc-tool-btn:active {
@@ -113,15 +113,15 @@
 
     /* Right Counters */
     .cc-counters {
-        color: #a1a1aa;
+        color: var(--bento-ink, #2B3752);
         font-family: var(--font-main, 'Google Sans', 'Google Sans Text', sans-serif);
-        font-size: 0.8125rem;
-        font-weight: 500;
+        font-size: 0.85rem;
+        font-weight: 600;
         letter-spacing: 0.2px;
         user-select: none;
     }
     .cc-counters .separator {
-        color: #52525b;
+        color: var(--bento-muted, #64748b);
         margin: 0 0.4rem;
     }
 
@@ -136,9 +136,9 @@
 
     /* Transformation Pill Button */
     .cc-case-btn {
-        background-color: var(--bento-surface, #0F273D);
-        border: 1px solid var(--bento-border, #163A59);
-        color: var(--bento-ink, #F5F5F5);
+        background-color: var(--bento-surface, #FFFFFF);
+        border: 1px solid var(--bento-border, rgba(43, 55, 82, 0.16));
+        color: var(--bento-ink, #2B3752);
         font-family: var(--font-main, 'Google Sans', 'Google Sans Text', sans-serif);
         font-size: 0.85rem;
         font-weight: 500;
@@ -153,11 +153,11 @@
         user-select: none;
     }
     .cc-case-btn:hover {
-        background-color: #163A59;
-        border-color: #1DBF04;
-        color: #F5F5F5;
+        background-color: #2B3752;
+        border-color: #86EE60;
+        color: #F4F7ED;
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(22, 58, 89, 0.22);
+        box-shadow: 0 4px 12px rgba(43, 55, 82, 0.22);
     }
     .cc-case-btn:active {
         transform: translateY(0);

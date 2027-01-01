@@ -48,29 +48,31 @@
             --bs-body-font-family: var(--font-main);
             --bs-font-monospace: 'JetBrains Mono', monospace;
             --bs-body-font-size: 0.875rem;
-            --brand-navy: #163A59;
-            --brand-green: #1DBF04;
-            --brand-light: #F5F5F5;
-            --bs-primary: #163A59;
-            --bs-success: #1DBF04;
+            --brand-cream: #F4F7ED;
+            --brand-lime: #86EE60;
+            --brand-teal: #2E6E65;
+            --brand-navy: #2B3752;
+            --bs-primary: #2B3752;
+            --bs-success: #2E6E65;
             --sidebar-width: 248px;
-            --gradient-primary: linear-gradient(135deg, #163A59 0%, #1DBF04 100%);
-            --gradient-sunset: linear-gradient(135deg, #163A59 0%, #148A02 100%);
-            --gradient-emerald: linear-gradient(135deg, #1DBF04 0%, #148A02 100%);
+            --gradient-primary: linear-gradient(135deg, #2B3752 0%, #2E6E65 100%);
+            --gradient-sunset: linear-gradient(135deg, #2B3752 0%, #2E6E65 100%);
+            --gradient-emerald: linear-gradient(135deg, #2E6E65 0%, #86EE60 100%);
             color-scheme: light dark;
-            accent-color: #1DBF04;
+            accent-color: #2E6E65;
         }
         [data-bs-theme="light"] {
             --bs-body-bg: #FFFFFF;
-            --bs-tertiary-bg: #F5F5F5;
-            --bs-body-color: #163A59;
-            --bs-border-color: rgba(22, 58, 89, 0.14);
+            --bs-tertiary-bg: #F4F7ED;
+            --bs-body-color: #2B3752;
+            --bs-border-color: rgba(43, 55, 82, 0.14);
         }
         [data-bs-theme="dark"] {
-            --bs-body-bg: #0F273D;
-            --bs-tertiary-bg: #081826;
-            --bs-body-color: #F5F5F5;
-            --bs-border-color: rgba(245, 245, 245, 0.14);
+            --bs-body-bg: #232D44;
+            --bs-tertiary-bg: #1B2335;
+            --bs-body-color: #F4F7ED;
+            --bs-border-color: rgba(244, 247, 237, 0.14);
+            accent-color: #86EE60;
         }
         html, body {
             font-family: var(--font-main);
@@ -104,7 +106,7 @@
         }
         .top-gradient-bar {
             height: 3px;
-            background: linear-gradient(90deg, #163A59, #1DBF04, #F5F5F5, #1DBF04, #163A59);
+            background: linear-gradient(90deg, #2B3752, #2E6E65, #86EE60, #2E6E65, #2B3752);
             background-size: 200% 100%;
             animation: gradientMove 6s linear infinite;
         }

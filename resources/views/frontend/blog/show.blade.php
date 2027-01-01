@@ -190,12 +190,12 @@
                         </div>
                     @endif
 
-                    <!-- Author Box -->
-                    <div class="card border-0 shadow-sm p-4 rounded-4 bg-body hover-lift mb-5">
-                        <div class="d-flex gap-4 align-items-center">
-                            <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="author-avatar-lg">
+                    <!-- Author Box Bento Card -->
+                    <div class="bento-card p-4 mb-5">
+                        <div class="d-flex flex-wrap flex-sm-nowrap gap-4 align-items-center">
+                            <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="author-avatar-lg flex-shrink-0">
                             <div>
-                                <span class="badge bg-primary-subtle text-primary rounded-pill mb-1">Written by</span>
+                                <span class="badge rounded-pill mb-1" style="background: #2B3752; color: #86EE60;">Written by</span>
                                 <h4 class="fw-bold mb-1">
                                     <a href="{{ route('blog.author', $post->author->id) }}" class="text-decoration-none text-body">
                                         {{ $post->author->name }}
@@ -206,30 +206,34 @@
                         </div>
                     </div>
 
-                    <!-- Next & Previous Navigation -->
-                    <div class="row g-3 mb-5">
-                        <div class="col-sm-6">
+                    <!-- Next & Previous Navigation Bento Cards with Thumbnails -->
+                    <div class="bento-grid mb-5">
+                        <div class="bento-span-6 d-flex">
                             @if(isset($previousPost) && $previousPost)
-                                <div class="card h-100 border-0 shadow-sm p-3 rounded-4 bg-body hover-lift" style="border: 1px solid rgba(0,255,102,0.18) !important;">
-                                    <span class="text-success d-block small"><i class="bi bi-arrow-left me-1"></i> PREVIOUS ARTICLE</span>
-                                    <h6 class="fw-bold mt-1 mb-0">
-                                        <a href="{{ route('blog.show', $previousPost->slug) }}" class="text-decoration-none text-body">
-                                            {{ Str::limit($previousPost->title, 45) }}
-                                        </a>
-                                    </h6>
-                                </div>
+                                <a href="{{ route('blog.show', $previousPost->slug) }}" class="bento-card p-3 w-100 text-decoration-none d-flex align-items-center gap-3 position-relative">
+                                    <div class="flex-shrink-0 rounded-3 overflow-hidden border" style="width: 96px; border-color: var(--bento-border) !important;">
+                                        <img src="{{ $previousPost->image_url }}" alt="{{ $previousPost->title }}" class="w-100" style="height: auto; display: block; object-fit: contain;" loading="lazy">
+                                    </div>
+                                    <div class="min-w-0 flex-grow-1">
+                                        <span class="text-success d-block small fw-bold font-mono"><i class="bi bi-arrow-left me-1"></i> PREVIOUS ARTICLE</span>
+                                        <h6 class="fw-bold mt-1 mb-1 text-body line-clamp-2">{{ Str::limit($previousPost->title, 58) }}</h6>
+                                        <small class="text-body-secondary font-mono">{{ $previousPost->reading_time }}m read</small>
+                                    </div>
+                                </a>
                             @endif
                         </div>
-                        <div class="col-sm-6 text-sm-end">
+                        <div class="bento-span-6 d-flex">
                             @if(isset($nextPost) && $nextPost)
-                                <div class="card h-100 border-0 shadow-sm p-3 rounded-4 bg-body hover-lift" style="border: 1px solid rgba(0,255,102,0.18) !important;">
-                                    <span class="text-success d-block small">NEXT ARTICLE <i class="bi bi-arrow-right ms-1"></i></span>
-                                    <h6 class="fw-bold mt-1 mb-0">
-                                        <a href="{{ route('blog.show', $nextPost->slug) }}" class="text-decoration-none text-body">
-                                            {{ Str::limit($nextPost->title, 45) }}
-                                        </a>
-                                    </h6>
-                                </div>
+                                <a href="{{ route('blog.show', $nextPost->slug) }}" class="bento-card p-3 w-100 text-decoration-none d-flex align-items-center justify-content-between gap-3 text-sm-end position-relative">
+                                    <div class="min-w-0 flex-grow-1">
+                                        <span class="text-success d-block small fw-bold font-mono">NEXT ARTICLE <i class="bi bi-arrow-right ms-1"></i></span>
+                                        <h6 class="fw-bold mt-1 mb-1 text-body line-clamp-2">{{ Str::limit($nextPost->title, 58) }}</h6>
+                                        <small class="text-body-secondary font-mono">{{ $nextPost->reading_time }}m read</small>
+                                    </div>
+                                    <div class="flex-shrink-0 rounded-3 overflow-hidden border" style="width: 96px; border-color: var(--bento-border) !important;">
+                                        <img src="{{ $nextPost->image_url }}" alt="{{ $nextPost->title }}" class="w-100" style="height: auto; display: block; object-fit: contain;" loading="lazy">
+                                    </div>
+                                </a>
                             @endif
                         </div>
                     </div>
@@ -241,7 +245,7 @@
                     @endphp
 
                     @if($incomingPosts->count() > 0 || $outgoingPosts->count() > 0)
-                        <div class="card border-0 shadow-sm rounded-4 bg-body p-4 mb-5 border-start border-4 border-primary">
+                        <div class="bento-card p-4 mb-5" style="border-left: 4px solid var(--neon-green) !important;">
                             <div class="d-flex align-items-center justify-content-between mb-3">
                                 <h5 class="fw-bold mb-0 d-flex align-items-center">
                                     <i class="bi bi-diagram-3-fill text-primary me-2"></i>
@@ -305,24 +309,24 @@
                                 <i class="bi bi-collection text-gradient me-2"></i>
                                 <span>You Might <span class="text-gradient">Also Like</span></span>
                             </h3>
-                            <div class="row g-4">
+                            <div class="bento-grid">
                                 @foreach($relatedPosts as $rPost)
-                                    <div class="col-md-4">
-                                        <div class="card card-post spotlight-card h-100 border-0 shadow-sm">
+                                    <div class="bento-span-4 d-flex">
+                                        <article class="card card-post bento-card spotlight-card w-100 d-flex flex-column">
                                             <div class="post-thumb-container">
-                                                <img src="{{ $rPost->image_url }}" class="card-img-top post-thumb" alt="{{ $rPost->title }}" style="height: 140px; object-fit: cover;">
+                                                <img src="{{ $rPost->image_url }}" class="card-img-top post-thumb" alt="{{ $rPost->title }}" style="width: 100%; height: auto; display: block;" loading="lazy">
                                             </div>
                                             <div class="card-body p-3 d-flex flex-column">
                                                 <h6 class="card-title fw-bold mb-2">
                                                     <a href="{{ route('blog.show', $rPost->slug) }}" class="text-decoration-none text-body">
-                                                        {{ Str::limit($rPost->title, 45) }}
+                                                        {{ Str::limit($rPost->title, 55) }}
                                                     </a>
                                                 </h6>
-                                                <div class="mt-auto text-muted small">
-                                                    <i class="bi bi-clock me-1 text-primary"></i>{{ $rPost->reading_time }} min read
+                                                <div class="mt-auto text-body-secondary small">
+                                                    <i class="bi bi-clock me-1 text-success"></i>{{ $rPost->reading_time }} min read
                                                 </div>
                                             </div>
-                                        </div>
+                                        </article>
                                     </div>
                                 @endforeach
                             </div>
@@ -338,7 +342,7 @@
                         </div>
 
                         <!-- Post a Comment Form -->
-                        <div class="card border-0 shadow-sm p-4 rounded-4 bg-body-tertiary mb-5">
+                        <div class="bento-card p-4 mb-5">
                             <h5 class="fw-bold mb-3">Leave a Comment</h5>
                             <form action="{{ route('comments.store', $post->id) }}" method="POST">
                                 @csrf
@@ -376,7 +380,7 @@
                         <!-- Comments List -->
                         <div class="d-flex flex-column gap-4">
                             @forelse($comments as $comment)
-                                <div class="card border-0 shadow-sm p-4 rounded-4 bg-body hover-lift" id="comment-{{ $comment->id }}">
+                                <div class="bento-card p-4" id="comment-{{ $comment->id }}">
                                     <div class="d-flex gap-3">
                                         <img src="{{ $comment->author_avatar }}" alt="{{ $comment->author_name }}" class="author-avatar">
                                         <div class="flex-grow-1">

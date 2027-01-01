@@ -29,7 +29,7 @@
                         <div class="accordion-item border rounded-4 bg-body overflow-hidden">
                             <h2 class="accordion-header" id="gHeading1">
                                 <button class="accordion-button fw-bold text-body bg-transparent p-3 p-md-4" type="button" data-bs-toggle="collapse" data-bs-target="#gCollapse1" aria-expanded="true">
-                                    <span class="badge rounded-circle me-3 px-2 py-1" style="background: #163A59; color: #F5F5F5;">Q1</span>
+                                    <span class="badge rounded-circle me-3 px-2 py-1" style="background: #2B3752; color: #F4F7ED;">Q1</span>
                                     How often is new content published?
                                 </button>
                             </h2>
@@ -43,7 +43,7 @@
                         <div class="accordion-item border rounded-4 bg-body overflow-hidden">
                             <h2 class="accordion-header" id="gHeading2">
                                 <button class="accordion-button collapsed fw-bold text-body bg-transparent p-3 p-md-4" type="button" data-bs-toggle="collapse" data-bs-target="#gCollapse2" aria-expanded="false">
-                                    <span class="badge rounded-circle me-3 px-2 py-1" style="background: #163A59; color: #F5F5F5;">Q2</span>
+                                    <span class="badge rounded-circle me-3 px-2 py-1" style="background: #2B3752; color: #F4F7ED;">Q2</span>
                                     Can I bookmark or save articles to read later?
                                 </button>
                             </h2>
@@ -67,7 +67,7 @@
                         <div class="accordion-item border rounded-4 bg-body overflow-hidden">
                             <h2 class="accordion-header" id="aHeading1">
                                 <button class="accordion-button collapsed fw-bold text-body bg-transparent p-3 p-md-4" type="button" data-bs-toggle="collapse" data-bs-target="#aCollapse1" aria-expanded="false">
-                                    <span class="badge rounded-circle me-3 px-2 py-1" style="background: #1DBF04; color: #081C0B;">Q3</span>
+                                    <span class="badge rounded-circle me-3 px-2 py-1" style="background: #86EE60; color: #2B3752;">Q3</span>
                                     How do I apply to become a contributing author?
                                 </button>
                             </h2>
@@ -81,7 +81,7 @@
                         <div class="accordion-item border rounded-4 bg-body overflow-hidden">
                             <h2 class="accordion-header" id="aHeading2">
                                 <button class="accordion-button collapsed fw-bold text-body bg-transparent p-3 p-md-4" type="button" data-bs-toggle="collapse" data-bs-target="#aCollapse2" aria-expanded="false">
-                                    <span class="badge rounded-circle me-3 px-2 py-1" style="background: #1DBF04; color: #081C0B;">Q4</span>
+                                    <span class="badge rounded-circle me-3 px-2 py-1" style="background: #86EE60; color: #2B3752;">Q4</span>
                                     Does the platform support Schema.org rich snippets and Table of Contents?
                                 </button>
                             </h2>

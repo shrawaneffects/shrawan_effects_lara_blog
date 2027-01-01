@@ -26,14 +26,14 @@
             <span class="text-success fw-bold small">
                 <i class="bi bi-person-badge-fill me-1"></i> AUTHOR PROFILE
             </span>
-            <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1">
+            <span class="badge rounded-pill px-2 py-1" style="background: #2B3752; color: #86EE60;">
                 {{ ucfirst($post->author->role ?? 'Author') }}
             </span>
         </div>
 
         <div class="text-center mb-3">
             <a href="{{ route('blog.author', $post->author->id) }}" class="d-inline-block position-relative">
-                <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="rounded-circle shadow-sm" width="72" height="72" style="object-fit: cover; border: 2px solid #1DBF04; padding: 2px;">
+                <img src="{{ $post->author->avatar_url }}" alt="{{ $post->author->name }}" class="rounded-circle shadow-sm" width="76" height="76" style="width: 76px; height: 76px; object-fit: cover; border: 2px solid var(--neon-green); padding: 2px; display: block;">
             </a>
             <h5 class="fw-bold mt-2 mb-1">
                 <a href="{{ route('blog.author', $post->author->id) }}" class="text-decoration-none text-body hover-gradient">
@@ -111,10 +111,10 @@
             </div>
 
             <div class="d-flex flex-column gap-3">
-                @foreach($recentPosts as $rPost)
+                @foreach($recentPosts->take(3) as $rPost)
                     <div class="d-flex gap-3 align-items-start {{ !$loop->last ? 'pb-3 border-bottom border-secondary border-opacity-10' : '' }}">
-                        <a href="{{ route('blog.show', $rPost->slug) }}" class="flex-shrink-0 position-relative rounded-3 overflow-hidden shadow-sm" style="width: 56px; height: 56px;">
-                            <img src="{{ $rPost->image_url }}" alt="{{ $rPost->title }}" class="w-100 h-100 object-fit-cover hover-scale" loading="lazy">
+                        <a href="{{ route('blog.show', $rPost->slug) }}" class="flex-shrink-0 position-relative rounded-3 overflow-hidden shadow-sm border" style="width: 76px; border-color: var(--bento-border) !important;">
+                            <img src="{{ $rPost->image_url }}" alt="{{ $rPost->title }}" class="w-100 hover-scale" style="height: auto; display: block; object-fit: contain;" loading="lazy">
                         </a>
                         <div class="flex-grow-1 overflow-hidden">
                             @if($rPost->category)
@@ -152,14 +152,14 @@
             </div>
 
             <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-                @foreach($topCategories as $cat)
+                @foreach($topCategories->take(5) as $cat)
                     <li>
-                        <a href="{{ route('blog.category', $cat->slug) }}" class="d-flex justify-content-between align-items-center gap-2 p-2 rounded-3 text-decoration-none text-body bg-body-tertiary hover-lift border border-transparent small">
+                        <a href="{{ route('blog.category', $cat->slug) }}" class="d-flex justify-content-between align-items-center gap-2 p-2 rounded-3 text-decoration-none text-body bg-body-tertiary hover-lift border small" style="border-color: var(--bento-border) !important;">
                             <div class="d-flex align-items-center gap-2 text-truncate" style="min-width: 0;">
-                                <span class="rounded-circle d-inline-block flex-shrink-0" style="width: 10px; height: 10px; background-color: {{ $cat->color ?? '#00ff66' }};"></span>
+                                <span class="rounded-circle d-inline-block flex-shrink-0" style="width: 10px; height: 10px; background-color: {{ $cat->color ?? '#2E6E65' }};"></span>
                                 <span class="fw-medium text-truncate">{{ $cat->name }}</span>
                             </div>
-                            <span class="badge rounded-pill bg-success-subtle text-success flex-shrink-0">
+                            <span class="badge rounded-pill flex-shrink-0" style="background: #2E6E65; color: #F4F7ED;">
                                 {{ $cat->published_posts_count }}
                             </span>
                         </a>
@@ -182,7 +182,7 @@
             </div>
 
             <div class="d-flex flex-column gap-3">
-                @foreach($topComments as $topC)
+                @foreach($topComments->take(5) as $topC)
                     <div class="{{ !$loop->last ? 'pb-3 border-bottom border-secondary border-opacity-10' : '' }}">
                         <div class="d-flex align-items-center gap-2 mb-1">
                             <img src="{{ $topC->author_avatar }}" alt="{{ $topC->author_name }}" class="rounded-circle flex-shrink-0" width="24" height="24" style="object-fit: cover;">

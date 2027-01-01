@@ -22,7 +22,7 @@
     }
     .shz-kpi-card:hover {
         transform: translateY(-2px);
-        border-color: #1DBF04;
+        border-color: #86EE60;
     }
 
     .shz-stat-num {
@@ -44,8 +44,8 @@
     }
     .shz-issue-tile:hover,
     .shz-issue-tile.active {
-        border-color: #1DBF04;
-        background: rgba(29, 191, 4, 0.12);
+        border-color: #2E6E65;
+        background: rgba(134, 238, 96, 0.18);
         transform: translateY(-1px);
     }
 

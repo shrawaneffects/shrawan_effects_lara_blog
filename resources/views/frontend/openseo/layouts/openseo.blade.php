@@ -12,7 +12,7 @@
         transition: all 0.3s ease;
     }
     .openseo-hud-card:hover {
-        border-color: #1DBF04;
+        border-color: #86EE60;
         box-shadow: var(--bento-shadow-hover);
     }
 
@@ -21,10 +21,10 @@
         font-weight: 800;
         font-size: 2.1rem;
         line-height: 1.1;
-        color: #1DBF04;
+        color: #86EE60;
     }
     [data-bs-theme="light"] .openseo-stat-num {
-        color: #163A59 !important;
+        color: #2B3752 !important;
     }
 
     .openseo-nav-tab {
@@ -54,9 +54,9 @@
         border-color: #86efac;
     }
     .openseo-nav-tab.active {
-        color: #F5F5F5 !important;
-        background: #163A59 !important;
-        border-color: #1DBF04 !important;
+        color: #F4F7ED !important;
+        background: #2B3752 !important;
+        border-color: #86EE60 !important;
         font-weight: 700;
     }
 

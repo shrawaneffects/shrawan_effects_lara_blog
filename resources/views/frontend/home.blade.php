@@ -136,10 +136,10 @@
                         <!-- Quick SEO & Web Tools Navy Bento Tile -->
                         <div class="bento-card-navy p-3 p-md-4 d-flex flex-column justify-content-between">
                             <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="badge rounded-pill font-mono" style="background: rgba(29, 191, 4, 0.18); color: #1DBF04; border: 1px solid #1DBF04;">
+                                <span class="badge rounded-pill font-mono" style="background: #2E6E65; color: #F4F7ED; border: 1px solid #86EE60;">
                                     <i class="bi bi-tools me-1"></i> WEB TOOLS SUITE
                                 </span>
-                                <a href="{{ route('tools.index') }}" class="small text-decoration-none fw-semibold" style="color: #1DBF04;">
+                                <a href="{{ route('tools.index') }}" class="small text-decoration-none fw-semibold" style="color: #86EE60;">
                                     All Tools <i class="bi bi-arrow-right ms-1"></i>
                                 </a>
                             </div>
@@ -224,7 +224,7 @@
                     @foreach($categories as $category)
                         <div class="bento-span-2 d-flex">
                             <a href="{{ route('blog.category', $category->slug) }}" class="category-card bento-card text-decoration-none text-center p-3 w-100 d-flex flex-column align-items-center justify-content-center">
-                                <div class="category-icon d-inline-flex align-items-center justify-content-center mx-auto mb-2 rounded-circle text-white shadow-sm" style="width: 48px; height: 48px; background: linear-gradient(135deg, #163A59, #1DBF04);">
+                                <div class="category-icon d-inline-flex align-items-center justify-content-center mx-auto mb-2 rounded-circle text-white shadow-sm" style="width: 48px; height: 48px; background: linear-gradient(135deg, #2B3752, #2E6E65);">
                                     <i class="bi bi-bookmark-fill fs-5"></i>
                                 </div>
                                 <h6 class="fw-bold text-body mb-1 text-truncate w-100">{{ $category->name }}</h6>
@@ -273,7 +273,7 @@
                                             @endif
                                         </div>
                                         <div class="card-body d-flex flex-column p-4">
-                                            <span class="badge rounded-pill font-mono mb-2 align-self-start" style="background: rgba(29, 191, 4, 0.14); color: var(--neon-green); border: 1px solid rgba(29, 191, 4, 0.4);">
+                                            <span class="badge rounded-pill font-mono mb-2 align-self-start" style="background: #86EE60; color: #2B3752;">
                                                 LATEST RELEASE
                                             </span>
                                             <h4 class="card-title fw-bold mb-2">
