@@ -38,7 +38,7 @@
                 <a href="{{ route('tools.bulk-ip-checker') }}" class="btn btn-tactical rounded-pill px-4 py-2">
                     <i class="bi bi-hdd-network me-2"></i> Bulk Website IP Checker
                 </a>
-                <a href="{{ route('tools.convertcase') }}" class="btn btn-outline-secondary rounded-pill px-4 py-2">
+                <a href="{{ route('tools.convertcase') }}" class="btn btn-tactical rounded-pill px-4 py-2">
                     <i class="bi bi-type me-2"></i> Convert Case
                 </a>
             </div>

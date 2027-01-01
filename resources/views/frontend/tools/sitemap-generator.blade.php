@@ -164,11 +164,11 @@
                 <!-- Crawl Mode -->
                 <div class="tab-pane fade show active" id="pane-crawl-mode" role="tabpanel">
                     <form id="smgCrawlForm" class="row g-2 align-items-end">
-                        <div class="col-lg-5">
+                        <div class="col-lg-4">
                             <label for="smgTargetUrl" class="form-label fw-semibold mb-1">Target Website URL</label>
                             <input type="url" id="smgTargetUrl" class="form-control font-mono" value="{{ $activeRun ? $activeRun->target_url : $defaultTargetUrl }}" placeholder="https://shrawaneffects.com" required>
                         </div>
-                        <div class="col-6 col-md-3 col-lg-2">
+                        <div class="col-6 col-md-4 col-lg-2">
                             <label for="smgMaxLinks" class="form-label fw-semibold mb-1">Max Links</label>
                             <select id="smgMaxLinks" class="form-select font-mono">
                                 <option value="100">100 Links</option>
@@ -176,10 +176,10 @@
                                 <option value="1000">1,000 Links</option>
                                 <option value="2500" selected>2,500 Links</option>
                                 <option value="5000">5,000 Links</option>
-                                <option value="10000">10,000 Links (Max)</option>
+                                <option value="10000">10,000 Max</option>
                             </select>
                         </div>
-                        <div class="col-6 col-md-3 col-lg-2">
+                        <div class="col-6 col-md-4 col-lg-3">
                             <label for="smgSplitLimit" class="form-label fw-semibold mb-1">Split Per XML</label>
                             <select id="smgSplitLimit" class="form-select font-mono">
                                 <option value="1000" selected>1,000 (Yoast/RankMath)</option>

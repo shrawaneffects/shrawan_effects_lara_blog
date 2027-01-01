@@ -209,11 +209,11 @@
             color-scheme: dark;
             --neon-green: #1DBF04;
             --neon-green-dim: #179A03;
-            --neon-cyan: #5BA3DE;
+            --neon-cyan: #7CC0F5;
             --bento-bg: #081826;
             --bento-surface: #0F273D;
             --bento-subtle: #163A59;
-            --bento-border: rgba(245, 245, 245, 0.12);
+            --bento-border: rgba(245, 245, 245, 0.14);
             --bento-border-hover: #1DBF04;
             --bento-ink: #F5F5F5;
             --bento-muted: #C2D2E0;
@@ -224,7 +224,21 @@
             --bs-secondary-color: #C2D2E0;
             --bs-tertiary-bg: #163A59;
             --bs-border-color: rgba(245, 245, 245, 0.14);
+            --bs-primary: #7CC0F5;
+            --bs-primary-rgb: 124, 192, 245;
             --gradient-primary: linear-gradient(135deg, #1DBF04 0%, #7CE86A 100%);
+        }
+        [data-bs-theme="dark"] .text-primary {
+            color: #7CC0F5 !important;
+        }
+        [data-bs-theme="dark"] .btn-outline-secondary {
+            color: #F5F5F5 !important;
+            border-color: rgba(245, 245, 245, 0.35) !important;
+        }
+        [data-bs-theme="dark"] .btn-outline-secondary:hover {
+            background-color: #163A59 !important;
+            border-color: #1DBF04 !important;
+            color: #1DBF04 !important;
         }
 
         [data-bs-theme="light"] {
