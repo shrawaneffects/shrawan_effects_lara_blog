@@ -185,9 +185,9 @@
                         </div>
 
                         @php $advThumbUrl = (isset($post) && !empty($post->image_url)) ? $post->image_url : ''; @endphp
-                        <div class="p-3 rounded-4 serp-preview-white" id="serpPreviewContainer" style="max-width: 650px; font-family: Arial, var(--font-main), sans-serif;">
-                            <div class="d-flex align-items-start justify-content-between gap-3">
-                                <div class="min-w-0 flex-grow-1">
+                        <div class="p-3 rounded-4 serp-preview-white overflow-hidden" id="serpPreviewContainer" style="max-width: 650px; width: 100%; font-family: Arial, var(--font-main), sans-serif;">
+                            <div class="d-flex align-items-start justify-content-between gap-3" style="min-width: 0;">
+                                <div class="flex-grow-1" style="min-width: 0; overflow: hidden;">
                                     <!-- Breadcrumb URL -->
                                     <div class="d-flex align-items-center gap-2 mb-1 text-truncate" style="font-size: 0.85rem;">
                                         <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 20px; height: 20px; background: #f1f3f4;">

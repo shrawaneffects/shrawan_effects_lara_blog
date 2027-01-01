@@ -80,9 +80,9 @@
             </div>
             <span class="badge bg-body text-secondary border font-monospace" style="font-size: 0.85rem;">Search Preview</span>
         </div>
-        <div class="p-3 rounded-3 serp-preview-white" style="font-family: Arial, var(--font-main), sans-serif; max-width: 680px;">
-            <div class="d-flex align-items-start justify-content-between gap-3">
-                <div class="min-w-0 flex-grow-1">
+        <div class="p-3 rounded-3 serp-preview-white overflow-hidden" style="font-family: Arial, var(--font-main), sans-serif; max-width: 680px; width: 100%;">
+            <div class="d-flex align-items-start justify-content-between gap-3" style="min-width: 0;">
+                <div class="flex-grow-1" style="min-width: 0; overflow: hidden;">
                     <div class="text-truncate mb-1" style="font-size: 0.85rem;">
                         <span class="serp-url-prefix">{{ url('/blog') }}/</span><span id="serpLiveSlug" class="fw-semibold serp-url-host">{{ $slugVal }}</span>
                     </div>
