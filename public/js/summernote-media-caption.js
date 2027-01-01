@@ -388,11 +388,20 @@ function showEditorShortcutsModal() {
                     '</table>' +
                   '</div>' +
                 '</div>' +
+                '<div class="modal-footer border-top py-2">' +
+                  '<button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>' +
+                '</div>' +
               '</div>' +
             '</div>';
         document.body.appendChild(modalEl);
+        modalEl.querySelectorAll('[data-bs-dismiss="modal"]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const inst = bootstrap.Modal.getInstance(modalEl);
+                if (inst) inst.hide();
+            });
+        });
     }
-    bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    bootstrap.Modal.getOrCreateInstance(modalEl, { backdrop: true, keyboard: true }).show();
 }
 
 // ---------------------------------------------------------------------------
