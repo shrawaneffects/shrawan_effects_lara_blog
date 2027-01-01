@@ -1301,6 +1301,14 @@
             background: linear-gradient(90deg, #2B3752, #2E6E65, #86EE60) !important;
         }
 
+        .priority-intel-badge {
+            background: rgba(27, 35, 53, 0.94);
+            border: 1px solid #86EE60;
+            color: #F4F7ED;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+
         [data-bs-theme="light"] .priority-intel-badge {
             background: #FFFFFF !important;
             border: 1px solid #2E6E65 !important;

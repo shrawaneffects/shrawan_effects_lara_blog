@@ -156,7 +156,7 @@
                     <li>
                         <a href="{{ route('blog.category', $cat->slug) }}" class="d-flex justify-content-between align-items-center gap-2 p-2 rounded-3 text-decoration-none text-body bg-body-tertiary hover-lift border small" style="border-color: var(--bento-border) !important;">
                             <div class="d-flex align-items-center gap-2 text-truncate" style="min-width: 0;">
-                                <span class="rounded-circle d-inline-block flex-shrink-0" style="width: 10px; height: 10px; background-color: {{ $cat->color ?? '#2E6E65' }};"></span>
+                                <span class="rounded-circle d-inline-block flex-shrink-0 border" style="width: 10px; height: 10px; background-color: {{ $cat->color ?? '#2E6E65' }}; border-color: rgba(244, 247, 237, 0.45) !important;"></span>
                                 <span class="fw-medium text-truncate">{{ $cat->name }}</span>
                             </div>
                             <span class="badge rounded-pill flex-shrink-0" style="background: #2E6E65; color: #F4F7ED;">

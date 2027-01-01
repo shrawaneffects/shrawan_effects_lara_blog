@@ -144,7 +144,7 @@
                             @foreach($categories as $cat)
                                 <li class="list-group-item d-flex justify-content-between align-items-center px-0 bg-transparent">
                                     <a href="{{ route('blog.category', $cat->slug) }}" class="text-decoration-none text-body fw-semibold d-flex align-items-center">
-                                        <span class="d-inline-block rounded-circle me-2" style="width: 10px; height: 10px; background-color: {{ $cat->color }};"></span>
+                                        <span class="d-inline-block rounded-circle me-2 border" style="width: 10px; height: 10px; background-color: {{ $cat->color }}; border-color: rgba(244, 247, 237, 0.45) !important;"></span>
                                         {{ $cat->name }}
                                     </a>
                                     <span class="badge bg-secondary-subtle text-secondary rounded-pill">{{ $cat->published_posts_count }}</span>
